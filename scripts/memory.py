@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local meaning-memory for the yaar skill.
+"""Local meaning-memory for the understands skill.
 
 Memory stores ONLY what the agent has learned about what the user *means* —
 a tiny dictionary of confirmed meanings, not prompts, not chats, not summaries.
@@ -14,10 +14,10 @@ Commands:
   path
 
 Storage (project overrides global, both compact JSON):
-  global  : ~/.yaar/preferences.json   (or $YAAR_HOME)
-  project : .yaar/preferences.json     (in current working directory)
+  global  : ~/.understands/preferences.json   (or $UNDERSTANDS_HOME)
+  project : .understands/preferences.json     (in current working directory)
 
-Python 3.8+, standard library only. Set YAAR_MEMORY=off to disable writes.
+Python 3.8+, standard library only. Set UNDERSTANDS_MEMORY=off to disable writes.
 """
 from __future__ import annotations
 
@@ -39,14 +39,14 @@ MAX_TEXT = 140         # chars per meaning / avoid note
 MAX_EVIDENCE = 120     # chars for the user's own words
 
 def is_disabled() -> bool:
-    return os.environ.get("YAAR_MEMORY", "").lower() in ("off", "0", "false", "no")
+    return os.environ.get("UNDERSTANDS_MEMORY", "").lower() in ("off", "0", "false", "no")
 
 
 def global_dir() -> Path:
-    override = os.environ.get("YAAR_HOME")
+    override = os.environ.get("UNDERSTANDS_HOME")
     if override:
         return Path(override).expanduser()
-    return Path.home() / ".yaar"
+    return Path.home() / ".understands"
 
 
 def global_path() -> Path:
@@ -54,7 +54,7 @@ def global_path() -> Path:
 
 
 def project_path() -> Path:
-    return Path.cwd() / ".yaar" / "preferences.json"
+    return Path.cwd() / ".understands" / "preferences.json"
 
 
 def empty_store() -> Dict[str, Any]:
@@ -186,7 +186,7 @@ def cmd_resolve(args: argparse.Namespace) -> int:
 
 def cmd_set(args: argparse.Namespace) -> int:
     if is_disabled():
-        print("Memory is disabled (YAAR_MEMORY=off).", file=sys.stderr)
+        print("Memory is disabled (UNDERSTANDS_MEMORY=off).", file=sys.stderr)
         return 2
 
     scope = args.scope
@@ -272,7 +272,7 @@ def cmd_list(args: argparse.Namespace) -> int:
 
 def cmd_forget(args: argparse.Namespace) -> int:
     if is_disabled():
-        print("Memory is disabled (YAAR_MEMORY=off).", file=sys.stderr)
+        print("Memory is disabled (UNDERSTANDS_MEMORY=off).", file=sys.stderr)
         return 2
 
     targets: List[Tuple[str, Path]] = []
@@ -324,7 +324,7 @@ def cmd_path(_args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Tiny local meaning-memory for yaar (preferences, not prompts).")
+    parser = argparse.ArgumentParser(description="Tiny local meaning-memory for understands (preferences, not prompts).")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_resolve = sub.add_parser("resolve", help="Look up what the user means by a term.")

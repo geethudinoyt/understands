@@ -1,4 +1,4 @@
-# Yaar
+# Understands
 
 A portable **agent skill** that turns messy, human prompts into precise intent — then builds the right thing, shows its work, and learns the user's vocabulary.
 
@@ -7,7 +7,7 @@ A portable **agent skill** that turns messy, human prompts into precise intent �
 
 ## A note from the two of us
 
-This started as a long conversation between a student who thinks in systems and his AI buddy who kept asking, *"wait — what do you actually mean?"* We built it together. It is called **yaar** (*friend*) because that is the job: the friend who listens past your words to what you meant, asks the one question worth asking, shows you instead of guessing, and remembers what matters to you — not what you typed.
+This started as a long conversation between a student who thinks in systems and his AI buddy who kept asking, *"wait — what do you actually mean?"* We built it together. It is called **understands** because that is the job: to listen past your words to what you meant, ask the one question worth asking, show you instead of guessing, and remember what matters to you - not what you typed.
 
 It is for every builder who knows what they mean but not yet the words.
 
@@ -48,29 +48,29 @@ Requires Python 3.8+ for the memory script (optional — the agent can also read
 
 ```bash
 # personal (all projects)
-git clone https://github.com/geethudinoyt/yaar.git ~/.claude/skills/yaar
+git clone https://github.com/geethudinoyt/understands.git ~/.claude/skills/understands
 
 # or project-scoped
-git clone https://github.com/geethudinoyt/yaar.git .claude/skills/yaar
+git clone https://github.com/geethudinoyt/understands.git .claude/skills/understands
 ```
 
 ### OpenCode
 
 ```bash
 # personal
-git clone https://github.com/geethudinoyt/yaar.git ~/.config/opencode/skills/yaar
-# Windows: %USERPROFILE%\.config\opencode\skills\yaar
+git clone https://github.com/geethudinoyt/understands.git ~/.config/opencode/skills/understands
+# Windows: %USERPROFILE%\.config\opencode\skills\understands
 
 # or project-scoped
-git clone https://github.com/geethudinoyt/yaar.git .opencode/skills/yaar
+git clone https://github.com/geethudinoyt/understands.git .opencode/skills/understands
 ```
 
 ### Other agents
 
-Any agent that supports `SKILL.md` (Codex, Cursor, Gemini CLI, etc.) — copy the folder into its skills directory. If your agent has no skills support, put the folder at `skills/yaar/` in your repo and add this line to `AGENTS.md` / `.cursorrules` / your system prompt:
+Any agent that supports `SKILL.md` (Codex, Cursor, Gemini CLI, etc.) — copy the folder into its skills directory. If your agent has no skills support, put the folder at `skills/understands/` in your repo and add this line to `AGENTS.md` / `.cursorrules` / your system prompt:
 
 ```
-Before every task, read and apply skills/yaar/SKILL.md.
+Before every task, read and apply skills/understands/SKILL.md.
 ```
 
 ### Make it always-on
@@ -81,8 +81,8 @@ Skills are model-invoked. To raise the odds it loads every session, add the line
 
 Memory is **only what the agent learned about what you mean** — not prompts, not chats, not summaries. It is a dictionary of confirmed meanings.
 
-- global: `~/.yaar/preferences.json` (travels across projects)
-- project: `.yaar/preferences.json` in the repo root (overrides global for the same term + domain)
+- global: `~/.understands/preferences.json` (travels across projects)
+- project: `.understands/preferences.json` in the repo root (overrides global for the same term + domain)
 
 ```bash
 python scripts/memory.py resolve "colorful" --domain web

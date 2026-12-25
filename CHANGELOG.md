@@ -2,6 +2,12 @@
 
 All notable changes to this skill are recorded here. Format loosely follows Keep a Changelog; version loosely follows SemVer.
 
+## [0.3.0] — 2026-12-26
+
+### Changed
+- Renamed the skill to **understands**. Paths: `~/.understands/`, `.understands/`, env `UNDERSTANDS_HOME`, `UNDERSTANDS_MEMORY`.
+- README note and SKILL.md voice updated for the new name.
+
 ## [0.2.0] — 2026-12-26
 
 ### Changed

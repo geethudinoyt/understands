@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for yaar's tiny meaning-memory (stdlib unittest only).
+"""Tests for understands's tiny meaning-memory (stdlib unittest only).
 
 Run:  python -m unittest discover -s tests -v
 """
@@ -21,7 +21,7 @@ SCRIPT = ROOT / "scripts" / "memory.py"
 
 
 def load_module():
-    spec = importlib.util.spec_from_file_location("yaar_memory", SCRIPT)
+    spec = importlib.util.spec_from_file_location("understands_memory", SCRIPT)
     mod = importlib.util.module_from_spec(spec)
     assert spec.loader is not None
     spec.loader.exec_module(mod)
@@ -39,7 +39,7 @@ class MemoryTest(unittest.TestCase):
         os.chdir(self.project)
         self.env = mock.patch.dict(
             os.environ,
-            {"YAAR_HOME": str(self.home), "YAAR_MEMORY": "on"},
+            {"UNDERSTANDS_HOME": str(self.home), "UNDERSTANDS_MEMORY": "on"},
             clear=False,
         )
         self.env.start()
@@ -168,7 +168,7 @@ class MemoryTest(unittest.TestCase):
         data = json.loads((self.home / "preferences.json").read_text(encoding="utf-8"))
         self.assertEqual(data["entries"], [])
 
-        with mock.patch.dict(os.environ, {"YAAR_MEMORY": "off"}):
+        with mock.patch.dict(os.environ, {"UNDERSTANDS_MEMORY": "off"}):
             code, _ = self.call(
                 self.mod.cmd_set,
                 term="pop", means=["x"], avoid=[], domain="",

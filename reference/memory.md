@@ -21,8 +21,8 @@ Memory is **local, explicit, evidence-based, and tiny**. It is **not** a log of 
 
 | Scope | Path | Use |
 |---|---|---|
-| Global (this user, all projects) | `~/.yaar/preferences.json` | Personal vocabulary that travels: "colorful", "clean", "lowercase me" |
-| Project (this repo, overrides global) | `<repo>/.yaar/preferences.json` | Project/domain-specific meanings |
+| Global (this user, all projects) | `~/.understands/preferences.json` | Personal vocabulary that travels: "colorful", "clean", "lowercase me" |
+| Project (this repo, overrides global) | `<repo>/.understands/preferences.json` | Project/domain-specific meanings |
 
 Precedence: **project entry > global entry** for the same term + domain.
 
@@ -68,8 +68,8 @@ There is no "remember the conversation" command, on purpose. If you find yoursel
 
 Optional env vars:
 
-- `YAAR_HOME` — override the global directory (default `~/.yaar`).
-- `YAAR_MEMORY=off` — the skill must not read or write memory in this session.
+- `UNDERSTANDS_HOME` — override the global directory (default `~/.understands`).
+- `UNDERSTANDS_MEMORY=off` — the skill must not read or write memory in this session.
 
 ## When Python is unavailable
 
