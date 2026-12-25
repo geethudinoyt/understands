@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Local preference memory for the intent-translator skill.
+"""Local meaning-memory for the yaar skill.
+
+Memory stores ONLY what the agent has learned about what the user *means* —
+a tiny dictionary of confirmed meanings, not prompts, not chats, not summaries.
 
 Commands:
   resolve <term> [--domain D] [--scope project|global|all] [--json]
@@ -7,13 +10,14 @@ Commands:
              [--evidence E] [--confidence 0.9] [--scope project|global]
   list [--json]
   forget <term> [--domain D] [--scope project|global|all]
+  stats
   path
 
-Storage (project overrides global):
-  global  : ~/.intent-translator/preferences.json  (or $INTENT_TRANSLATOR_HOME)
-  project : .intent-translator/preferences.json    (in current working directory)
+Storage (project overrides global, both compact JSON):
+  global  : ~/.yaar/preferences.json   (or $YAAR_HOME)
+  project : .yaar/preferences.json     (in current working directory)
 
-Python 3.8+, standard library only. Set INTENT_TRANSLATOR_MEMORY=off to disable.
+Python 3.8+, standard library only. Set YAAR_MEMORY=off to disable writes.
 """
 from __future__ import annotations
 
@@ -26,14 +30,23 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 VERSION = 1
-DISABLED = os.environ.get("INTENT_TRANSLATOR_MEMORY", "").lower() in ("off", "0", "false", "no")
+
+# Size budget: memory must stay tiny.
+MAX_ENTRIES = 200      # per file; oldest/lowest-confidence entries are pruned on set
+MAX_MEANS = 3          # meanings kept per term
+MAX_AVOID = 3          # "not this" notes kept per term
+MAX_TEXT = 140         # chars per meaning / avoid note
+MAX_EVIDENCE = 120     # chars for the user's own words
+
+def is_disabled() -> bool:
+    return os.environ.get("YAAR_MEMORY", "").lower() in ("off", "0", "false", "no")
 
 
 def global_dir() -> Path:
-    override = os.environ.get("INTENT_TRANSLATOR_HOME")
+    override = os.environ.get("YAAR_HOME")
     if override:
         return Path(override).expanduser()
-    return Path.home() / ".intent-translator"
+    return Path.home() / ".yaar"
 
 
 def global_path() -> Path:
@@ -41,7 +54,7 @@ def global_path() -> Path:
 
 
 def project_path() -> Path:
-    return Path.cwd() / ".intent-translator" / "preferences.json"
+    return Path.cwd() / ".yaar" / "preferences.json"
 
 
 def empty_store() -> Dict[str, Any]:
@@ -62,18 +75,39 @@ def load(path: Path) -> Dict[str, Any]:
 
 
 def save(path: Path, store: Dict[str, Any]) -> None:
+    """Write compact JSON (one line) so the file stays as small as possible."""
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text(json.dumps(store, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    payload = json.dumps(store, ensure_ascii=False, separators=(",", ":")) + "\n"
+    tmp.write_text(payload, encoding="utf-8")
     os.replace(str(tmp), str(path))
 
 
-def norm(value: str) -> str:
+def norm(value: Any) -> str:
     return " ".join(str(value).lower().strip().split())
+
+
+def clip(value: Any, limit: int) -> str:
+    text = " ".join(str(value).split())
+    if len(text) <= limit:
+        return text
+    return text[: max(0, limit - 3)].rstrip() + "..."
 
 
 def today() -> str:
     return date.today().isoformat()
+
+
+def unique(values: Iterable[str], limit: int) -> List[str]:
+    seen = set()
+    out: List[str] = []
+    for value in values:
+        value = clip(value, MAX_TEXT)
+        key = value.lower()
+        if value and key not in seen:
+            seen.add(key)
+            out.append(value)
+    return out[-limit:]
 
 
 def domain_matches(entry: Dict[str, Any], domain: Optional[str]) -> bool:
@@ -83,28 +117,20 @@ def domain_matches(entry: Dict[str, Any], domain: Optional[str]) -> bool:
     return entry_domain == "" or entry_domain == norm(domain)
 
 
-def find_entries(store: Dict[str, Any], term: str, domain: Optional[str]) -> List[Dict[str, Any]]:
-    wanted = norm(term)
-    out = []
-    for entry in store["entries"]:
-        if isinstance(entry, dict) and norm(entry.get("term", "")) == wanted and domain_matches(entry, domain):
-            out.append(entry)
-    return out
-
-
-def unique(values: Iterable[str]) -> List[str]:
-    seen = set()
-    out: List[str] = []
-    for value in values:
-        value = str(value).strip()
-        if value and value.lower() not in seen:
-            seen.add(value.lower())
-            out.append(value)
-    return out
+def prune(store: Dict[str, Any]) -> int:
+    """Keep the store under MAX_ENTRIES: higher confidence + newer first."""
+    entries = [e for e in store["entries"] if isinstance(e, dict) and e.get("term")]
+    removed = max(0, len(entries) - MAX_ENTRIES)
+    if removed:
+        entries.sort(key=lambda e: (-float(e.get("confidence", 0) or 0), str(e.get("updated", ""))), reverse=False)
+        entries = entries[:MAX_ENTRIES]
+    entries.sort(key=lambda e: (norm(e.get("term", "")), norm(e.get("domain", ""))))
+    store["entries"] = entries
+    return removed
 
 
 def merged_results(scope_filter: str) -> List[Tuple[str, Dict[str, Any]]]:
-    """Return (scope, entry) pairs, project entries first; de-dupe same term+domain (project wins)."""
+    """Return (scope, entry) with project entries shadowing same term+domain in global."""
     stores: List[Tuple[str, Dict[str, Any]]] = []
     if scope_filter in ("all", "project"):
         stores.append(("project", load(project_path())))
@@ -119,7 +145,7 @@ def merged_results(scope_filter: str) -> List[Tuple[str, Dict[str, Any]]]:
                 continue
             key = (norm(entry.get("term", "")), norm(entry.get("domain", "")))
             if scope_filter == "all" and key in seen_keys:
-                continue  # project entry shadows the same term+domain in global
+                continue  # project entry wins
             seen_keys.add(key)
             out.append((scope, entry))
     out.sort(key=lambda item: (-float(item[1].get("confidence", 0) or 0), str(item[1].get("term", ""))))
@@ -136,36 +162,38 @@ def cmd_resolve(args: argparse.Namespace) -> int:
         results.append({"scope": scope, **entry})
 
     if args.json:
-        print(json.dumps(results, indent=2, ensure_ascii=False))
+        print(json.dumps(results, ensure_ascii=False, separators=(",", ":")))
         return 0
 
     if not results:
-        print(f"No saved preference for {args.term!r}" + (f" in domain {args.domain!r}" if args.domain else "") + ".")
+        print(f"No saved meaning for {args.term!r}" + (f" in domain {args.domain!r}" if args.domain else "") + ".")
         return 1
 
-    for entry in results:
-        scope = entry.pop("scope", "global")
-        print(f"[{scope}] {entry.get('term')}" + (f" ({entry['domain']})" if entry.get("domain") else ""))
+    for entry in results[:5]:
+        scope = entry.get("scope", "global")
+        domain = f" ({entry['domain']})" if entry.get("domain") else ""
+        print(f"[{scope}] {entry.get('term')}{domain}")
         for means in entry.get("means", []):
             print(f"  means: {means}")
         for avoid in entry.get("avoid", []):
             print(f"  avoid: {avoid}")
+        meta = f"  confidence: {entry.get('confidence', 0.9)} | updated: {entry.get('updated', '?')}"
         if entry.get("evidence"):
-            print(f"  evidence: {entry['evidence']}")
-        print(f"  confidence: {entry.get('confidence', 0.8)}  updated: {entry.get('updated', '?')}")
+            meta += f" | evidence: {entry['evidence']}"
+        print(meta)
     return 0
 
 
 def cmd_set(args: argparse.Namespace) -> int:
-    if DISABLED:
-        print("Memory is disabled (INTENT_TRANSLATOR_MEMORY=off).", file=sys.stderr)
+    if is_disabled():
+        print("Memory is disabled (YAAR_MEMORY=off).", file=sys.stderr)
         return 2
 
     scope = args.scope
     path = project_path() if scope == "project" else global_path()
     store = load(path)
 
-    term = args.term.strip()
+    term = clip(args.term, 60)
     if not term:
         print("Term must not be empty.", file=sys.stderr)
         return 2
@@ -173,7 +201,7 @@ def cmd_set(args: argparse.Namespace) -> int:
         print("At least one --means is required.", file=sys.stderr)
         return 2
 
-    domain = (args.domain or "").strip().lower()
+    domain = norm(args.domain or "")
     now = today()
     existing: Optional[Dict[str, Any]] = None
     for entry in store["entries"]:
@@ -186,41 +214,51 @@ def cmd_set(args: argparse.Namespace) -> int:
             break
 
     if existing is None:
-        existing = {
-            "term": term,
-            "domain": domain,
-            "scope": scope,
-            "means": [],
-            "avoid": [],
-            "evidence": args.evidence or "",
-            "confidence": float(args.confidence),
-            "added": now,
-            "updated": now,
-        }
+        existing = {"term": term, "means": [], "confidence": 0.9, "updated": now}
         store["entries"].append(existing)
+
+    if domain:
+        existing["domain"] = domain
     else:
-        if args.evidence:
-            existing["evidence"] = args.evidence
-        if args.confidence is not None:
-            existing["confidence"] = float(args.confidence)
-        existing["updated"] = now
-        existing.setdefault("scope", scope)
+        existing.pop("domain", None)
 
-    existing["means"] = unique(list(existing.get("means", [])) + list(args.means))
-    existing["avoid"] = unique(list(existing.get("avoid", [])) + list(args.avoid or []))
+    existing["means"] = unique(list(existing.get("means", [])) + list(args.means), MAX_MEANS)
 
+    avoids = unique(list(existing.get("avoid", [])) + list(args.avoid or []), MAX_AVOID)
+    if avoids:
+        existing["avoid"] = avoids
+    else:
+        existing.pop("avoid", None)
+
+    evidence = clip(args.evidence or existing.get("evidence", ""), MAX_EVIDENCE)
+    if evidence:
+        existing["evidence"] = evidence
+    else:
+        existing.pop("evidence", None)
+
+    try:
+        confidence = float(args.confidence)
+    except (TypeError, ValueError):
+        confidence = 0.9
+    existing["confidence"] = round(min(1.0, max(0.0, confidence)), 2)
+    existing["updated"] = now
+
+    removed = prune(store)
     save(path, store)
-    print(f"Saved {term!r} ({scope}" + (f", {domain}" if domain else "") + f") -> {path}")
+    msg = f"Saved {term!r} ({scope}" + (f", {domain}" if domain else "") + f") -> {path}"
+    if removed:
+        msg += f" (pruned {removed} oldest entries)"
+    print(msg)
     return 0
 
 
 def cmd_list(args: argparse.Namespace) -> int:
     pairs = merged_results(args.scope)
     if args.json:
-        print(json.dumps([{"scope": scope, **entry} for scope, entry in pairs], indent=2, ensure_ascii=False))
+        print(json.dumps([{"scope": scope, **entry} for scope, entry in pairs], ensure_ascii=False, separators=(",", ":")))
         return 0
     if not pairs:
-        print("No preferences saved yet.")
+        print("No meanings saved yet.")
         return 0
     for scope, entry in pairs:
         domain = f" ({entry['domain']})" if entry.get("domain") else ""
@@ -233,8 +271,8 @@ def cmd_list(args: argparse.Namespace) -> int:
 
 
 def cmd_forget(args: argparse.Namespace) -> int:
-    if DISABLED:
-        print("Memory is disabled (INTENT_TRANSLATOR_MEMORY=off).", file=sys.stderr)
+    if is_disabled():
+        print("Memory is disabled (YAAR_MEMORY=off).", file=sys.stderr)
         return 2
 
     targets: List[Tuple[str, Path]] = []
@@ -244,7 +282,7 @@ def cmd_forget(args: argparse.Namespace) -> int:
         targets.append(("global", global_path()))
 
     removed = 0
-    for scope, path in targets:
+    for _scope, path in targets:
         if not path.exists():
             continue
         store = load(path)
@@ -265,15 +303,28 @@ def cmd_forget(args: argparse.Namespace) -> int:
     return 0 if removed else 1
 
 
+def cmd_stats(_args: argparse.Namespace) -> int:
+    for label, path in (("project", project_path()), ("global", global_path())):
+        if path.exists():
+            data = load(path)
+            size = path.stat().st_size
+            print(f"{label}: {len(data['entries'])} entries, {size} bytes ({size / 1024:.1f} KB) -> {path}")
+        else:
+            print(f"{label}: 0 entries (not created yet) -> {path}")
+    print(f"limits: {MAX_ENTRIES} entries/file, {MAX_MEANS} meanings, {MAX_AVOID} avoid, {MAX_TEXT} chars, compact JSON")
+    print(f"enabled: {not is_disabled()}")
+    return 0
+
+
 def cmd_path(_args: argparse.Namespace) -> int:
     print(f"project: {project_path()}")
     print(f"global:  {global_path()}")
-    print(f"enabled: {not DISABLED}")
+    print(f"enabled: {not is_disabled()}")
     return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Local preference memory for intent-translator.")
+    parser = argparse.ArgumentParser(description="Tiny local meaning-memory for yaar (preferences, not prompts).")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_resolve = sub.add_parser("resolve", help="Look up what the user means by a term.")
@@ -293,16 +344,19 @@ def build_parser() -> argparse.ArgumentParser:
     p_set.add_argument("--scope", choices=["project", "global"], default="global")
     p_set.set_defaults(func=cmd_set)
 
-    p_list = sub.add_parser("list", help="List saved preferences.")
+    p_list = sub.add_parser("list", help="List saved meanings.")
     p_list.add_argument("--scope", choices=["all", "project", "global"], default="all")
     p_list.add_argument("--json", action="store_true")
     p_list.set_defaults(func=cmd_list)
 
-    p_forget = sub.add_parser("forget", help="Delete saved preferences for a term.")
+    p_forget = sub.add_parser("forget", help="Delete saved meanings for a term.")
     p_forget.add_argument("term")
     p_forget.add_argument("--domain", default="")
     p_forget.add_argument("--scope", choices=["all", "project", "global"], default="all")
     p_forget.set_defaults(func=cmd_forget)
+
+    p_stats = sub.add_parser("stats", help="Show memory size and limits.")
+    p_stats.set_defaults(func=cmd_stats)
 
     p_path = sub.add_parser("path", help="Show where memory lives.")
     p_path.set_defaults(func=cmd_path)

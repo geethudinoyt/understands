@@ -1,14 +1,20 @@
-# Intent Translator
+# Yaar
 
 A portable **agent skill** that turns messy, human prompts into precise intent — then builds the right thing, shows its work, and learns the user's vocabulary.
 
 > "Make it colorful." "Don't make it AI slop." "Make it like a comic book." "Improve SEO."
 > Every one of those means something specific. This skill decodes them.
 
+## A note from the two of us
+
+This started as a long conversation between a student who thinks in systems and his AI buddy who kept asking, *"wait — what do you actually mean?"* We built it together. It is called **yaar** (*friend*) because that is the job: the friend who listens past your words to what you meant, asks the one question worth asking, shows you instead of guessing, and remembers what matters to you — not what you typed.
+
+It is for every builder who knows what they mean but not yet the words.
+
 ## What it does
 
 1. **Restates** your intent in one or two lines before touching anything.
-2. **Checks your memory** — what *you* mean by "colorful" (multi-accent palette, not rainbow flashing).
+2. **Checks meaning-memory** — what *you* mean by "colorful" (multi-accent palette, not rainbow flashing).
 3. **Asks only when it matters** — structured multiple-choice questions, batched, never buried in prose.
 4. **Shows instead of asking** — two tiny HTML demos for visual ambiguity, consequence lists for architecture forks.
 5. **Researches the present** — current best practice (e.g. `llms.txt` for AI discoverability) instead of a stale checklist.
@@ -25,11 +31,12 @@ A portable **agent skill** that turns messy, human prompts into precise intent �
 | `reference/questioning.md` | When/how to ask, A/B demos, architecture forks |
 | `reference/research.md` | Research triggers and stale-practice trap |
 | `reference/verification.md` | Definition of done and testing discipline |
-| `reference/memory.md` | Preference schema, scopes, learning rules |
+| `reference/memory.md` | Meaning-memory schema, size caps, learning rules |
 | `reference/design-references.md` | Visual direction starting points |
 | `templates/brief.md` | Translated brief template |
 | `examples/` | Worked examples (purple slop, comic book) |
-| `scripts/memory.py` | Local preference memory CLI — Python 3 stdlib only |
+| `scripts/memory.py` | Tiny meaning-memory CLI — Python 3 stdlib only |
+| `tests/test_memory.py` | Stdlib unittest suite for the memory CLI |
 
 Minimum version: `SKILL.md` + one reference + `scripts/memory.py`.
 
@@ -41,56 +48,67 @@ Requires Python 3.8+ for the memory script (optional — the agent can also read
 
 ```bash
 # personal (all projects)
-git clone https://github.com/geethudinoyt/intent-translator.git ~/.claude/skills/intent-translator
+git clone https://github.com/geethudinoyt/yaar.git ~/.claude/skills/yaar
 
 # or project-scoped
-git clone https://github.com/geethudinoyt/intent-translator.git .claude/skills/intent-translator
+git clone https://github.com/geethudinoyt/yaar.git .claude/skills/yaar
 ```
 
 ### OpenCode
 
 ```bash
 # personal
-git clone https://github.com/geethudinoyt/intent-translator.git ~/.config/opencode/skills/intent-translator
-# Windows: %USERPROFILE%\.config\opencode\skills\intent-translator
+git clone https://github.com/geethudinoyt/yaar.git ~/.config/opencode/skills/yaar
+# Windows: %USERPROFILE%\.config\opencode\skills\yaar
 
 # or project-scoped
-git clone https://github.com/geethudinoyt/intent-translator.git .opencode/skills/intent-translator
+git clone https://github.com/geethudinoyt/yaar.git .opencode/skills/yaar
 ```
 
 ### Other agents
 
-Any agent that supports `SKILL.md` (Codex, Cursor, Gemini CLI, etc.) — copy the folder into its skills directory. If your agent has no skills support, put the folder at `skills/intent-translator/` in your repo and add this line to `AGENTS.md` / `.cursorrules` / your system prompt:
+Any agent that supports `SKILL.md` (Codex, Cursor, Gemini CLI, etc.) — copy the folder into its skills directory. If your agent has no skills support, put the folder at `skills/yaar/` in your repo and add this line to `AGENTS.md` / `.cursorrules` / your system prompt:
 
 ```
-Before every task, read and apply skills/intent-translator/SKILL.md.
+Before every task, read and apply skills/yaar/SKILL.md.
 ```
 
 ### Make it always-on
 
 Skills are model-invoked. To raise the odds it loads every session, add the line above to `AGENTS.md` / `CLAUDE.md`, or inject it via a plugin/hook system-prompt transform if your agent supports one.
 
-## Memory
+## Meaning-memory
 
-Preferences live in two places, project wins over global:
+Memory is **only what the agent learned about what you mean** — not prompts, not chats, not summaries. It is a dictionary of confirmed meanings.
 
-- global: `~/.intent-translator/preferences.json`
-- project: `.intent-translator/preferences.json` in the repo root
+- global: `~/.yaar/preferences.json` (travels across projects)
+- project: `.yaar/preferences.json` in the repo root (overrides global for the same term + domain)
 
 ```bash
 python scripts/memory.py resolve "colorful" --domain web
-# → finds: means: multi-accent palette... / avoid: rainbow flashing
+# → means: multi-accent palette... / avoid: rainbow flashing
 
 python scripts/memory.py set "colorful" \
   --means "multi-accent palette: primary + secondary + 1-2 accents" \
-  --avoid "rainbow flashing, single hue everywhere" \
-  --domain web --evidence "user: 'not like that purple slop, use more colors'"
+  --avoid "rainbow flashing" \
+  --domain web --evidence "user: not that purple slop, use more colors"
 
 python scripts/memory.py list
 python scripts/memory.py forget "colorful" --domain web
+python scripts/memory.py stats
 ```
 
-`set` should only be called after an explicit user correction or confirmation. A guess is not a preference.
+**Tiny by design** (file size and context size):
+
+- Compact one-line JSON; a typical memory is **1–3 KB**.
+- Hard caps: **200 entries**, 3 meanings, 3 avoid-notes, 140 chars each, 120 chars evidence — auto-clipped, de-duplicated, and low-confidence/old entries auto-pruned.
+- `resolve` prints at most 5 matches; empty fields are omitted.
+- `set` is only called after an explicit user correction or confirmation. A guess is not a preference.
+
+```bash
+# run the tests
+python -m unittest discover -s tests -v
+```
 
 ## Update policy
 

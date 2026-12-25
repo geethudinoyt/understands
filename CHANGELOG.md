@@ -2,6 +2,20 @@
 
 All notable changes to this skill are recorded here. Format loosely follows Keep a Changelog; version loosely follows SemVer.
 
+## [0.2.0] — 2026-12-26
+
+### Changed
+- Working name is now **yaar** (friendly, easy to pronounce). Paths: `~/.yaar/`, `.yaar/`, env `YAAR_HOME`, `YAAR_MEMORY`.
+- Memory is now explicitly **meaning-only**: a tiny dictionary of confirmed meanings, never prompts or chats.
+- Memory file is compact one-line JSON; entries no longer store `scope`; empty fields are omitted.
+- Size caps enforced on `set`: 200 entries/file, 3 meanings, 3 avoid-notes, 140 chars, 120 chars evidence; auto-clip, de-dupe, prune.
+- `resolve --json` is compact; plain `resolve` prints at most 5 matches.
+
+### Added
+- `stats` command (entry count, bytes, limits).
+- `tests/test_memory.py` unittest suite.
+- "A note from the two of us" in README.
+
 ## [0.1.0] — 2026-12-26
 
 ### Added
