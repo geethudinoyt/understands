@@ -2,6 +2,16 @@
 
 All notable changes to this skill are recorded here. Format loosely follows Keep a Changelog; version loosely follows SemVer.
 
+## [0.4.0] — 2026-12-26
+
+### Added
+- `scripts/triage.py`: cheap deterministic router run once per non-trivial request. Prints flags (`ask`, `demo`, `research`, `learn`), only the reference files to load, memory hits, and budgets (questions, demos, searches). Trivial requests return `trivial: yes`.
+- `tests/test_triage.py`: 7 unit tests (visual→2 demos, architecture→ask only, SEO→research only, trivial→skip, correction→learn, memory hits, compact JSON).
+- `SKILL.md`: Step 0 triage + "Token discipline" table.
+
+### Changed
+- Research, 2-demo option, questions, and memory writes are now **gated** by the triage plan — no tokens spent when the plan says no.
+
 ## [0.3.0] — 2026-12-26
 
 ### Changed

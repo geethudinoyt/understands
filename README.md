@@ -13,11 +13,12 @@ It is for every builder who knows what they mean but not yet the words.
 
 ## What it does
 
+0. **Triages first** — a tiny deterministic script prints only the plan this request needs: ask? two demos? research? learn? which reference file to load? any saved memory hits? budgets. Trivial tasks skip everything.
 1. **Restates** your intent in one or two lines before touching anything.
 2. **Checks meaning-memory** — what *you* mean by "colorful" (multi-accent palette, not rainbow flashing).
-3. **Asks only when it matters** — structured multiple-choice questions, batched, never buried in prose.
-4. **Shows instead of asking** — two tiny HTML demos for visual ambiguity, consequence lists for architecture forks.
-5. **Researches the present** — current best practice (e.g. `llms.txt` for AI discoverability) instead of a stale checklist.
+3. **Asks only when it matters** — structured multiple-choice questions, batched, never buried in prose; zero questions when the plan says so.
+4. **Shows instead of asking** — two tiny HTML demos for visual ambiguity, consequence lists for architecture forks — only when flagged.
+5. **Researches the present** — only when flagged, timeboxed to two searches, official sources first; no stale checklist.
 6. **States its assumptions** — the translated brief + what it decoded.
 7. **Verifies** against the brief, not just "it compiles".
 8. **Learns** from your corrections — stored locally, only with evidence, never from guesses.
@@ -35,8 +36,17 @@ It is for every builder who knows what they mean but not yet the words.
 | `reference/design-references.md` | Visual direction starting points |
 | `templates/brief.md` | Translated brief template |
 | `examples/` | Worked examples (purple slop, comic book) |
+| `scripts/triage.py` | Deterministic router: flags, refs to load, memory hits, budgets |
 | `scripts/memory.py` | Tiny meaning-memory CLI — Python 3 stdlib only |
 | `tests/test_memory.py` | Stdlib unittest suite for the memory CLI |
+| `tests/test_triage.py` | Stdlib unittest suite for the triage router |
+
+```bash
+# try the router yourself
+python scripts/triage.py "It's purple everywhere. Don't make it look AI slop, use more colors."
+python scripts/triage.py "Should we use Postgres or SQLite for the backend? What architecture would scale?"
+python scripts/triage.py "Rename count to total in src/utils.py"   # trivial: yes
+```
 
 Minimum version: `SKILL.md` + one reference + `scripts/memory.py`.
 

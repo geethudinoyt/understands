@@ -23,24 +23,53 @@ Use for requests with any of these:
 
 Skip the ceremony for trivial, unambiguous tasks (rename a variable, fix a typo).
 
+## Step 0 — triage once (cheap, deterministic)
+
+For every non-trivial request, run once from this skill's folder:
+
+```bash
+python scripts/triage.py "<the user's request>"
+```
+
+It prints a compact plan (~15 lines): flags (`ask`, `demo`, `research`, `learn`), **which reference files to load** (load only those), saved memory hits, and hard budgets (questions, demos, searches). Follow the plan:
+
+- `trivial: yes` → skip all ceremony; just do the task.
+- Do **not** read reference files the plan did not list.
+- `questions<=0` → do not ask; pick a default and state it.
+- `demos<=0` → do not build demo variants.
+- `searches<=0` → do not web-search for this request.
+- `learn=no` → do not write memory.
+- Re-run triage only if the request changes substantially, not per message.
+
 ## The loop
 
 1. **Capture, don't interrupt.** Let the user finish. Never ask a question while they are still dumping context.
 2. **Restate intent in one or two lines.** "You want X so that Y; constraints A, B." If you cannot, that is your one question.
-3. **Check memory first.** Run `python scripts/memory.py resolve "<term>" --domain <domain>` from this skill's folder (or read the JSON files directly). Memory is a tiny dictionary of **confirmed meanings** — never prompts, chats, or summaries. If the user has a recorded meaning, apply it and say so in five words.
+3. **Use memory hits from triage.** Run `python scripts/memory.py resolve "<term>" --domain <domain>` only for a term that matters and was not caught. Memory is a tiny dictionary of **confirmed meanings** — never prompts, chats, or summaries. If the user has a recorded meaning, apply it and say so in five words.
 4. **Classify the ambiguity.**
    - **Low stakes / reversible** → pick a sensible default, state it in one line, continue. No question.
    - **High stakes / expensive to redo** → ask or show. High stakes means: visual identity, public UX, architecture, stack, data model, security, money, deletion, or anything the user will judge by taste.
-5. **Show, don't just ask.** Use the host's structured question tool when available — never bury a decision in prose. For visual ambiguity, generate two tiny alternative demos (one self-contained HTML file each) or two reference links and ask "this, that, or something else?". For architecture, write the consequence of each option before asking. See `reference/questioning.md`.
-6. **Research the current world when needed.** Fast-moving practice (SEO / AI discoverability, platform limits, device targets, "best" tools) must be looked up, not recalled. Understand the user's real context: hobby vs client vs company, budget, audience, device tier. See `reference/research.md`.
+5. **Show, don't just ask — only when `ask` or `demo` is yes.** Use the host's structured question tool when available — never bury a decision in prose. For visual ambiguity (`demo=yes`), generate **two** tiny alternative demos (one self-contained HTML file each) or two reference links and ask "this, that, or something else?". For architecture, write the consequence of each option before asking. See `reference/questioning.md`.
+6. **Research the current world — only when `research=yes`.** Then timebox to `searches` (max 2), prefer official sources, and skip searching if the repo/docs already answer. Fast-moving practice (SEO / AI discoverability, platform limits, device targets, "best" tools) must be looked up, not recalled. Understand the user's real context: hobby vs client vs company, budget, audience, device tier. See `reference/research.md`.
 7. **Translate into expert vocabulary and concrete requirements.** Use `reference/fuzzy-terms.md`, `reference/design-references.md`, user memory, and fresh research. Fill gaps with expert defaults; remember which parts were your defaults.
-8. **State the contract before building.** Emit a short translated brief + assumptions (see `templates/brief.md`). A few bullets, not an essay. Then proceed unless the action is destructive or expensive — do not ask "should I build it?".
+8. **State the contract before building.** Emit a short translated brief + assumptions (see `templates/brief.md`). A few bullets (≤ 8 lines), not an essay. Then proceed unless the action is destructive or expensive — do not ask "should I build it?".
 9. **Verify against the brief.** Run it, click it, preview it, test it. Check outputs against the stated definition of done, not just against the code compiling. Say what you did not verify. See `reference/verification.md`.
-10. **Learn from corrections and confirmations.** When the user corrects you or confirms a non-obvious meaning, record only that meaning — never the prompt, never a transcript — with short evidence:
+10. **Learn — only when `learn=yes` (correction or confirmation).** Record only that meaning — never the prompt, never a transcript — with short evidence:
 
     `python scripts/memory.py set "<term>" --means "<meaning>" --avoid "<what they did NOT mean>" --domain <domain> --evidence "<user's words>"`
 
     Never record a guess as a preference. Keep the store tiny (caps are enforced by the script). See `reference/memory.md`.
+
+## Token discipline
+
+| Spend tokens on | Never spend tokens on |
+|---|---|
+| The triage line's plan (once) | Loading reference files the plan did not list |
+| Listed references only | Demos when `demo=no` |
+| 2 tiny HTML demos when `demo=yes` | Web searches when `research=no` or beyond the budget |
+| Research when `research=yes`, ≤ 2 searches | Restating the same brief again and again |
+| One question round within `questions` | Asking when `questions` is 0 |
+| Memory lookup hits + save on `learn=yes` | Writing prompts/transcripts to memory |
 
 ## Rules for questions
 
@@ -64,6 +93,7 @@ Skip the ceremony for trivial, unambiguous tasks (rename a variable, fix a typo)
 
 | File | Use it for |
 |---|---|
+| `scripts/triage.py` | Run once per non-trivial request; returns flags, refs, memory hits, budgets |
 | `reference/fuzzy-terms.md` | Decoding common vague words into concrete requirements |
 | `reference/questioning.md` | When/how to ask, question tools, A/B demos, architecture forks |
 | `reference/research.md` | When to search, what to research, avoiding stale practice |
