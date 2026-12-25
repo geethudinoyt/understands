@@ -51,6 +51,34 @@ Bold shapes, one or two saturated colors, a fun display face, bouncy micro-inter
 
 For a 2-demo comparison, use the **same copy and content** in both, and vary the direction clearly (e.g. "comic cover" vs "editorial minimal"). One screen is enough. Put a one-line label on each. Then ask with the structured question tool.
 
+## How to find references (method, not a link list)
+
+Do not guess what a style looks like and do not rely on your memory of a trend. Steal *qualities*, never layouts or copy. Run this loop:
+
+1. **Translate the word into 3 searchable qualities first.** "Comic book" → `comic book style website`, `halftone bold ink landing page`; "premium" → `luxury fintech landing page`, `minimal serif premium website`; "modern dashboard" → `modern analytics dashboard ui`. Search the qualities, not the vague word.
+2. **Search the sources that show real work, not SEO listicles.** Useful query shapes (whichever engine you have):
+   - `"<style>" "<thing>" site:dribbble.com` — visual direction, UI shots
+   - `site:behance.net "<style>" <thing>` — fuller case studies
+   - `site:awwwards.com <style>` or `site:land-book.com <style>` or `site:lapa.ninja <style>` — landing-page references
+   - `site:mobbin.com "<app type>" "<screen/pattern>"` — real product patterns (onboarding, pricing, tables)
+   - `"<style>" "<thing>" codepen.io` — live CSS/JS effects
+   - `"<style>" website <current year>` — recent takes; check dates
+3. **Check primary design-system and platform docs for patterns and a quality floor:** Material 3, Apple Human Interface Guidelines, Fluent, Carbon, Atlassian, Polaris, GOV.UK Design System; W3C/WCAG for accessibility; MDN and web.dev for CSS capability; caniuse for support. These tell you what a *usable* pattern is, even when the user wants a wild style.
+4. **Choose references that fit the decoded term and the user's context.** Screen 2–4 and keep 2 (one safer, one bolder). Reject anything off-tone, outdated, or from an undated content farm. Open the page; look at a screenshot or preview if you can (browser tool/screenshot, not just the title).
+5. **Extract qualities into a direction card** (5 lines): palette roles · type pairing · shape/border/shadow language · layout rhythm · motion/energy. This is what you build from — not a copied image.
+6. **For fonts, icons, and colors, go to the source libraries:** Google Fonts / Fontshare (check licenses), icon libraries (Lucide, Phosphor, Tabler, Heroicons — check current license), color tools (Coolors, Realtime Colors, contrast checkers). For accessibility checks use a contrast checker / WCAG guidance.
+7. **When the user asks for "current/trending":** use the research method (`research.md`) — recent year, dated sources, two independent looks, and note the date you checked. Trends change; never present an old trend as current.
+
+If the web/browser tools are unavailable, say so and build from the heuristics on this page, naming what you assumed.
+
+## From reference to two demos
+
+- Pick **two** directions that are clearly different (e.g. "comic cover" vs "manga ink"; "editorial warm" vs "neo-brutalist"), both plausible for the brief.
+- Use the **same copy and content** in both so the comparison is about style.
+- Keep each demo small (one self-contained HTML file each, same content). Label them in one line.
+- Ask via the structured question tool: "this / that / something else — paste a reference".
+- Apply the chosen direction **consistently** (tokens for palette/type/spacing/borders) and keep accessibility as the floor: contrast, focus states, keyboard reachability, readable body text.
+
 ## Keeping it fresh
 
 Visual trends and tooling change. Treat this file as heuristics for *decoding*, not as a catalogue of what is currently fashionable — if the user asks for "current/trending design", research it.

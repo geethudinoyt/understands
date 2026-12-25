@@ -28,12 +28,13 @@ It is for every builder who knows what they mean but not yet the words.
 | File | Purpose |
 |---|---|
 | `SKILL.md` | The skill itself — the loop, question rules, anti-patterns |
+| `reference/playbook.md` | How to work on any request: react → decode → small step → verify |
 | `reference/fuzzy-terms.md` | Vague word → concrete requirement table |
 | `reference/questioning.md` | When/how to ask, A/B demos, architecture forks |
-| `reference/research.md` | Research triggers and stale-practice trap |
+| `reference/research.md` | How to research & search the web: question-first, query craft, source hierarchy, freshness |
 | `reference/verification.md` | Definition of done and testing discipline |
 | `reference/memory.md` | Meaning-memory schema, size caps, learning rules |
-| `reference/design-references.md` | Visual direction starting points |
+| `reference/design-references.md` | Visual direction heuristics + how to find and use UI references |
 | `templates/brief.md` | Translated brief template |
 | `examples/` | Worked examples (purple slop, comic book) |
 | `scripts/triage.py` | Deterministic router: flags, refs to load, memory hits, budgets |

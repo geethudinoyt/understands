@@ -2,6 +2,14 @@
 
 All notable changes to this skill are recorded here. Format loosely follows Keep a Changelog; version loosely follows SemVer.
 
+## [0.5.0] — 2026-12-26
+
+### Added
+- `reference/playbook.md`: general method for any request (reaction protocol, decoding intent, how to get better output from the same model, codebase habits, generalization rule).
+- `reference/research.md` rewritten as a **how-to**: question-first research, query craft (`site:`, quotes, year, `after:`), source hierarchy, red/green flags, freshness tactics, how to report research.
+- `reference/design-references.md`: how to find and use UI references (search patterns, showcase/docs/icon/font/color sources, extraction into a direction card, two-demo workflow).
+- Triage now adds `reference/playbook.md` to every non-trivial plan.
+
 ## [0.4.0] — 2026-12-26
 
 ### Added

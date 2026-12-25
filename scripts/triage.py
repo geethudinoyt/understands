@@ -148,6 +148,9 @@ def triage(request: str) -> Dict[str, Any]:
         refs += ["reference/research.md"]
     if learn:
         refs += ["reference/memory.md"]
+    # the general how-to-work method accompanies every non-trivial request
+    if not trivial:
+        refs = ["reference/playbook.md"] + refs
     # stable de-dupe
     refs = list(dict.fromkeys(refs))
 

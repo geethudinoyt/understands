@@ -94,10 +94,13 @@ It prints a compact plan (~15 lines): flags (`ask`, `demo`, `research`, `learn`)
 | File | Use it for |
 |---|---|
 | `scripts/triage.py` | Run once per non-trivial request; returns flags, refs, memory hits, budgets |
+| `reference/playbook.md` | **How to work on any request**: reaction protocol, decoding intent, extracting best output from the same model, codebase habits, generalization rule |
 | `reference/fuzzy-terms.md` | Decoding common vague words into concrete requirements |
 | `reference/questioning.md` | When/how to ask, question tools, A/B demos, architecture forks |
-| `reference/research.md` | When to search, what to research, avoiding stale practice |
+| `reference/research.md` | **How to research and search the web**: question-first, query craft, source hierarchy, freshness, reporting |
 | `reference/verification.md` | Definition of done, risk map, what to check and report |
-| `reference/memory.md` | How preferences are stored, scoped, and learned |
-| `reference/design-references.md` | Starting points for visual directions (not templates to copy) |
+| `reference/memory.md` | How meaning-memory is stored, scoped, and learned |
+| `reference/design-references.md` | Visual direction heuristics + **how to find and use UI references** |
 | `templates/brief.md` | Shape of the translated brief and assumption diff |
+
+All reference files describe **how to do it**, not what to do for one example. Apply the method to whatever the user brings; never hardcode a fix for an example you saw in the docs.
