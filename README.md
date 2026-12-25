@@ -38,9 +38,11 @@ It is for every builder who knows what they mean but not yet the words.
 | `templates/brief.md` | Translated brief template |
 | `examples/` | Worked examples (purple slop, comic book) |
 | `scripts/triage.py` | Deterministic router: flags, refs to load, memory hits, budgets |
+| `scripts/demo.py` + `templates/demo.html` | Two-demo scaffold: `demo-a.html` + `demo-b.html`, same copy, two directions |
+| `scripts/eval_triage.py` + `evals/cases.json` | Deterministic eval cases (12) and runner |
 | `scripts/memory.py` | Tiny meaning-memory CLI — Python 3 stdlib only |
-| `tests/test_memory.py` | Stdlib unittest suite for the memory CLI |
-| `tests/test_triage.py` | Stdlib unittest suite for the triage router |
+| `tests/` | Unittest suite: memory, triage, demo scaffold, eval cases (19 tests) |
+| `evals/README.md` | Behavioural eval protocol + rubric per case |
 
 ```bash
 # try the router yourself

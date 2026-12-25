@@ -117,7 +117,8 @@ class TriageTest(unittest.TestCase):
         raw = json.dumps(plan, ensure_ascii=False, separators=(",", ":"))
         parsed = json.loads(raw)
         self.assertEqual(parsed["flags"]["demo"], True)
-        self.assertNotIn(": ", raw)
+        self.assertNotIn("\n", raw)
+        self.assertIn('"flags":{', raw)
         self.assertLess(len(raw), 1500)
         self.assertIn("trivial: no", self.triage.render_text(plan))
 

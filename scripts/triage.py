@@ -47,7 +47,7 @@ VAGUE = [
     "better", "good", "nice", "improve", "improvement", "optimize", "fix it",
     "make it work", "polished", "smooth", "simple", "unique", "fast", "faster",
     "secure", "scalable", "production ready", "accessible", "accessibility",
-    "responsive", "professional", "fix the", "make the",
+    "responsive", "professional",
 ]
 
 # Architecture / high-stakes choices.
@@ -57,7 +57,7 @@ ARCH = [
     "state management", "auth", "authentication", "security", "encryption",
     "storage", "queue", "cache", "infra", "api design", "schema", "migrate",
     "migration", "payment", "billing", "production", "multi-tenant", "realtime",
-    "real-time",
+    "real-time", "postgres", "postgresql", "sqlite", "mysql", "mongodb", "redis",
 ]
 
 # Requests where the current world matters (must be looked up, not recalled).
@@ -170,7 +170,7 @@ def triage(request: str) -> Dict[str, Any]:
         next_steps.append("Skip the skill ceremony. Do the task directly.")
     else:
         if demo and ask:
-            next_steps.append("Show 2 tiny self-contained HTML variants (same copy), then ask via the structured question tool.")
+            next_steps.append("Show 2 tiny self-contained HTML variants (same copy) - scaffold: `python scripts/demo.py \"<headline>\"` - then ask via the structured question tool.")
         elif ask:
             next_steps.append("Write consequences for each option, then ask via the structured question tool.")
         else:

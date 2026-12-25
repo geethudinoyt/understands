@@ -34,13 +34,23 @@ Rules:
 
 ### Visual ambiguity → two tiny demos
 
-For "comic book", "not AI slop", "make it pop", "modern" — do not ask what they mean. **Make two small self-contained HTML files** (one per direction), each showing the same content in a clearly different treatment, plus one reference link if useful, then ask via the question tool:
+For "comic book", "not AI slop", "make it pop", "modern" — do not ask what they mean. **Make two small self-contained HTML files** (one per direction), each showing the same content in a clearly different treatment, plus one reference link if useful, then ask via the question tool.
+
+**Scaffold first** (cheap, consistent, same copy in both):
+
+```bash
+python scripts/demo.py "<headline>" --subtitle "<same copy for both>"
+```
+
+That writes `demo-a.html` (editorial warm) and `demo-b.html` (neo-brutalist) from one shared template; the direction lives in CSS custom properties at the top of each file (`--bg`, `--ink`, `--primary`, `--accent`, `--border`, `--shadow`, `--font-*`). Edit only the direction/visuals to fit the decoded term — keep the copy identical. Or write two small HTML files yourself if the scaffold does not fit.
+
+Then ask:
 
 - Option A: "Comic cover — thick ink outlines, halftone dots, flat saturated palette, offset shadows"
 - Option B: "Zine — black and white, hand-drawn feel, one red accent"
 - Other: "describe it, or paste a reference"
 
-Keep each demo under ~200 lines, same copy in both, and serve/open them so the user can compare side by side. This costs less than building the full wrong thing.
+Keep each demo small (same copy in both), and open them so the user can compare side by side. This costs less than building the full wrong thing.
 
 ### Architecture ambiguity → consequences, then fork
 

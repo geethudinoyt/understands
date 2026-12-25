@@ -2,6 +2,19 @@
 
 All notable changes to this skill are recorded here. Format loosely follows Keep a Changelog; version loosely follows SemVer.
 
+## [0.6.0] — 2026-12-26
+
+### Added
+- `scripts/demo.py` + `templates/demo.html`: one-command two-demo scaffold (`demo-a.html` editorial warm, `demo-b.html` neo-brutalist) with the same copy, direction driven by CSS variables; refuses overwrite without `--force`; `--json` output.
+- `evals/cases.json` (12 cases) + `scripts/eval_triage.py`: deterministic evals for trivial/flags/budgets/refs, isolated from real memory.
+- `tests/test_demo.py` (4 tests), `tests/test_evals.py` (runs all eval cases).
+- `evals/README.md` + `evals/runs/TEMPLATE.md`: behavioural eval protocol (7 checks per case, per model).
+- Triage next-step for `demo=yes` now points to `scripts/demo.py`.
+
+### Changed
+- Triage vague list no longer has over-broad `fix the` / `make the`; added Postgres/SQLite/MySQL/Mongo/Redis to architecture signals.
+- `SKILL.md` step 5 and `reference/questioning.md` reference the demo scaffold.
+
 ## [0.5.0] — 2026-12-26
 
 ### Added
