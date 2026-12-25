@@ -1,0 +1,88 @@
+# Questioning, Demos and Forks
+
+Asking is not the goal. **Asking when the wrong guess is expensive** is the goal. Everything else is a default you state and move on with.
+
+## The cost test
+
+Before asking, estimate:
+
+> **Cost of a wrong guess** ≈ (how likely is my default wrong?) × (how expensive is it to redo?)
+
+- Low × low → just do it, state the assumption in one line.
+- High × expensive → ask or show before building.
+- Uncertain about the user's taste → show a cheap demo instead of asking an abstract question.
+
+Typical **high-stakes** choices: visual identity, public UX, architecture/stack, data model, security, money, deleting data, scope of a client deliverable.
+
+Typical **low-stakes** choices: variable names, file layout, 50ms timing tweaks, copy on a draft, any default that is one line to change later.
+
+## Use the structured question tool
+
+OpenCode, Claude Code, Antigravity and others expose a multiple-choice question tool. **Use it as the default way to ask** — questions inside long prose get skimmed and the user replies "continue".
+
+Rules:
+
+- 1 round, at most **4 questions**, related things batched together.
+- Each question has **concrete options** plus an escape hatch ("something else — tell me").
+- The option labels describe *outcomes*, not implementation: "Bright comic cover — bold ink outlines, halftone, bright flat colors" beats "variant B".
+- Put the recommended option first when you have a reasoned default, and say why in one short line.
+- Never ask a question the repo, web, or memory already answers.
+- If the tool is unavailable, use a short numbered list with a single question, not five paragraphs.
+- If the user ignores or skips the question, proceed with the stated default.
+
+## Show, don't ask
+
+### Visual ambiguity → two tiny demos
+
+For "comic book", "not AI slop", "make it pop", "modern" — do not ask what they mean. **Make two small self-contained HTML files** (one per direction), each showing the same content in a clearly different treatment, plus one reference link if useful, then ask via the question tool:
+
+- Option A: "Comic cover — thick ink outlines, halftone dots, flat saturated palette, offset shadows"
+- Option B: "Zine — black and white, hand-drawn feel, one red accent"
+- Other: "describe it, or paste a reference"
+
+Keep each demo under ~200 lines, same copy in both, and serve/open them so the user can compare side by side. This costs less than building the full wrong thing.
+
+### Architecture ambiguity → consequences, then fork
+
+Never present only "Option A vs Option B" with no outcomes. Write:
+
+```
+Option A — <name>
+  You get: <what the user sees/gets>
+  Cost: <speed to build, money, complexity, lock-in>
+  Gives up: <what it makes hard later>
+
+Option B — <name>
+  You get: ...
+  Cost: ...
+  Gives up: ...
+
+My recommendation: A, because <one sentence tied to your audience/constraints>.
+```
+
+Then ask "Which do you want — A, B, or something else?" (question tool). If you can cheaply prototype one to learn something, do that first and say what it showed.
+
+### Unknown domain → research first, then ask fewer, better questions
+
+If the user asks for something in a field you know only shallowly (or that moves fast), do a quick research pass (see `research.md`) before asking. Questions should show you did the homework. See `research.md` for the current-practice examples.
+
+## Questions that change the build (research context)
+
+Before building something user-facing or non-trivial, know:
+
+- Who is it for — hobby, paid client work, a company's product, a founder with a budget?
+- Who is the audience, and on what devices/bandwidth (high-end, mid-range, low-end)?
+- What does success look like — what is the one thing the user will judge?
+- What is out of scope / off-limits (budget, brand color, language, existing stack)?
+- Is there an existing thing this must fit into?
+
+Ask these only when the answer isn't obvious and would change what you build. Otherwise state your assumptions in the brief.
+
+## Question budget by task size
+
+| Task size | Max questions |
+|---|---|
+| One-line fix / clear edit | 0 |
+| Small feature | 0–1 |
+| Visual/UX change with taste at stake | 1 round of 2–3 options or a 2-demo comparison |
+| New project / architecture / client deliverable | 1 round of 3–4, then proceed and state remaining assumptions |
