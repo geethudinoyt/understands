@@ -197,7 +197,7 @@ def audit() -> Dict[str, Any]:
 
 
 def render_text(data: Dict[str, Any]) -> str:
-    lines = [f"understands audit — v{data['version']} — {'OK' if data['ok'] else 'FAIL'}"]
+    lines = [f"understands audit - v{data['version']} - {'OK' if data['ok'] else 'FAIL'}"]
     for name, p in data["profiles"].items():
         mark = "OVER" if p["over_budget"] else "ok"
         lines.append(
@@ -211,7 +211,7 @@ def render_text(data: Dict[str, Any]) -> str:
         lines.append("command issues:")
         lines += [f"  - {i}" for i in data["commands"]["issues"]]
     else:
-        lines.append(f"commands: {data['commands']['count']} files, max body {data['commands']['max_body_lines']} lines (limit {MAX_COMMAND_BODY_LINES}) — ok")
+        lines.append(f"commands: {data['commands']['count']} files, max body {data['commands']['max_body_lines']} lines (limit {MAX_COMMAND_BODY_LINES}) - ok")
     if data["frontmatter_issues"]:
         lines.append("frontmatter issues:")
         lines += [f"  - {i}" for i in data["frontmatter_issues"]]

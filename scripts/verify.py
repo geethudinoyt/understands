@@ -28,6 +28,11 @@ STEPS: List[Tuple[str, List[str]]] = [
 ]
 
 
+def _safe(text: str) -> str:
+    """ASCII-safe so the summary never crashes on any terminal encoding."""
+    return text.encode("ascii", "replace").decode("ascii")
+
+
 def run_step(name: str, cmd: List[str]) -> bool:
     proc = subprocess.run(
         cmd, cwd=str(ROOT), capture_output=True, text=True,
@@ -38,11 +43,15 @@ def run_step(name: str, cmd: List[str]) -> bool:
     combined = (proc.stdout or "") + "\n" + (proc.stderr or "")
     tail = [line for line in combined.splitlines() if line.strip()][-3:]
     for line in tail:
-        print("       " + line.strip())
+        print("       " + _safe(line.strip()))
     return passed
 
 
 def main() -> int:
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[attr-defined]
+    except Exception:
+        pass
     version = (ROOT / "VERSION").read_text(encoding="utf-8").strip() if (ROOT / "VERSION").exists() else "?"
     print(f"understands verify — v{version}")
     ok = True
