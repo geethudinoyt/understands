@@ -51,7 +51,7 @@ It is for every builder who knows what they mean but not yet the words.
 | `scripts/toggle.py` | On/off switch (`/understands` command calls it) |
 | `commands/` | Slash-command templates: `/understands` (toggle) and `/tellme` (explain project/topic) for OpenCode + Claude Code |
 | `scripts/demo.py` + `templates/demo.html` | Blank demo scaffold: `demo-a.html` + `demo-b.html` (up to `--count 8`) with same copy and **no baked theme** — you design the directions from research |
-| `scripts/eval_triage.py` + `evals/cases.json` | Deterministic eval cases (12) and runner |
+| `scripts/eval_triage.py` + `evals/cases.json` | Deterministic eval cases (15) and runner |
 | `scripts/memory.py` | Tiny meaning-memory CLI — Python 3 stdlib only |
 | `tests/` | Unittest suite: memory, triage, demo scaffold, eval cases (19 tests) |
 | `evals/README.md` | Behavioural eval protocol + rubric per case |

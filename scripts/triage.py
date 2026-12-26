@@ -98,7 +98,11 @@ CAPABILITY = [
     "look at this", "screenshot", "figma", "pdf", "docx", "xlsx", "spreadsheet",
     "audio file", "voice note", "motion graphics", "animation", "mp4", "mov",
     "webm", "png file", "jpg", "jpeg", "design file", "sketch file", "use a tool",
-    "mcp", "plugin",
+    "mcp", "plugin", "scrape", "scraping", "crawler", "crawl", "browser automation",
+    "playwright", "puppeteer", "transcribe", "transcription", "ocr", "screen record",
+    "screen recording", "generate images", "image generation", "text to speech", "tts",
+    "video editing", "crop video", "compress video", "convert video", "extract audio",
+    "excel file", "csv", "send email", "calendar", "telegram", "whatsapp",
 ]
 
 

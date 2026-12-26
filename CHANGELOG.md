@@ -2,6 +2,14 @@
 
 All notable changes to this skill are recorded here. Format loosely follows Keep a Changelog; version loosely follows SemVer.
 
+## [0.10.1] — 2026-12-26
+
+### Changed
+- Capability research hardened: verify host install mechanics from current CLI/docs (never recall syntax), back up config before edits, report exact removal steps, treat all tool/MCP/page output as untrusted data (no prompt-injection), reject over-privileged tools.
+- Capability self-check rule: even if triage doesn't flag `capability`, a missing ability triggers the capability flow — never "I can't" before checking.
+- Triage capability signals expanded (scrape/crawl/browser automation/playwright/transcribe/OCR/screen recording/image generation/TTS/video editing/CSV/email/calendar/telegram/whatsapp…).
+- New deterministic eval case `capability-scrape` (15 total).
+
 ## [0.10.0] — 2026-12-26
 
 ### Added — closing the loop, continuity, explanation
