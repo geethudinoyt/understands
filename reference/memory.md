@@ -91,10 +91,22 @@ Optional env vars:
 
 Read/write the JSON files directly with the file tool, keeping the compact shape above. If a file does not exist, create it with `{"version":1,"entries":[]}`.
 
+## Memory hygiene
+
+- **Latest explicit instruction beats stale memory.** The user's words today override an older saved entry; follow the user first, then update/forget the entry.
+- **Repeated confirmations raise confidence:** the same kind of choice twice independently → save as a preference with `--confidence 0.8` and say so; explicit correction/confirmation → 0.9+.
+- **Conflict:** if memory says one thing and the user says another, follow the user, ask one clarifying question before overwriting, and update with the new evidence.
+- **Silence is not feedback.** Never infer a preference from the user not responding or clicking "continue".
+- **Forget on request** immediately ("forget that", "don't remember this"); do not re-add without new confirmation.
+- **Show applied preferences** in the brief when they shaped a decision ("using your preference: two options first").
+- **Maintenance:** run `compact` after growth/large edits; `stats` should stay a few KB — caps prevent runaway size.
+- **Never store** prompts, transcripts, project decisions (those live in the project notebook), secrets or personal data.
+
 ## How the skill uses memory
 
 - On every non-trivial task, `resolve` the fuzzy terms the user used before acting; consult the triage plan's `memory` hits.
 - Run `profile` when you are unsure how this user likes to be asked / shown options — apply saved preferences like a colleague's habits. Never invent a preference you did not save.
+- After delivery (taste/utility work), ask the one-question mini retro ("what should I keep/change next time?") and save only explicit answers, with short evidence.
 - If a meaning applies, **say so briefly** ("Using your 'colorful' = multi-accent palette") — the user sees the system learning.
 - If the user contradicts memory ("today colorful should be neon"), use today's meaning and update the entry with evidence.
 - An explicit instruction always beats memory. Memory is a default, not a leash.

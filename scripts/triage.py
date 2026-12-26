@@ -135,6 +135,16 @@ def memory_hits(text: str, limit: int = 5) -> List[Dict[str, Any]]:
     return out
 
 
+def notebook_info() -> Optional[Dict[str, Any]]:
+    path = Path.cwd() / ".understands" / "project.md"
+    if path.exists():
+        try:
+            return {"path": ".understands/project.md", "bytes": path.stat().st_size}
+        except OSError:
+            return {"path": ".understands/project.md", "bytes": 0}
+    return None
+
+
 def disabled_plan() -> Dict[str, Any]:
     flags = {"ask": False, "demo": False, "research": False, "learn": False, "ui_plan": False, "capability": False}
     return {
@@ -148,6 +158,7 @@ def disabled_plan() -> Dict[str, Any]:
         "demos_max": 0,
         "refs": [],
         "memory": [],
+        "notebook": None,
         "next": ["Skill disabled by the user; skip the skill and do the task normally."],
     }
 
@@ -270,6 +281,7 @@ def triage(request: str) -> Dict[str, Any]:
         "demos_max": 2 if demo else 0,
         "refs": refs,
         "memory": mem_hits,
+        "notebook": notebook_info(),
         "next": next_steps,
     }
 
@@ -296,6 +308,8 @@ def render_text(plan: Dict[str, Any]) -> str:
             lines.append(f"  - {h['term']}{domain} [{h['scope']}]: {means}")
     else:
         lines.append("memory: none")
+    nb = plan.get("notebook")
+    lines.append(f"notebook: {nb['path']} ({nb['bytes']} bytes) - read it first, update it after confirmed decisions" if nb else "notebook: none")
     lines.append("next:")
     for step in plan["next"]:
         lines.append(f"  - {step}")

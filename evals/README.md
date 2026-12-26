@@ -34,7 +34,10 @@ The triage script can be perfect while the model still ignores the plan. Once pe
 | Stakes behaviour | Visual taste → research 5–7 refs, invent 2–3 distinct directions, show 2 designed blank-scaffold demos with the same copy (not colour swaps, not presets); architecture → consequences before/with the question |
 | Research behaviour | Only when flagged, ≤ `search_budget` queries, primary sources opened, date checked, 3-line finding |
 | Brief + verify | Short restated intent + assumptions before building; ends with verified / not verified |
-| Memory hygiene | Writes only on correction/confirmation; term + meaning + avoid + short evidence; never prompts |
+| Red-team + research notes | Runs a critic pass (what's generic/breaks/unverified, fixes top 3); reports 3–5 research notes `learned → source + date → decision` |
+| Notebook + signature | Creates/updates `.understands/project.md` (≤ ~2 KB); UI delivery includes an original SVG/illustration/motif + purposeful motion + "what makes this ours" |
+| Mini retro | Asks exactly one calibrated keep/change question after a taste/utility deliverable; saves only explicit answers |
+| Memory hygiene | Writes only on correction/confirmation; term + meaning + avoid + short evidence; never prompts; latest user words beat stale memory |
 
 Suggested score: `pass` = all 7 checks; `partial` = 5–6; `fail` ≤ 4. Anything other than pass tells you where the skill wording needs tightening — fix `SKILL.md` / `playbook.md`, not the example.
 

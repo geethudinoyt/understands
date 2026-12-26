@@ -77,6 +77,10 @@ Then ask "Which do you want — A, B, or something else?" (question tool). If yo
 
 If the user asks for something in a field you know only shallowly (or that moves fast), do a quick research pass (see `research.md`) before asking. Questions should show you did the homework. See `research.md` for the current-practice examples.
 
+## Understanding check (before high-stakes work)
+
+Before a costly build, show a 3-line restatement of what you believe the user wants (what / constraints / what done looks like) and ask in the question tool with options *Yes, go ahead* · *Something's off — correct me* (the user types the correction). This catches a misread before any tokens are spent on building. It is not a replacement for demos when taste is in scope.
+
 ## Questions that change the build (research context)
 
 Before building something user-facing or non-trivial, know:
@@ -84,10 +88,11 @@ Before building something user-facing or non-trivial, know:
 - Who is it for — hobby, paid client work, a company's product, a founder with a budget?
 - Who is the audience, and on what devices/bandwidth (high-end, mid-range, low-end)?
 - What does success look like — what is the one thing the user will judge?
+- What are the **anti-goals** — what must it NOT be (the "not another Instagram clone" constraint)?
 - What is out of scope / off-limits (budget, brand color, language, existing stack)?
-- Is there an existing thing this must fit into?
+- Are there references the user loves or hates? Is there an existing thing this must fit into?
 
-Ask these only when the answer isn't obvious and would change what you build. Otherwise state your assumptions in the brief.
+Ask these only when the answer isn't obvious and would change what you build. Otherwise state your assumptions in the brief. Capture confirmed answers in the project notebook and working-style preferences in `memory.py`.
 
 ## Question budget by task size
 

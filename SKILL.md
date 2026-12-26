@@ -42,13 +42,14 @@ It prints a compact plan (~15 lines): flags (`ask`, `demo`, `research`, `learn`,
 - `learn=no` → do not write memory.
 - `ui_plan=no` → no UI research pass; `ui_plan=yes` → run the `ui-craft.md` pass before coding (budget `ui_search_budget`).
 - `capability=no` → no tool/MCP shopping; `capability=yes` → check existing tools, research one candidate, ask before installing.
+- **`notebook:`** — if a project notebook (`.understands/project.md`) exists, **read it first**: goal/audience, constraints, chosen direction, tokens, decisions, research ledger, open questions. If none exists and this is a non-trivial project, create it after the brief (`python scripts/notebook.py init`) and keep it current (≤ ~2 KB; `show`/`compact`).
 - Re-run triage only if the request changes substantially, not per message.
 
 ## The loop
 
-1. **Capture, don't interrupt.** Let the user finish. Never ask a question while they are still dumping context.
-2. **Restate intent in one or two lines.** "You want X so that Y; constraints A, B." If you cannot, that is your one question.
-3. **Use memory hits from triage.** Run `python scripts/memory.py resolve "<term>" --domain <domain>` only for a term that matters and was not caught, and `python scripts/memory.py profile` to apply confirmed working-style preferences (how this user likes to be asked, shown options, explained). Memory is a tiny dictionary of **confirmed meanings and preferences** — never prompts, chats, or summaries. If the user has a recorded meaning, apply it and say so in five words.
+1. **Capture, don't interrupt.** Let the user finish. Never ask a question while they are still dumping context. Read the triage notebook hint and, if present, `.understands/project.md` first.
+2. **Restate intent in one or two lines.** "You want X so that Y; constraints A, B." For high-stakes work also give a 3-line **understanding check** ("what I think you want / constraints / what done looks like") and offer a "something's off — correct me" escape. Read the repo/files/memory/notebook before asking anything; never ask what you can find yourself. If you cannot restate it, that is your one question.
+3. **Use memory hits from triage.** Run `python scripts/memory.py resolve "<term>" --domain <domain>` only for a term that matters and was not caught, and `python scripts/memory.py profile` to apply confirmed working-style preferences (how this user likes to be asked, shown options, explained). Memory is a tiny dictionary of **confirmed meanings and preferences** — never prompts, chats, or summaries. If the user has a recorded meaning, apply it and say so in five words; if a preference shaped a choice, name it in the brief.
 4. **Classify the ambiguity.**
    - **Low stakes / reversible** → pick a sensible default, state it in one line, continue. No question.
    - **High stakes / expensive to redo** → ask or show. High stakes means: visual identity, public UX, architecture, stack, data model, security, money, deletion, or anything the user will judge by taste.
@@ -58,13 +59,18 @@ It prints a compact plan (~15 lines): flags (`ask`, `demo`, `research`, `learn`,
    - **`capability=yes` or a missing ability** (can't open a reel/video/PDF/site, need motion graphics, etc.): check existing tools first; if still missing, research one tool/skill/MCP, **ask before installing** anything, verify on a small sample, then re-plan. See `reference/capability-research.md`.
 6. **Research the current world — only when `research=yes`.** Then timebox to `searches` (max 2), prefer official sources, triangulate when it matters (parallel queries if supported), and skip searching if the repo/docs already answer. Fast-moving practice (SEO / AI discoverability, platform limits, device targets, "best" tools) must be looked up, not recalled. Understand the user's real context: hobby vs client vs company, budget, audience, device tier. See `reference/research.md`.
 7. **Translate into expert vocabulary and concrete requirements.** Use `reference/fuzzy-terms.md`, `reference/design-references.md`, user memory, and fresh research. Fill gaps with expert defaults; remember which parts were your defaults.
-8. **State the contract before building.** Emit a short translated brief + assumptions (see `templates/brief.md`). A few bullets (≤ 8 lines), not an essay. Then proceed unless the action is destructive or expensive — do not ask "should I build it?".
-9. **Verify against the brief.** Run it, click it, preview it, test it. Check outputs against the stated definition of done, not just against the code compiling. Say what you did not verify. See `reference/verification.md`.
-10. **Learn — only when `learn=yes` (correction or confirmation).** Record only the understanding — never the prompt, never a transcript — with short evidence. For a meaning:
+8. **State the contract, plan the scope, open the notebook.** Emit a short translated brief + assumptions (see `templates/brief.md`). A few bullets (≤ 8 lines), not an essay. Then proceed unless the action is destructive or expensive — do not ask "should I build it?".
+   - **Multi-step work:** state a short phased plan with checkpoints, build the **vertical slice** (one core flow end-to-end, polished) before secondary features, name what is out of scope, stop at the triage budgets, and check in at milestones.
+   - **Project notebook:** create/update `.understands/project.md` with goal/audience, constraints, direction card + tokens, decisions & why, research ledger (claim — source — date checked), open questions, verified/not verified. Current state only, ≤ ~2 KB; `python scripts/notebook.py show` / `compact` when needed.
+   - **Signature deliverable (UI):** every chosen direction must ship one **original visual asset** made for this product (SVG icon family / illustration / motif / custom component) and one **purposeful motion moment** (keyframes/easing, state feedback, reduced-motion fallback) — tokens recorded in the notebook; one line in the report: *what makes this ours, not a clone*.
+9. **Verify + red-team gate before saying done.** Run it, click it, preview it, test it; compare against the definition of done. Then re-read the brief and the result as a demanding reviewer: *What would the user reject? What looks generic/template-like? What breaks at 360px or in empty/error states? What did I claim without checking?* Fix the top 3 issues first. For high-stakes work, self-score against the rubric; if not clearly good, iterate once before delivering. Report what you verified and did not verify. See `reference/verification.md`.
+10. **Report with research notes and evidence.** Deliver: what changed vs asked (≤ 6 bullets), **research notes (3–5 bullets: what I learned → source + date → how it changed a decision)**, assumptions, verified / not verified, what's next. Show real evidence (test output, screenshot, tool result) instead of claims. Keep it short.
+11. **Learn — only when `learn=yes` (correction or confirmation).** Record only the understanding — never the prompt, never a transcript — with short evidence. For a meaning:
 
     `python scripts/memory.py set "<term>" --means "<meaning>" --avoid "<what they did NOT mean>" --domain <domain> --evidence "<user's words>"`
 
-    For a confirmed working-style preference, add `--kind preference` (e.g. term `two-demos-first`, means "show two demo variants before building"). Never record a guess as a preference. Keep the store tiny (caps are enforced by the script). See `reference/memory.md`.
+    For a confirmed working-style preference, add `--kind preference` (e.g. term `two-demos-first`, means "show two demo variants before building"). Memory hygiene: the **latest explicit instruction beats stale memory**; repeated confirmations raise confidence; a conflict between memory and the user's words → follow the user and ask one clarifying question before overwriting; `forget` immediately on request; `compact` occasionally; never record a guess, prompt, or transcript. Keep the store tiny. See `reference/memory.md`.
+12. **Mini retro (one calibrated question).** After a taste/utility deliverable, ask **one** question via the structured tool: *"What should I keep / change next time?"* — options like *Keep this direction · Change the palette · Change layout/type · Less chrome, more work area · Something else*. Save only explicit answers (meaning or `--kind preference` with evidence). If the user picks the same kind of thing twice, save it as a preference at confidence 0.8 and say so in one line. Never infer from silence.
 
 ## Token discipline
 
@@ -84,9 +90,10 @@ It prints a compact plan (~15 lines): flags (`ask`, `demo`, `research`, `learn`,
 - One round, at most four questions, related things batched.
 - Each question offers concrete options plus an "other / something else" escape hatch.
 - **Explain why each question matters** in one line and what changes with the answer ("for paying customers? changes auth + billing"). People answer better when they know why.
-- Ask only what changes what you build, and nothing you can find yourself in the repo, the web, or memory.
+- **Understanding check:** before high-stakes work, show a 3-line restatement (what I think you want / constraints / what done looks like) with a "something's off — correct me" option.
+- Ask only what changes what you build, and nothing you can find yourself in the repo, the web, memory, or the notebook. Discovery gaps worth asking (only the missing ones): audience & outcome, anti-goals ("what it must NOT be"), references loved/hated, constraints/budget, success metric.
 - Prefer a demo, screenshot, or reference over an abstract question.
-- Match the user's language and level; no jargon they did not use first.
+- **Mirror the user:** their language mix, vocabulary, tone and level; no jargon they did not use first; restate in their words.
 - **Not sure?** Low stakes → default + state assumption. High stakes → ask. If the user is also unsure → research 2–3 options within budget and explain each consequence, then ask. If the user says "you decide" → decide, state rationale, proceed — don't bounce the question back.
 - If the user ignores the question, proceed with the stated default and make it easy to change.
 
@@ -100,16 +107,19 @@ It prints a compact plan (~15 lines): flags (`ask`, `demo`, `research`, `learn`,
 - Offering two demos that differ only in colours/fonts, shipping the blank scaffold unstyled, or building from a preset theme instead of research.
 - Applying generic colour/type/SVG/motion without researching the current guidance or checking contrast/states/reduced-motion.
 - Installing tools/MCPs/skills without the user's consent.
-- Learning preferences from your own guesses, or storing prompts/transcripts.
+- Learning preferences from your own guesses, or storing prompts/transcripts; letting stale memory override the user's latest words.
 - Hardcoding today's best practice as permanent truth (last year's SEO checklist, etc.).
-- Declaring "done" without running or looking at the result.
+- Declaring "done" without running or looking at the result — or without the red-team pass, research notes, and honest verified/not-verified.
+- Skipping the project notebook on a multi-session project, or letting it grow past ~2 KB with transcripts.
+- Delivering a UI without an original signature asset or purposeful motion (or skipping the retro question).
 - Asking "do you want me to build it?" instead of building the agreed thing.
 
 ## References
 
 | File | Use it for |
 |---|---|
-| `scripts/triage.py` | Run once per non-trivial request; returns flags, refs, memory hits, budgets |
+| `scripts/triage.py` | Run once per non-trivial request; returns flags, refs, memory hits, notebook hint, budgets |
+| `scripts/notebook.py` + `templates/project.md` | Project notebook (`.understands/project.md`): init/show/compact/path — cross-session project state, ≤ ~2 KB |
 | `scripts/toggle.py` | On/off switch (`/understands` toggles) honoured by triage |
 | `reference/playbook.md` | **How to work on any request**: reaction protocol, decoding intent, extracting best output from the same model, codebase habits, generalization rule |
 | `reference/ui-craft.md` | **UI pass**: think → product/feature research → principles → references → invent directions → AI-slop/logo-swap audit → surface rule → demos → vision loop → verify |

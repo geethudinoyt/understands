@@ -2,6 +2,20 @@
 
 All notable changes to this skill are recorded here. Format loosely follows Keep a Changelog; version loosely follows SemVer.
 
+## [0.10.0] — 2026-12-26
+
+### Added — closing the loop, continuity, explanation
+- **Project notebook** (`scripts/notebook.py` + `templates/project.md`, `tests/test_notebook.py`): `.understands/project.md` (≤ ~2 KB) with goal/audience, constraints, chosen direction card + tokens, decisions, research ledger (claim — source — date), open questions, verified/not verified. Triage prints a `notebook:` hint; SKILL loop reads it first and creates/updates it.
+- **`/explain` slash command** (`commands/opencode/explain.md`, `commands/claude-code/explain.md`): explains a given topic, or the whole project when left blank — simple words, language mix, research notes, glossary, verified/not verified.
+- **Red-team gate** in SKILL step 9 / playbook / ui-craft / visual-craft: before "done", critique against brief + definition of done (what's rejected/generic/broken/unverified), fix top 3; self-score high-stakes and iterate once if needed.
+- **Research notes in every report** (3–5 bullets: learned → source + date → how it changed a decision) + research ledger in notebook.
+- **Mini retro** (SKILL step 12): one calibrated structured question after taste/utility delivery ("what should I keep/change next time?"); save only explicit answers; two consistent choices → preference confidence 0.8; never infer from silence.
+- **Understanding check** (questioning.md/playbook): 3-line restatement + "something's off — correct me" option before high-stakes work; read repo/files/memory/notebook before asking; anti-goals & discovery gaps; mirror the user's language/vocabulary.
+- **Signature deliverables** (ui-craft/visual-craft): every UI direction ships one original visual asset (SVG icon family / illustration / motif / component) and one purposeful motion moment with reduced-motion fallback + one line "what makes this ours, not a clone"; tokens recorded in notebook.
+- **Scope & plan discipline**: phases/checkpoints, vertical slice first, out-of-scope named, stop at budgets (playbook §1/§6).
+- **Memory hygiene** (memory.md): latest explicit words beat stale memory; repeated confirmations raise confidence; conflict → follow user + one question; silence is not feedback; forget on request; show applied preferences; compact regularly.
+- Behavioural eval rubric rows added: red-team + research notes, notebook + signature, mini retro.
+
 ## [0.9.0] — 2026-12-26
 
 ### Added — deeper research + craft (method, no fixed recipes)

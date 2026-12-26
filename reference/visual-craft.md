@@ -62,5 +62,6 @@ No fixed palettes, recipes or style names here. Everything below is **how to res
 ## Finish like a craftsperson
 
 - Tokens → components → states → responsive → accessibility → performance → final polish.
+- **Record in the project notebook:** tokens file/key values, the signature SVG/illustration asset and the signature motion (what/where/why), so later sessions and pages stay consistent.
 - Look at the rendered page at real sizes (screenshot + vision if available; otherwise DOM/CSS checks): alignment, spacing rhythm, optical balance, contrast, copy tone, consistency, edge cases (long text, empty, error, 360px).
-- Run a final **AI-slop + logo-swap audit**; fix the top 3 issues; report what you verified and what you did not.
+- Run a final **AI-slop + logo-swap + red-team audit**; fix the top 3 issues; report what you verified and what you did not, with research notes (learned → source + date → decision) and one line on what makes this ours.
