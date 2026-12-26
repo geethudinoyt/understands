@@ -6,7 +6,7 @@ All notable changes to this skill are recorded here. Format loosely follows Keep
 
 ### Added — closing the loop, continuity, explanation
 - **Project notebook** (`scripts/notebook.py` + `templates/project.md`, `tests/test_notebook.py`): `.understands/project.md` (≤ ~2 KB) with goal/audience, constraints, chosen direction card + tokens, decisions, research ledger (claim — source — date), open questions, verified/not verified. Triage prints a `notebook:` hint; SKILL loop reads it first and creates/updates it.
-- **`/explain` slash command** (`commands/opencode/explain.md`, `commands/claude-code/explain.md`): explains a given topic, or the whole project when left blank — simple words, language mix, research notes, glossary, verified/not verified.
+- **`/tellme` slash command** (`commands/opencode/tellme.md`, `commands/claude-code/tellme.md`): explains a given topic, or the whole project when left blank — simple words, language mix, research notes, glossary, verified/not verified.
 - **Red-team gate** in SKILL step 9 / playbook / ui-craft / visual-craft: before "done", critique against brief + definition of done (what's rejected/generic/broken/unverified), fix top 3; self-score high-stakes and iterate once if needed.
 - **Research notes in every report** (3–5 bullets: learned → source + date → how it changed a decision) + research ledger in notebook.
 - **Mini retro** (SKILL step 12): one calibrated structured question after taste/utility delivery ("what should I keep/change next time?"); save only explicit answers; two consistent choices → preference confidence 0.8; never infer from silence.

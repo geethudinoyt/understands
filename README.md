@@ -27,7 +27,7 @@ It is for every builder who knows what they mean but not yet the words.
 11. **Has an on/off switch** — `/understands` toggles the skill; when off, triage prints `understands: off` and the skill is skipped.
 12. **Continues across sessions** — a tiny project notebook (`.understands/project.md`) keeps goal, chosen direction, tokens, decisions, research ledger and open questions; the agent reads it first and keeps it current.
 13. **Finishes like a reviewer and learns like a teammate** — red-team pass against the brief, 3–5 research notes in the report, one-question mini retro after delivery, memory only from explicit answers.
-14. **Explains things simply** — `/explain` explains the whole project (or a topic you name) in plain language from the notebook + research ledger.
+14. **Explains things simply** — `/tellme` explains the whole project (or a topic you name) in plain language from the notebook + research ledger.
 
 ## Files
 
@@ -49,7 +49,7 @@ It is for every builder who knows what they mean but not yet the words.
 | `scripts/triage.py` | Deterministic router: flags (`ask/demo/research/learn/ui_plan/capability`), refs, memory hits, notebook hint, budgets |
 | `scripts/notebook.py` + `templates/project.md` | Tiny project notebook (`.understands/project.md`): init/show/compact/path |
 | `scripts/toggle.py` | On/off switch (`/understands` command calls it) |
-| `commands/` | Slash-command templates: `/understands` (toggle) and `/explain` (explain project/topic) for OpenCode + Claude Code |
+| `commands/` | Slash-command templates: `/understands` (toggle) and `/tellme` (explain project/topic) for OpenCode + Claude Code |
 | `scripts/demo.py` + `templates/demo.html` | Blank demo scaffold: `demo-a.html` + `demo-b.html` (up to `--count 8`) with same copy and **no baked theme** — you design the directions from research |
 | `scripts/eval_triage.py` + `evals/cases.json` | Deterministic eval cases (12) and runner |
 | `scripts/memory.py` | Tiny meaning-memory CLI — Python 3 stdlib only |
@@ -89,10 +89,10 @@ git clone https://github.com/geethudinoyt/understands.git ~/.config/opencode/ski
 # or project-scoped
 git clone https://github.com/geethudinoyt/understands.git .opencode/skills/understands
 
-# optional slash commands (/understands toggles; /explain explains) — Windows PowerShell
+# optional slash commands (/understands toggles; /tellme explains) — Windows PowerShell
 New-Item -ItemType Directory -Force "$env:USERPROFILE\.config\opencode\command" | Out-Null
 Copy-Item "$env:USERPROFILE\.config\opencode\skills\understands\commands\opencode\understands.md" "$env:USERPROFILE\.config\opencode\command\understands.md"
-Copy-Item "$env:USERPROFILE\.config\opencode\skills\understands\commands\opencode\explain.md" "$env:USERPROFILE\.config\opencode\command\explain.md"
+Copy-Item "$env:USERPROFILE\.config\opencode\skills\understands\commands\opencode\tellme.md" "$env:USERPROFILE\.config\opencode\command\tellme.md"
 ```
 
 Claude Code slash commands:
@@ -100,7 +100,7 @@ Claude Code slash commands:
 ```bash
 mkdir -p ~/.claude/commands
 cp ~/.claude/skills/understands/commands/claude-code/understands.md ~/.claude/commands/understands.md
-cp ~/.claude/skills/understands/commands/claude-code/explain.md ~/.claude/commands/explain.md
+cp ~/.claude/skills/understands/commands/claude-code/tellme.md ~/.claude/commands/tellme.md
 ```
 
 ### Toggle on/off

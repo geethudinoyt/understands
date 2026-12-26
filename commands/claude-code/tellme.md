@@ -1,7 +1,7 @@
 ---
-description: Explain this project or a topic in simple words (from the project notebook + research)
+description: Tell me about this project or a topic in simple words (from the project notebook + research)
 ---
-Explain simply, in the user's language mix, using the `understands` skill if available.
+Tell the user simply, in their language mix, using the `understands` skill if available.
 
 Topic / question (may be empty): $ARGUMENTS
 
