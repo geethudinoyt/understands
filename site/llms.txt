@@ -24,18 +24,20 @@
 
 ## Install by prompt (any agent)
 
-Paste this into OpenCode (main target), Claude Code, Antigravity, Codex, Cursor, or any agent with shell access:
+Paste this into OpenCode (main target), Claude Code, Antigravity, Command Code, Codex, Cursor, Gemini CLI, or any agent with shell access:
 
 ```
 Install the "understands" agent skill into this agent, then start using it.
 Repo: https://github.com/geethudinoyt/understands
 1. git clone https://github.com/geethudinoyt/understands.git ~/.understands-repo
-2. Run the installer for your host: python ~/.understands-repo/scripts/install.py --host opencode|claude|antigravity|codex|cursor|generic
+2. Run the installer for your host: python ~/.understands-repo/scripts/install.py --host opencode|claude|antigravity|commandcode|codex|cursor|gemini|generic
    (add --scope project to install into the current repo; Windows: use "$env:USERPROFILE/.understands-repo/scripts/install.py")
 3. Run the verify command it prints; it must end with "ALL AUTOMATED CHECKS PASSED".
 4. Load the installed SKILL.md and follow it; run scripts/triage.py "<request>" first for non-trivial tasks.
 5. Reply with installed path, available commands, verify result.
 ```
+
+Commands: `/understands` (toggle), `/tellme` (plain-word project/topic explanation), `/tools` (missing tools/MCPs, asks before install). Hosts: OpenCode, Claude Code, Command Code, Cursor, Gemini CLI install them as commands; Antigravity installs `/understands` + companion skills `tellme`, `tools`; Codex uses skills `$understands`, `$tellme`, `$tools` (or `/skills`).
 
 Full prompt and host matrix: [INSTALL.md](https://github.com/geethudinoyt/understands/blob/main/INSTALL.md)
 

@@ -148,7 +148,7 @@
         "python \"$skill\"/scripts/verify.py"
     },
     prompt: {
-      hint: "Paste into OpenCode · Claude Code · Antigravity · Codex · Cursor · any agent with shell access",
+      hint: "Paste into OpenCode · Claude Code · Antigravity · Command Code · Codex · Cursor · Gemini CLI · any agent with shell access",
       code:
         'Install the "understands" agent skill into this agent, then start using it.\n\n' +
         "Repo: https://github.com/geethudinoyt/understands\n\n" +
@@ -159,8 +159,10 @@
         "   - OpenCode (default): python ~/.understands-repo/scripts/install.py --host opencode\n" +
         "   - Claude Code:         python ~/.understands-repo/scripts/install.py --host claude\n" +
         "   - Antigravity:         python ~/.understands-repo/scripts/install.py --host antigravity\n" +
+        "   - Command Code:        python ~/.understands-repo/scripts/install.py --host commandcode\n" +
         "   - Codex:               python ~/.understands-repo/scripts/install.py --host codex\n" +
         "   - Cursor:              python ~/.understands-repo/scripts/install.py --host cursor\n" +
+        "   - Gemini CLI:          python ~/.understands-repo/scripts/install.py --host gemini\n" +
         "   - Other (AGENTS.md):   python ~/.understands-repo/scripts/install.py --host generic\n" +
         '   On Windows use "$env:USERPROFILE/.understands-repo/scripts/install.py".\n' +
         "   Add --scope project to install into the current repo instead of your user profile.\n\n" +

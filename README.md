@@ -1,6 +1,6 @@
 # Understands
 
-**Website: [understands.pages.dev](https://understands.pages.dev/)** · **Install by prompt:** see [INSTALL.md](INSTALL.md) (OpenCode, Claude Code, Antigravity, Codex, Cursor, any AGENTS.md agent)
+**Website: [understands.pages.dev](https://understands.pages.dev/)** · **Install by prompt:** see [INSTALL.md](INSTALL.md) (OpenCode · Claude Code · Antigravity · Command Code · Codex · Cursor · Gemini CLI · any AGENTS.md agent)
 
 A portable **agent skill** that turns messy, human prompts into precise intent — then builds the right thing, shows its work, and learns the user's vocabulary.
 

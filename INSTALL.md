@@ -2,9 +2,11 @@
 
 **Website:** https://understands.pages.dev/ · **Repo:** https://github.com/geethudinoyt/understands
 
+Works with **OpenCode** (main target), **Claude Code**, **Google Antigravity**, **Command Code**, **OpenAI Codex**, **Cursor**, **Gemini CLI**, and any agent that reads `AGENTS.md` / `.agents/skills/`.
+
 ## Option A — paste one prompt into your agent (any host)
 
-Copy this into OpenCode, Claude Code, Antigravity, Codex, Cursor — or any agent that can run shell commands. It installs the skill for whatever host it is running in.
+Copy this into OpenCode, Claude Code, Antigravity, Command Code, Codex, Cursor, Gemini CLI — or any agent that can run shell commands. It installs the skill and the slash commands for whatever host it is running in.
 
 ```text
 Install the "understands" agent skill into this agent, then start using it.
@@ -19,8 +21,10 @@ Repo: https://github.com/geethudinoyt/understands
    - OpenCode (default): python ~/.understands-repo/scripts/install.py --host opencode
    - Claude Code:         python ~/.understands-repo/scripts/install.py --host claude
    - Antigravity:         python ~/.understands-repo/scripts/install.py --host antigravity
+   - Command Code:        python ~/.understands-repo/scripts/install.py --host commandcode
    - Codex:               python ~/.understands-repo/scripts/install.py --host codex
    - Cursor:              python ~/.understands-repo/scripts/install.py --host cursor
+   - Gemini CLI:          python ~/.understands-repo/scripts/install.py --host gemini
    - Other (AGENTS.md):   python ~/.understands-repo/scripts/install.py --host generic
    On Windows use "$env:USERPROFILE/.understands-repo/scripts/install.py".
    Add --scope project to install into the current repo instead of your user profile.
@@ -38,22 +42,44 @@ Repo: https://github.com/geethudinoyt/understands
    and the verify result.
 ```
 
-The installer is idempotent — re-run it to update. It copies the skill from your local clone, installs commands / companion skills where the host supports them, and appends one pointer line to `AGENTS.md` / `CLAUDE.md` (added only once).
+The installer is idempotent — re-run it to update. It copies the skill from your local clone, writes host-correct command files / companion skills with the right paths, and appends one pointer line to `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` (added only once).
+
+## Commands per host
+
+| Host | `/understands` | `/tellme` | `/tools` | Installed as |
+|---|---|---|---|---|
+| **OpenCode** (main) | toggles on/off | ✓ | ✓ | `~/.config/opencode/command/*.md` |
+| **Claude Code** | toggles on/off | ✓ | ✓ | `~/.claude/commands/*.md` |
+| **Antigravity** | activates the skill (toggle with `scripts/toggle.py toggle`) | ✓ companion skill | ✓ companion skill | `~/.agents/skills/understands` + `tellme`, `tools` |
+| **Command Code** | toggles on/off | ✓ | ✓ (`/skill:tools` if a built-in shadows it) | `~/.commandcode/commands/*.md` + skills incl. companions |
+| **Cursor** | toggles on/off | ✓ | ✓ | `.cursor/commands/*.md` (or `~/.cursor/commands`) + skills |
+| **Gemini CLI** | toggles on/off | ✓ | ✓ | `~/.gemini/commands/*.toml` + skills |
+| **Codex** | `$understands` (or `/skills`) | `$tellme` | `$tools` | `~/.agents/skills/understands`, `tellme`, `tools` |
+| **Generic** (Copilot, Windsurf, Cline…) | skill via `AGENTS.md`; toggle with `toggle.py toggle` | skill workflow | skill workflow | `.agents/skills/` + `AGENTS.md` |
 
 ## What `scripts/install.py` does per host
 
-| Host | `--host` | User scope (default) | Project scope (`--scope project`) | Commands / extras |
-|---|---|---|---|---|
-| **OpenCode** (main) | `opencode` | `~/.config/opencode/skills/understands` + `~/.config/opencode/command/*.md` + pointer in `~/.config/opencode/AGENTS.md` | `.opencode/skills/understands` + `.opencode/command/` + `AGENTS.md` | `/understands`, `/tellme`, `/tools` |
-| **Claude Code** | `claude` | `~/.claude/skills/understands` + `~/.claude/commands/*.md` + pointer in `~/.claude/CLAUDE.md` | `.claude/skills/understands` + `.claude/commands/` + `CLAUDE.md` | `/understands`, `/tellme`, `/tools` |
-| **Google Antigravity** | `antigravity` | `~/.agents/skills/understands` + companion skills `tellme`, `tools` + rule line in `~/.gemini/config/AGENTS.md` | `.agents/skills/understands` (+ companions) + `AGENTS.md` | `/understands` invokes the skill; `/tellme`, `/tools` as companion skills |
-| **OpenAI Codex** | `codex` | `~/.agents/skills/understands` + pointer in `~/.codex/AGENTS.md` | `.agents/skills/understands` + `AGENTS.md` | skill auto-discovered from `.agents/skills` |
-| **Cursor** | `cursor` | `~/.agents/skills/understands` + pointer in `~/.cursor/AGENTS.md` | `.cursor/skills/understands` + `.cursor/rules/understands.mdc` + `AGENTS.md` | skills auto-loaded; rule file added for project scope |
-| **Anything else** (Copilot, Windsurf, Cline, Gemini CLI… that read `AGENTS.md` / `.agents/skills`) | `generic` (defaults to project scope) | `~/.agents/skills/understands` + pointer in `~/.gemini/AGENTS.md` | `.agents/skills/understands` + `AGENTS.md` | the agent reads the pointer and loads `SKILL.md` |
+| Host | `--host` | User scope (default) | Project scope (`--scope project`) |
+|---|---|---|---|
+| **OpenCode** | `opencode` | `~/.config/opencode/skills/understands` + `~/.config/opencode/command/` + pointer `~/.config/opencode/AGENTS.md` | `.opencode/skills/understands` + `.opencode/command/` + `AGENTS.md` |
+| **Claude Code** | `claude` | `~/.claude/skills/understands` + `~/.claude/commands/` + `~/.claude/CLAUDE.md` | `.claude/skills/understands` + `.claude/commands/` + `CLAUDE.md` |
+| **Antigravity** | `antigravity` | `~/.agents/skills/understands` + companion skills `tellme`, `tools` + `~/.gemini/config/AGENTS.md` | `.agents/skills/understands` + companions + `AGENTS.md` |
+| **Command Code** | `commandcode` | `~/.commandcode/skills/understands` + `~/.commandcode/commands/` + companions + `~/.commandcode/AGENTS.md` | `.commandcode/skills/understands` + `.commandcode/commands/` + `AGENTS.md` |
+| **Codex** | `codex` | `~/.agents/skills/understands`, `tellme`, `tools` + `~/.codex/AGENTS.md` | `.agents/skills/...` + `AGENTS.md` |
+| **Cursor** | `cursor` (project default) | `~/.cursor/skills/understands` + companions + `~/.cursor/commands/` + `~/.cursor/AGENTS.md` | `.cursor/skills/understands` + companions + `.cursor/commands/` + `.cursor/rules/understands.mdc` + `AGENTS.md` |
+| **Gemini CLI** | `gemini` | `~/.gemini/skills/understands` + companions + `~/.gemini/commands/*.toml` + `~/.gemini/GEMINI.md` | `.gemini/...` + `GEMINI.md` |
+| **Generic** | `generic` (project default) | `~/.agents/skills/understands` + companions + `~/.gemini/AGENTS.md` | `.agents/skills/understands` + companions + `AGENTS.md` |
 
-`--host auto` guesses from environment markers (`CLAUDECODE`, `ANTIGRAVITY`, `CODEX_*`, `CURSOR_TRACE_ID`, `OPENCODE*`) and existing config folders — pass `--host` explicitly to be sure.
+`--host auto` guesses from environment markers (`CLAUDECODE`, `ANTIGRAVITY`, `COMMANDCODE`, `CODEX_*`, `CURSOR_TRACE_ID`, `GEMINI_CLI`, `OPENCODE*`) and existing config folders — pass `--host` explicitly to be sure.
 
-Antigravity notes: skills follow the open `SKILL.md` standard (`~/.agents/skills/` or `<workspace>/.agents/skills/`); invoking `/understands` runs the skill itself. Toggle state is still `python scripts/toggle.py toggle` (or say "turn understands off"). Companion skills `tellme` and `tools` are tiny wrappers pointing at the main skill's `reference/tellme.md` and `reference/tools.md`.
+### Host notes
+
+- **OpenCode / Claude Code:** commands are front-matter markdown with `$ARGUMENTS`; they call the installed scripts by absolute path.
+- **Command Code:** custom commands live in `~/.commandcode/commands/` (or `.commandcode/commands/`), named `/understands`, `/tellme`, `/tools` with `$ARGUMENTS`; skills live in `.commandcode/skills/` (priority over `.agents/skills/`). If any host version shadows a custom command with a built-in, the companion skills still work as `/skill:tellme` and `/skill:tools`.
+- **Antigravity:** skills follow the open `SKILL.md` standard and are invoked as `/<skill-name>` — `/understands` runs the skill, `/tellme` and `/tools` are companion skills. Toggle state is `python scripts/toggle.py toggle`.
+- **Cursor:** plain-Markdown commands in `.cursor/commands/` (or `~/.cursor/commands/`) plus skills; a project rule `.cursor/rules/understands.mdc` is added too.
+- **Codex:** custom prompts are deprecated in current Codex; everything is installed as skills in `.agents/skills` (`~/.agents/skills`) — invoke `$understands`, `$tellme`, `$tools`, or pick from `/skills`. The pointer is in `~/.codex/AGENTS.md`.
+- **Gemini CLI:** custom commands are TOML files in `~/.gemini/commands/` (or `.gemini/commands/`) using `{{args}}`; skills live in `~/.gemini/skills/` (or `.gemini/skills/`). After install run `/commands reload` if needed.
 
 ## Option B — manual (OpenCode, main target)
 
@@ -86,12 +112,14 @@ Before non-trivial tasks, load and apply the `understands` skill (`~/.config/ope
 ## Uninstall
 
 - Delete the skill folder (path printed by the installer).
-- Delete the copied command / companion skill files (`understands.md`, `tellme.md`, `tools.md` or `tellme/`, `tools/` skill folders).
-- Remove the `understands` pointer line from the host `AGENTS.md` / `CLAUDE.md`.
-- Optional: delete `~/.understands/` (toggle state, doctor state, local memory/preferences; project notebooks are `.understands/project.md` in repos).
+- Delete the generated command files (`understands`, `tellme`, `tools` — `.md` / `.toml`) and companion skill folders (`tellme/`, `tools/`).
+- Remove the `understands` pointer line from the host `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` and, for Cursor projects, `.cursor/rules/understands.mdc`.
+- Optional: delete `~/.understands/` (toggle state, local memory/preferences); project notebooks are `.understands/project.md` in repos.
 
 ## Troubleshooting
 
-- **Slash command not visible?** Open a new session after install (commands load at session start).
+- **Slash command not visible?** Open a new session after install (OpenCode, Claude Code, Codex). Gemini CLI: run `/commands reload`. Antigravity: reload window or start a new conversation; skills are under `/` or `Plugins → Installed`.
+- **Commands not showing in Codex?** Current Codex uses skills: type `/skills` or `$understands` (or `$tellme`, `$tools`).
+- **Command shadowed in Command Code?** Built-ins win over custom commands by design; use `/skill:tellme` or `/skill:tools` (the companion skills) — or `/skill:understands`.
 - **Windows encoding errors?** Run `python scripts/verify.py` (ASCII-safe output) instead of `audit.py` directly.
-- **Host not listed?** Use `--host generic` or `--host generic --scope project`; it installs to `.agents/skills/understands` and adds an `AGENTS.md` pointer any AGENTS.md-reading agent can follow.
+- **Host not listed?** Use `--host generic` or `--host generic --scope project`; it installs `.agents/skills/understands` + `AGENTS.md` pointer any AGENTS.md-reading agent can follow.

@@ -89,13 +89,70 @@ class InstallTest(unittest.TestCase):
         self.assertTrue((self.project / ".cursor" / "rules" / "understands.mdc").exists())
         self.assertIn("cursor_rule", res)
 
+    def test_commandcode_installs_skill_commands_companions_and_pointer(self):
+        self.mod.install(host="commandcode", scope="user")
+        skill = self.home / ".commandcode" / "skills" / "understands"
+        self.assertTrue((skill / "SKILL.md").exists())
+        for name in ("understands", "tellme", "tools"):
+            cmd = self.home / ".commandcode" / "commands" / f"{name}.md"
+            self.assertTrue(cmd.exists())
+        self.assertIn("$ARGUMENTS", (self.home / ".commandcode" / "commands" / "tellme.md").read_text(encoding="utf-8"))
+        self.assertTrue((self.home / ".commandcode" / "skills" / "tellme" / "SKILL.md").exists())
+        self.assertTrue((self.home / ".commandcode" / "skills" / "tools" / "SKILL.md").exists())
+        pointer = self.home / ".commandcode" / "AGENTS.md"
+        self.assertIn("triage.py", pointer.read_text(encoding="utf-8"))
+        self.assertIn("/skill:tellme", pointer.read_text(encoding="utf-8"))
+
+    def test_codex_installs_skills_and_companion_skills(self):
+        self.mod.install(host="codex", scope="user")
+        skills = self.home / ".agents" / "skills"
+        self.assertTrue((skills / "understands" / "SKILL.md").exists())
+        self.assertTrue((skills / "tellme" / "SKILL.md").exists())
+        self.assertTrue((skills / "tools" / "SKILL.md").exists())
+        pointer = self.home / ".codex" / "AGENTS.md"
+        self.assertIn("$understands", pointer.read_text(encoding="utf-8"))
+        self.assertIn("$tools", pointer.read_text(encoding="utf-8"))
+
+    def test_gemini_installs_toml_commands_and_skills(self):
+        res = self.mod.install(host="gemini", scope="user")
+        skills = self.home / ".gemini" / "skills"
+        self.assertTrue((skills / "understands" / "SKILL.md").exists())
+        self.assertTrue((skills / "tellme" / "SKILL.md").exists())
+        cmds = self.home / ".gemini" / "commands"
+        self.assertTrue((cmds / "understands.toml").exists())
+        tellme = (cmds / "tellme.toml").read_text(encoding="utf-8")
+        self.assertIn("{{args}}", tellme)
+        self.assertIn("prompt = '''", tellme)
+        self.assertIn("description =", tellme)
+        self.assertTrue((cmds / "tools.toml").exists())
+        pointer = self.home / ".gemini" / "GEMINI.md"
+        self.assertIn("/understands", pointer.read_text(encoding="utf-8"))
+        self.assertEqual(len(res["commands"]), 3)
+
+    def test_cursor_project_installs_plain_markdown_commands(self):
+        self.mod.install(host="cursor", scope="project", project=self.project)
+        self.assertTrue((self.project / ".cursor" / "skills" / "understands" / "SKILL.md").exists())
+        self.assertTrue((self.project / ".cursor" / "skills" / "tellme" / "SKILL.md").exists())
+        cmd = self.project / ".cursor" / "commands" / "tellme.md"
+        self.assertTrue(cmd.exists())
+        text = cmd.read_text(encoding="utf-8")
+        self.assertNotIn("$ARGUMENTS", text)
+        self.assertIn("whatever I typed after the command", text)
+        self.assertTrue((self.project / ".cursor" / "commands" / "understands.md").exists())
+        self.assertTrue((self.project / ".cursor" / "commands" / "tools.md").exists())
+
     def test_detect_host_from_env(self):
-        clean = {k: v for k, v in os.environ.items() if k not in ("CLAUDECODE", "CLAUDE_CODE", "CLAUDE_CODE_ENTRYPOINT", "ANTIGRAVITY", "ANTIGRAVITY_IDE", "AGY_SESSION", "CODEX_SANDBOX", "CODEX_HOME", "CODEX_CLI", "CURSOR_TRACE_ID", "CURSOR_AGENT", "OPENCODE", "OPENCODE_SESSION", "OPENCODE_SERVER")}
+        marker_keys = ("CLAUDECODE", "CLAUDE_CODE", "CLAUDE_CODE_ENTRYPOINT", "ANTIGRAVITY", "ANTIGRAVITY_IDE", "AGY_SESSION", "COMMANDCODE", "COMMAND_CODE", "COMMANDCODE_SESSION", "CODEX_SANDBOX", "CODEX_HOME", "CODEX_CLI", "CURSOR_TRACE_ID", "CURSOR_AGENT", "GEMINI_CLI", "GEMINI_CLI_SESSION", "OPENCODE", "OPENCODE_SESSION", "OPENCODE_SERVER")
+        clean = {k: v for k, v in os.environ.items() if k not in marker_keys}
         with mock.patch.dict(os.environ, clean, clear=True):
             os.environ["CLAUDECODE"] = "1"
             self.assertEqual(self.mod._detect_host(), "claude")
         with mock.patch.dict(os.environ, {"ANTIGRAVITY": "1"}, clear=True):
             self.assertEqual(self.mod._detect_host(), "antigravity")
+        with mock.patch.dict(os.environ, {"COMMANDCODE": "1"}, clear=True):
+            self.assertEqual(self.mod._detect_host(), "commandcode")
+        with mock.patch.dict(os.environ, {"GEMINI_CLI": "1"}, clear=True):
+            self.assertEqual(self.mod._detect_host(), "gemini")
 
 
 if __name__ == "__main__":

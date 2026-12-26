@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
-"""Install the understands skill into an AI agent host (OpenCode, Claude Code,
-Antigravity, Codex, Cursor, or any AGENTS.md / .agents/skills agent).
+"""Install the understands skill into an AI agent host.
+
+Supported hosts:
+  opencode      ~/.config/opencode/skills + command/ + AGENTS.md
+  claude        ~/.claude/skills + commands/ + CLAUDE.md
+  antigravity   ~/.agents/skills (+ companion skills tellme, tools) + ~/.gemini/config/AGENTS.md
+  commandcode   ~/.commandcode/skills + commands/ + AGENTS.md (+ companion skills)
+  codex         ~/.agents/skills (+ companion skills tellme, tools) + ~/.codex/AGENTS.md
+  cursor        ~/.cursor/skills + commands/ (+ companion skills) + AGENTS.md
+  gemini        ~/.gemini/skills + commands/*.toml (+ companion skills) + ~/.gemini/GEMINI.md
+  generic       .agents/skills + AGENTS.md (any AGENTS.md / Agent Skills host)
 
 Run from a cloned repo:
     python scripts/install.py --host opencode
-    python scripts/install.py --host claude
-    python scripts/install.py --host antigravity
-    python scripts/install.py --host codex
-    python scripts/install.py --host cursor
-    python scripts/install.py --host generic
     python scripts/install.py --host auto
-Add --scope project (default: user profile) to install into the current repo.
-Use --project PATH to target a different project folder with --scope project.
+Add --scope project to install into the current repo instead of the user profile.
 
-It copies the skill, installs slash commands / companion skills where the host
-supports them, and appends one pointer line to the host's AGENTS.md / CLAUDE.md
-(idempotent). Nothing is downloaded; it works from the local clone.
+Everything is generated locally from the clone (no downloads). Re-running updates
+in place; the pointer line in AGENTS.md/CLAUDE.md/GEMINI.md is added only once.
 
 Python 3.8+, standard library only.
 """
@@ -29,16 +31,38 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 REPO = Path(__file__).resolve().parent.parent
-HOSTS = ("opencode", "claude", "antigravity", "codex", "cursor", "generic")
+HOSTS = ("opencode", "claude", "antigravity", "commandcode", "codex", "cursor", "gemini", "generic")
 IGNORE = shutil.ignore_patterns(
     ".git", "site", ".understands", "__pycache__", "*.pyc", ".agents",
-    ".claude", ".opencode", ".cursor", ".env", ".venv", "node_modules",
+    ".claude", ".opencode", ".cursor", ".commandcode", ".gemini", ".codex",
+    ".env", ".venv", "node_modules",
 )
+COMMANDS = ("understands", "tellme", "tools")
+ARGS_STYLE = {"opencode": "$", "claude": "$", "commandcode": "$", "cursor": "none", "gemini": "braces"}
 
-POINTER_MARKER = "understands-skill"
+
+def _detect_host() -> str:
+    env = os.environ
+    markers = [
+        ("claude", ("CLAUDECODE", "CLAUDE_CODE", "CLAUDE_CODE_ENTRYPOINT")),
+        ("antigravity", ("ANTIGRAVITY", "ANTIGRAVITY_IDE", "AGY_SESSION")),
+        ("commandcode", ("COMMANDCODE", "COMMAND_CODE", "COMMANDCODE_SESSION")),
+        ("codex", ("CODEX_SANDBOX", "CODEX_HOME", "CODEX_CLI")),
+        ("cursor", ("CURSOR_TRACE_ID", "CURSOR_AGENT")),
+        ("gemini", ("GEMINI_CLI", "GEMINI_CLI_SESSION")),
+        ("opencode", ("OPENCODE", "OPENCODE_SESSION", "OPENCODE_SERVER")),
+    ]
+    for host, names in markers:
+        if any(env.get(n) for n in names):
+            return host
+    home = Path.home()
+    for host, folder in (("opencode", ".config/opencode"), ("claude", ".claude"), ("antigravity", ".gemini"), ("commandcode", ".commandcode"), ("codex", ".codex"), ("cursor", ".cursor"), ("gemini", ".gemini")):
+        if (home / folder).exists():
+            return host
+    return "generic"
 
 
-def _pointer_line(skill_dir: Path, host: str = "opencode") -> str:
+def _pointer_line(skill_dir: Path, host: str) -> str:
     skill_md = (skill_dir / "SKILL.md").as_posix()
     triage = (skill_dir / "scripts" / "triage.py").as_posix()
     toggle = (skill_dir / "scripts" / "toggle.py").as_posix()
@@ -46,6 +70,14 @@ def _pointer_line(skill_dir: Path, host: str = "opencode") -> str:
         commands = "Commands: `/understands` toggles the skill, `/tellme` explains in plain words, `/tools` finds missing tools."
     elif host == "antigravity":
         commands = f"Skills: `/understands` activates the skill, `/tellme` explains, `/tools` finds missing tools; toggle with `python \"{toggle}\" toggle`."
+    elif host == "commandcode":
+        commands = f"Commands: `/understands` toggles, `/tellme` explains, `/tools` finds missing tools; if a name is shadowed by a built-in, use `/skill:tellme` or `/skill:tools`. Toggle script: `python \"{toggle}\" toggle`."
+    elif host == "codex":
+        commands = f"Skills: invoke `$understands`, `$tellme` or `$tools` (or pick from `/skills`); toggle with `python \"{toggle}\" toggle`."
+    elif host == "cursor":
+        commands = "Commands/skills: `/understands`, `/tellme`, `/tools` in agent chat; skills also appear under `/skills`."
+    elif host == "gemini":
+        commands = "Commands: `/understands`, `/tellme`, `/tools`; skills also appear under `/skills`. Toggle script: `python \"{toggle}\" toggle`."
     else:
         commands = f"Invoke the skill by name when relevant; toggle with `python \"{toggle}\" toggle`. `/tellme` and `/tools` workflows are in reference/tellme.md and reference/tools.md."
     return (
@@ -55,16 +87,15 @@ def _pointer_line(skill_dir: Path, host: str = "opencode") -> str:
     )
 
 
-def _append_pointer(pointer_file: Path, skill_dir: Path, host: str = "opencode") -> bool:
+def _append_pointer(pointer_file: Path, skill_dir: Path, host: str) -> bool:
     """Append the pointer line once. Returns True if the file changed."""
     text = pointer_file.read_text(encoding="utf-8") if pointer_file.exists() else ""
     line = _pointer_line(skill_dir, host)
     if line in text:
         return False
-    # older manual installs may already mention the skill + triage script in another wording
     if "understands" in text and "triage.py" in text:
         return False
-    block = f"{line}\n"
+    block = line + "\n"
     if text and not text.endswith("\n"):
         text += "\n"
     if not text:
@@ -72,6 +103,62 @@ def _append_pointer(pointer_file: Path, skill_dir: Path, host: str = "opencode")
     pointer_file.parent.mkdir(parents=True, exist_ok=True)
     pointer_file.write_text(text + block, encoding="utf-8")
     return True
+
+
+def _command_text(name: str, skill_dir: Path, host: str) -> Tuple[str, str]:
+    """Return (description, body) for a custom slash command."""
+    sdir = skill_dir.as_posix()
+    style = ARGS_STYLE.get(host, "none")
+    if name == "understands":
+        desc = "Toggle the understands skill on or off"
+        body = (
+            "Run the understands toggle script with the shell tool and reply with ONLY its one-line output:\n\n"
+            f'python "{sdir}/scripts/toggle.py" toggle\n\n'
+            "If the user typed extra words after the command, ignore them."
+        )
+        return desc, body
+    ref = f"{sdir}/reference/{name}.md"
+    if style == "$":
+        args_note = f"Topic / focus (may be empty): $ARGUMENTS"
+    elif style == "braces":
+        args_note = "Topic / focus (may be empty): {{args}}"
+    else:
+        args_note = "Topic / focus: whatever I typed after the command name in my message; if none, use the default below."
+    if name == "tellme":
+        desc = "Tell me about this project or a topic in simple words (from the project notebook + research)"
+        body = (
+            f"Use the understands skill's /tellme workflow at `{ref}`. Read that file and follow it.\n"
+            f"{args_note}\n"
+            "If no topic was given, tell the whole project in simple words (what it is, how it works, design + research reasoning, how to run it, verified/not verified, glossary) from `.understands/project.md` and the repo, in my language mix. No code dumps; say when something is not verifiable."
+        )
+        return desc, body
+    desc = "Find missing tools/MCPs for this project and suggest free ones (asks before installing)"
+    body = (
+        f"Use the understands skill's /tools workflow at `{ref}`. Read that file and follow it.\n"
+        f"{args_note}\n"
+        f"Run `python \"{sdir}/scripts/doctor.py\" --json`, read `.understands/project.md` if present, pick the 1-2 most valuable gaps, research one free/trusted candidate each, explain output impact + caveat briefly, follow the install policy, and ask via the question tool before installing. Keep replies short; skip installs the user declines."
+    )
+    return desc, body
+
+
+def _write_commands(skill_dir: Path, commands_dir: Path, host: str) -> List[Path]:
+    out: List[Path] = []
+    commands_dir.mkdir(parents=True, exist_ok=True)
+    style = ARGS_STYLE.get(host, "none")
+    for name in COMMANDS:
+        desc, body = _command_text(name, skill_dir, host)
+        if style == "braces":
+            target = commands_dir / f"{name}.toml"
+            content = f'description = "{desc}"\nprompt = \'\'\'\n{body}\n\'\'\'\n'
+        elif style == "none":
+            target = commands_dir / f"{name}.md"
+            content = f"# {desc}\n\n{body}\n"
+        else:
+            target = commands_dir / f"{name}.md"
+            content = f"---\ndescription: {desc}\n---\n{body}\n"
+        target.write_text(content, encoding="utf-8")
+        out.append(target)
+    return out
 
 
 def _companion_skill(main_dir: Path, name: str) -> str:
@@ -104,38 +191,6 @@ def _install_companion_skills(skill_dir: Path, skills_root: Path, names: List[st
     return out
 
 
-def _copy_commands(src_sub: str, dst_dir: Path) -> List[Path]:
-    out: List[Path] = []
-    src = REPO / src_sub
-    if not src.exists():
-        return out
-    dst_dir.mkdir(parents=True, exist_ok=True)
-    for path in sorted(src.glob("*.md")):
-        target = dst_dir / path.name
-        shutil.copy2(path, target)
-        out.append(target)
-    return out
-
-
-def _detect_host() -> str:
-    env = os.environ
-    markers = [
-        ("claude", ("CLAUDECODE", "CLAUDE_CODE", "CLAUDE_CODE_ENTRYPOINT")),
-        ("antigravity", ("ANTIGRAVITY", "ANTIGRAVITY_IDE", "AGY_SESSION")),
-        ("codex", ("CODEX_SANDBOX", "CODEX_HOME", "CODEX_CLI")),
-        ("cursor", ("CURSOR_TRACE_ID", "CURSOR_AGENT")),
-        ("opencode", ("OPENCODE", "OPENCODE_SESSION", "OPENCODE_SERVER")),
-    ]
-    for host, names in markers:
-        if any(env.get(n) for n in names):
-            return host
-    if (Path.home() / ".config" / "opencode").exists():
-        return "opencode"
-    if (Path.home() / ".claude").exists():
-        return "claude"
-    return "generic"
-
-
 def install(
     host: str,
     scope: str = "user",
@@ -147,76 +202,85 @@ def install(
     if scope == "project":
         project.mkdir(parents=True, exist_ok=True)
 
-    result: Dict[str, Any] = {"host": host, "scope": scope, "commands": [], "companions": [], "pointer": None, "pointer_changed": False}
+    def t(user_path: Path, project_rel: str) -> Path:
+        return user_path if scope == "user" else project / project_rel
 
-    def target(user_path: Path, project_rel: str) -> Path:
-        if scope == "user":
-            return user_path
-        return project / project_rel
+    commands_dir: Optional[Path] = None
+    commands_style: Optional[str] = None
+    companions: List[str] = []
 
-    # Resolve per-host layout
-    commands_src: Optional[str] = None
     if host == "opencode":
-        skill_dir = target(home / ".config" / "opencode" / "skills" / "understands", ".opencode/skills/understands")
-        commands_dir = target(home / ".config" / "opencode" / "command", ".opencode/command")
-        pointer_file = target(home / ".config" / "opencode" / "AGENTS.md", "AGENTS.md")
-        commands_src = "commands/opencode"
+        skill_dir = t(home / ".config" / "opencode" / "skills" / "understands", ".opencode/skills/understands")
+        commands_dir = t(home / ".config" / "opencode" / "command", ".opencode/command")
+        commands_style = "md_front"
+        pointer_file = t(home / ".config" / "opencode" / "AGENTS.md", "AGENTS.md")
     elif host == "claude":
-        skill_dir = target(home / ".claude" / "skills" / "understands", ".claude/skills/understands")
-        commands_dir = target(home / ".claude" / "commands", ".claude/commands")
-        pointer_file = target(home / ".claude" / "CLAUDE.md", "CLAUDE.md")
-        commands_src = "commands/claude-code"
+        skill_dir = t(home / ".claude" / "skills" / "understands", ".claude/skills/understands")
+        commands_dir = t(home / ".claude" / "commands", ".claude/commands")
+        commands_style = "md_front"
+        pointer_file = t(home / ".claude" / "CLAUDE.md", "CLAUDE.md")
     elif host == "antigravity":
-        skill_dir = target(home / ".agents" / "skills" / "understands", ".agents/skills/understands")
-        commands_dir = None
-        pointer_file = target(home / ".gemini" / "config" / "AGENTS.md", "AGENTS.md")
+        skill_dir = t(home / ".agents" / "skills" / "understands", ".agents/skills/understands")
+        companions = ["tellme", "tools"]
+        pointer_file = t(home / ".gemini" / "config" / "AGENTS.md", "AGENTS.md")
+    elif host == "commandcode":
+        skill_dir = t(home / ".commandcode" / "skills" / "understands", ".commandcode/skills/understands")
+        commands_dir = t(home / ".commandcode" / "commands", ".commandcode/commands")
+        commands_style = "md_front"
+        companions = ["tellme", "tools"]
+        pointer_file = t(home / ".commandcode" / "AGENTS.md", "AGENTS.md")
     elif host == "codex":
-        skill_dir = target(home / ".agents" / "skills" / "understands", ".agents/skills/understands")
-        commands_dir = None
-        pointer_file = target(home / ".codex" / "AGENTS.md", "AGENTS.md")
+        skill_dir = t(home / ".agents" / "skills" / "understands", ".agents/skills/understands")
+        companions = ["tellme", "tools"]
+        pointer_file = t(home / ".codex" / "AGENTS.md", "AGENTS.md")
     elif host == "cursor":
-        # Cursor: project skills preferred (auto-loaded from .cursor/skills or .agents/skills)
-        skill_dir = target(home / ".agents" / "skills" / "understands", ".cursor/skills/understands")
-        commands_dir = None
-        pointer_file = target(home / ".cursor" / "AGENTS.md", "AGENTS.md")
+        skill_dir = t(home / ".cursor" / "skills" / "understands", ".cursor/skills/understands")
+        commands_dir = t(home / ".cursor" / "commands", ".cursor/commands")
+        commands_style = "md_plain"
+        companions = ["tellme", "tools"]
+        pointer_file = t(home / ".cursor" / "AGENTS.md", "AGENTS.md")
+    elif host == "gemini":
+        skill_dir = t(home / ".gemini" / "skills" / "understands", ".gemini/skills/understands")
+        commands_dir = t(home / ".gemini" / "commands", ".gemini/commands")
+        commands_style = "toml"
+        companions = ["tellme", "tools"]
+        pointer_file = t(home / ".gemini" / "GEMINI.md", "GEMINI.md")
     else:  # generic
-        skill_dir = target(home / ".agents" / "skills" / "understands", ".agents/skills/understands")
-        commands_dir = None
-        pointer_file = target(home / ".gemini" / "AGENTS.md", "AGENTS.md")
+        skill_dir = t(home / ".agents" / "skills" / "understands", ".agents/skills/understands")
+        companions = ["tellme", "tools"]
+        pointer_file = t(home / ".gemini" / "AGENTS.md", "AGENTS.md")
 
-    # 1) copy the skill
     if skill_dir.exists():
         shutil.rmtree(skill_dir)
     skill_dir.parent.mkdir(parents=True, exist_ok=True)
     shutil.copytree(repo, skill_dir, ignore=IGNORE)
-    result["skill_dir"] = str(skill_dir)
-    result["skill_md"] = str(skill_dir / "SKILL.md")
 
-    # 2) commands
-    if commands_src and commands_dir is not None:
-        result["commands"] = [str(p) for p in _copy_commands(commands_src, commands_dir)]
+    result: Dict[str, Any] = {
+        "host": host,
+        "scope": scope,
+        "skill_dir": str(skill_dir),
+        "skill_md": str(skill_dir / "SKILL.md"),
+        "commands": [],
+        "companions": [],
+        "pointer": str(pointer_file),
+    }
 
-    # 3) Antigravity companion skills so /tellme and /tools work as slash-invoked skills
-    if host == "antigravity":
-        skills_root = skill_dir.parent
-        result["companions"] = [str(p) for p in _install_companion_skills(skill_dir, skills_root, ["tellme", "tools"])]
-
-    # 4) pointer line in AGENTS.md / CLAUDE.md
-    result["pointer"] = str(pointer_file)
+    if commands_dir is not None and commands_style is not None:
+        result["commands"] = [str(p) for p in _write_commands(skill_dir, commands_dir, host)]
+    if companions:
+        result["companions"] = [str(p) for p in _install_companion_skills(skill_dir, skill_dir.parent, companions)]
     result["pointer_changed"] = _append_pointer(pointer_file, skill_dir, host)
 
-    # 5) cursor project rule (optional, for older Cursor rules discovery)
     if host == "cursor" and scope == "project":
         rule_dir = project / ".cursor" / "rules"
-        if rule_dir.parent.exists() or True:
-            rule_dir.mkdir(parents=True, exist_ok=True)
-            rule = rule_dir / "understands.mdc"
-            rule.write_text(
-                "---\ndescription: understands skill - decode vague prompts, research before UI work, ask when it matters\nalwaysApply: false\n---\n\n"
-                + _pointer_line(skill_dir, host) + "\n",
-                encoding="utf-8",
-            )
-            result["cursor_rule"] = str(rule)
+        rule_dir.mkdir(parents=True, exist_ok=True)
+        rule = rule_dir / "understands.mdc"
+        rule.write_text(
+            "---\ndescription: understands skill - decode vague prompts, research before UI work, ask when it matters\nalwaysApply: false\n---\n\n"
+            + _pointer_line(skill_dir, host) + "\n",
+            encoding="utf-8",
+        )
+        result["cursor_rule"] = str(rule)
 
     result["verify_cmd"] = f'python "{skill_dir / "scripts" / "verify.py"}"'
     return result
@@ -226,7 +290,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Install the understands skill into an AI agent host.")
     parser.add_argument("--host", choices=["auto"] + list(HOSTS), default="auto")
     parser.add_argument("--scope", choices=["user", "project"], default=None,
-                        help="user profile (default for named hosts) or current project")
+                        help="user profile (default for named hosts except generic/cursor) or current project")
     parser.add_argument("--project", default=None, help="Project folder for --scope project (default: cwd)")
     args = parser.parse_args()
 
@@ -244,9 +308,11 @@ def main() -> int:
     print(f"Installed understands skill - host={res['host']}, scope={res['scope']}")
     print(f"  skill:    {res['skill_md']}")
     if res["commands"]:
-        print(f"  commands: {len(res['commands'])} installed ({', '.join(Path(p).name for p in res['commands'])})")
+        names = ", ".join("/" + Path(p).stem for p in res["commands"])
+        print(f"  commands: {len(res['commands'])} ({names}) -> {Path(res['commands'][0]).parent}")
     if res["companions"]:
-        print(f"  skills:   {', '.join('/' + Path(p).parent.name for p in res['companions'])} (Antigravity slash-invoked)")
+        names = ", ".join("/" + Path(p).parent.name for p in res["companions"])
+        print(f"  skills:   {names} (companion skills)")
     if res.get("cursor_rule"):
         print(f"  rule:     {res['cursor_rule']}")
     print(f"  pointer:  {res['pointer']} ({'updated' if res['pointer_changed'] else 'already present'})")

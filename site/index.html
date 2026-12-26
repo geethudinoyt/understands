@@ -475,6 +475,28 @@
         <span><code>toggle.py mode</code> standard <i>or</i> quick</span>
         <span><code>verify.py</code> tests + evals + audit</span>
       </div>
+
+      <div class="hosts-block reveal">
+        <h3 class="hosts-title">Where the three commands work</h3>
+        <p class="hosts-note">The installer writes the right format for each host — slash commands, TOML commands, companion skills, or skills for hosts that moved to <code>$skill</code> invocation.</p>
+        <div class="hosts-table-wrap">
+          <table class="hosts-table">
+            <thead>
+              <tr><th scope="col">Agent</th><th scope="col">How you run them</th><th scope="col">Installed as</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>OpenCode</strong><span class="host-badge">main</span></td><td><code>/understands</code> <code>/tellme</code> <code>/tools</code></td><td>commands + pointer</td></tr>
+              <tr><td><strong>Claude Code</strong></td><td><code>/understands</code> <code>/tellme</code> <code>/tools</code></td><td>commands + pointer</td></tr>
+              <tr><td><strong>Antigravity</strong></td><td><code>/understands</code> activates the skill · <code>/tellme</code> · <code>/tools</code></td><td>skill + companion skills</td></tr>
+              <tr><td><strong>Command Code</strong></td><td><code>/understands</code> <code>/tellme</code> <code>/tools</code><span class="host-fallback">shadowed by a built-in? use <code>/skill:tellme</code> or <code>/skill:tools</code></span></td><td>commands + skills</td></tr>
+              <tr><td><strong>Cursor</strong></td><td><code>/understands</code> <code>/tellme</code> <code>/tools</code></td><td>commands + skills + rule</td></tr>
+              <tr><td><strong>Gemini CLI</strong></td><td><code>/understands</code> <code>/tellme</code> <code>/tools</code> <span class="host-fallback">run <code>/commands reload</code> after install</span></td><td>TOML commands + skills</td></tr>
+              <tr><td><strong>Codex</strong></td><td><code>$understands</code> <code>$tellme</code> <code>$tools</code><span class="host-fallback">or pick them from <code>/skills</code></span></td><td>skills + companion skills</td></tr>
+              <tr><td><strong>Any AGENTS.md agent</strong></td><td>skill via pointer · toggle with <code>toggle.py toggle</code></td><td>.agents/skills + AGENTS.md</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -485,7 +507,7 @@
         <p class="kicker">Install</p>
         <h2>One clone.<br><em>One line in AGENTS.md.</em></h2>
         <p class="section-lede">Python 3.8+ standard library only. No server, no MCP required, no dependencies to babysit.</p>
-        <p class="install-note">In a hurry? Open the <strong>Any agent</strong> tab and paste the prompt into your agent — it installs the skill itself, for whatever host it is running in.</p>
+        <p class="install-note">In a hurry? Open the <strong>Any agent</strong> tab and paste the prompt into your agent — it installs the skill and slash commands itself: OpenCode · Claude Code · Antigravity · Command Code · Codex · Cursor · Gemini CLI · any AGENTS.md agent.</p>
 
         <ol class="install-steps">
           <li>
@@ -546,7 +568,7 @@
         </details>
         <details>
           <summary>Which agents does it work with?</summary>
-          <p>Anything that reads <code>SKILL.md</code> — OpenCode, Claude Code, Codex, Cursor, Gemini CLI and friends. Slash-command templates ship for OpenCode and Claude Code; for others, put it in <code>skills/understands/</code> and add one line to your agent instructions.</p>
+          <p>Anything that reads <code>SKILL.md</code> — <strong>OpenCode</strong> (main target), <strong>Claude Code</strong>, <strong>Google Antigravity</strong>, <strong>Command Code</strong>, <strong>Codex</strong>, <strong>Cursor</strong>, <strong>Gemini CLI</strong> and any agent that reads <code>AGENTS.md</code> / <code>.agents/skills</code>. The installer writes the right format for each host: slash commands for OpenCode, Claude Code, Command Code, Cursor and Gemini CLI (TOML); companion skills for <code>/tellme</code> and <code>/tools</code> on Antigravity, Command Code, Cursor, Gemini and Codex; <code>$understands</code> / <code>$tellme</code> / <code>$tools</code> skills for Codex; and a pointer line in <code>AGENTS.md</code>/<code>CLAUDE.md</code>/<code>GEMINI.md</code>.</p>
         </details>
         <details>
           <summary>Does it install tools on its own?</summary>
