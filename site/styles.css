@@ -442,7 +442,9 @@ h2 {
 .copy-btn:hover { background: rgba(243, 236, 223, 0.1); }
 .copy-btn svg { width: 14px; height: 14px; }
 .copy-btn.is-copied { border-color: var(--yellow); color: var(--yellow); }
-.terminal-code { margin: 0; padding: 20px 18px; font-size: 0.77rem; line-height: 1.75; white-space: pre-wrap; word-break: break-word; min-height: 230px; color: #F6EFE2; }
+.terminal-code { margin: 0; padding: 20px 18px; font-size: 0.77rem; line-height: 1.75; white-space: pre-wrap; word-break: break-word; min-height: 230px; max-height: 430px; overflow: auto; color: #F6EFE2; }
+.install-note { margin: 16px 0 0; font-size: 0.93rem; color: var(--ink-2); padding: 10px 14px; border-left: 3px solid var(--orange); background: rgba(201, 72, 44, 0.06); border-radius: 0 8px 8px 0; }
+.install-note strong { font-weight: 650; }
 .terminal-code code { font-size: inherit; }
 .terminal-foot {
   display: flex; gap: 8px; padding: 12px 18px; border-top: 1px solid rgba(243, 236, 223, 0.1);

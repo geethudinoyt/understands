@@ -9,6 +9,7 @@ All notable changes to this skill are recorded here. Format loosely follows Keep
 - `evals/smoke.md`: manual behavioural smoke tests for a fresh session (UI build, `/tools`, `/tellme`, capability reel, correction→memory, trivial edit) with a 7-check scorecard — what code cannot verify.
 - `ci/tests.yml` now calls `python scripts/verify.py`.
 - VERSION 0.16.0; git tag + GitHub release.
+- **Install by prompt:** `scripts/install.py` + `INSTALL.md` + `tests/test_install.py` — host-aware installer (OpenCode · Claude Code · Antigravity · Codex · Cursor · generic AGENTS.md agents) with a copyable one-prompt install on the website's "Any agent" tab. Copies the skill, installs commands (OpenCode/Claude Code) or Antigravity companion skills (`tellme`, `tools`), appends an idempotent pointer to `AGENTS.md`/`CLAUDE.md`, prints the verify command. `--scope project` supported; `--host auto` detects from environment markers.
 - `site/`: landing page for the skill at **https://understands.pages.dev** (Cloudflare Pages direct upload, project `understands`) — "Field Notes / Translation Desk" direction, live triage preview, original SVG diagrams, install tabs/copy, FAQ, `llms.txt`/`robots.txt`/`sitemap.xml`/404/`_headers`; built with the skill's own UI loop and verified with Playwright (desktop + mobile, reduced-motion, interactions). Repo homepage set to the site.
 - Summary of the 0.14→0.16 run: audit harness (0.14) → sharper triage with app/CLI guards + false-positive pruning, 18 evals (0.15) → verification runner, smoke protocol, release 0.16.
 

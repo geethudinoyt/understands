@@ -22,6 +22,23 @@
 - Parallel roles: Research R1–R8 · Build B1–B6 · Review V1–V7; medium builds 4–6 passes; large builds up to 4 + 4 + 4 role passes when the host supports subagents.
 - Install policy: `ask` (default) or `auto-low-risk` (free + open-source + local + no-key + standard install + easily reversible only). MCP config changes are backed up and can be restored.
 
+## Install by prompt (any agent)
+
+Paste this into OpenCode (main target), Claude Code, Antigravity, Codex, Cursor, or any agent with shell access:
+
+```
+Install the "understands" agent skill into this agent, then start using it.
+Repo: https://github.com/geethudinoyt/understands
+1. git clone https://github.com/geethudinoyt/understands.git ~/.understands-repo
+2. Run the installer for your host: python ~/.understands-repo/scripts/install.py --host opencode|claude|antigravity|codex|cursor|generic
+   (add --scope project to install into the current repo; Windows: use "$env:USERPROFILE/.understands-repo/scripts/install.py")
+3. Run the verify command it prints; it must end with "ALL AUTOMATED CHECKS PASSED".
+4. Load the installed SKILL.md and follow it; run scripts/triage.py "<request>" first for non-trivial tasks.
+5. Reply with installed path, available commands, verify result.
+```
+
+Full prompt and host matrix: [INSTALL.md](https://github.com/geethudinoyt/understands/blob/main/INSTALL.md)
+
 ## Links
 
 - [GitHub repository](https://github.com/geethudinoyt/understands)

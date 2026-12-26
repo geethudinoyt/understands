@@ -146,6 +146,33 @@
         "git clone https://github.com/geethudinoyt/understands.git \"$skill\"\n" +
         "mkdir -p ~/.claude/commands && cp \"$skill\"/commands/claude-code/*.md ~/.claude/commands/\n" +
         "python \"$skill\"/scripts/verify.py"
+    },
+    prompt: {
+      hint: "Paste into OpenCode · Claude Code · Antigravity · Codex · Cursor · any agent with shell access",
+      code:
+        'Install the "understands" agent skill into this agent, then start using it.\n\n' +
+        "Repo: https://github.com/geethudinoyt/understands\n\n" +
+        "1. Clone the repo to a local tools folder:\n" +
+        "   git clone https://github.com/geethudinoyt/understands.git ~/.understands-repo\n" +
+        '   (Windows PowerShell: git clone https://github.com/geethudinoyt/understands.git "$env:USERPROFILE/.understands-repo")\n\n' +
+        "2. Run the installer for the agent you are:\n" +
+        "   - OpenCode (default): python ~/.understands-repo/scripts/install.py --host opencode\n" +
+        "   - Claude Code:         python ~/.understands-repo/scripts/install.py --host claude\n" +
+        "   - Antigravity:         python ~/.understands-repo/scripts/install.py --host antigravity\n" +
+        "   - Codex:               python ~/.understands-repo/scripts/install.py --host codex\n" +
+        "   - Cursor:              python ~/.understands-repo/scripts/install.py --host cursor\n" +
+        "   - Other (AGENTS.md):   python ~/.understands-repo/scripts/install.py --host generic\n" +
+        '   On Windows use "$env:USERPROFILE/.understands-repo/scripts/install.py".\n' +
+        "   Add --scope project to install into the current repo instead of your user profile.\n\n" +
+        "3. Run the verify command the installer prints:\n" +
+        '   python "<installed-skill-dir>/scripts/verify.py"\n' +
+        '   It must end with "ALL AUTOMATED CHECKS PASSED".\n\n' +
+        "4. Load the installed SKILL.md from the path the installer printed and follow it from now on.\n" +
+        '   For every non-trivial task run python "<installed-skill-dir>/scripts/triage.py" "<my request>" first;\n' +
+        '   if it prints "understands: off", skip the skill.\n\n' +
+        "5. Reply in 3 short lines: the installed path, the commands available where your host supports them\n" +
+        "   (/understands to toggle, /tellme to explain in plain words, /tools to find missing tools),\n" +
+        "   and the verify result."
     }
   };
   const tabs = Array.from(document.querySelectorAll(".tabs .tab"));
