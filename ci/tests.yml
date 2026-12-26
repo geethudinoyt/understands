@@ -15,7 +15,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Unit tests
-        run: python -m unittest discover -s tests -v
-      - name: Deterministic triage evals
-        run: python scripts/eval_triage.py
+      - name: Verify (unit tests + triage evals + audit)
+        run: python scripts/verify.py

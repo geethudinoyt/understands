@@ -54,6 +54,8 @@ It is for every builder who knows what they mean but not yet the words.
 | `scripts/demo.py` + `templates/demo.html`, `templates/demo-app.html` | Blank demo scaffold: `demo-a.html` + `demo-b.html` (up to `--count 8`), same copy, **no baked theme**; `--kind app` = app-shell wireframe for tools, `--kind page` = content page |
 | `scripts/eval_triage.py` + `evals/cases.json` | Deterministic eval cases (18) and runner |
 | `scripts/audit.py` | Verification: instruction-load budgets per profile, reference integrity, command brevity, frontmatter |
+| `scripts/verify.py` | One-command release verify: unit tests + triage evals + audit |
+| `evals/smoke.md` | Manual behavioural smoke tests + 7-check scorecard for fresh sessions |
 | `tests/` | Unittest suite (memory, triage, demo, evals, toggle, notebook, doctor, mcp_config) |
 | `scripts/memory.py` | Tiny meaning-memory CLI — Python 3 stdlib only |
 | `tests/` | Unittest suite: memory, triage, demo scaffold, eval cases (19 tests) |
@@ -122,6 +124,16 @@ cp ~/.claude/skills/understands/commands/claude-code/tools.md ~/.claude/commands
 - **Install policy:** `python scripts/toggle.py policy` → `install-policy: ask` (default) or `auto-low-risk`. `auto-low-risk` lets the agent install **without asking only** when a tool is free + open-source + local + needs no account/API key + standard install + easily reversible; everything else still asks.
 - **Budget mode:** `python scripts/toggle.py mode` → `budget-mode: standard` (research 2 / UI 4 / capability 3 searches) or `quick` (1 / 2 / 1).
 - **MCP config helper (OpenCode):** `python scripts/mcp_config.py list`, `... add <name> --command "npx -y <pkg>"` or `--url <url>`, `... remove <name>` — backs up the config first, refuses duplicates without `--replace`, never prints secrets.
+
+### Verify a release
+
+```bash
+python scripts/verify.py        # unit tests + triage evals + audit, one summary
+python scripts/audit.py         # instruction budgets per profile, refs exist, short commands
+python scripts/eval_triage.py   # 18 deterministic routing cases
+```
+
+Then run the manual smoke tests in `evals/smoke.md` in a fresh session (UI build, `/tools`, `/tellme`, reel capability, correction→memory, trivial edit) and score 7 checks. Automated checks cannot prove a model obeys the skill.
 
 ### CI
 

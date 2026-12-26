@@ -2,6 +2,15 @@
 
 All notable changes to this skill are recorded here. Format loosely follows Keep a Changelog; version loosely follows SemVer.
 
+## [0.16.0] — 2026-12-26
+
+### Release — one-command verification + manual smoke protocol
+- `scripts/verify.py`: runs unit tests → deterministic triage evals → skill audit in one command, prints PASS/FAIL summary, exits non-zero on any failure.
+- `evals/smoke.md`: manual behavioural smoke tests for a fresh session (UI build, `/tools`, `/tellme`, capability reel, correction→memory, trivial edit) with a 7-check scorecard — what code cannot verify.
+- `ci/tests.yml` now calls `python scripts/verify.py`.
+- VERSION 0.16.0; git tag + GitHub release.
+- Summary of the 0.14→0.16 run: audit harness (0.14) → sharper triage with app/CLI guards + false-positive pruning, 18 evals (0.15) → verification runner, smoke protocol, release 0.16.
+
 ## [0.15.0] — 2026-12-26
 
 ### Changed — sharper triage heuristics
