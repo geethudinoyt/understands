@@ -53,6 +53,7 @@ It is for every builder who knows what they mean but not yet the words.
 | `ci/tests.yml` | GitHub Actions workflow template (copy to `.github/workflows/`; see CI note) |
 | `scripts/demo.py` + `templates/demo.html`, `templates/demo-app.html` | Blank demo scaffold: `demo-a.html` + `demo-b.html` (up to `--count 8`), same copy, **no baked theme**; `--kind app` = app-shell wireframe for tools, `--kind page` = content page |
 | `scripts/eval_triage.py` + `evals/cases.json` | Deterministic eval cases (15) and runner |
+| `scripts/audit.py` | Verification: instruction-load budgets per profile, reference integrity, command brevity, frontmatter |
 | `tests/` | Unittest suite (memory, triage, demo, evals, toggle, notebook, doctor, mcp_config) |
 | `scripts/memory.py` | Tiny meaning-memory CLI — Python 3 stdlib only |
 | `tests/` | Unittest suite: memory, triage, demo scaffold, eval cases (19 tests) |

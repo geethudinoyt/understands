@@ -2,6 +2,13 @@
 
 All notable changes to this skill are recorded here. Format loosely follows Keep a Changelog; version loosely follows SemVer.
 
+## [0.14.0] — 2026-12-26
+
+### Added — verification harness
+- `VERSION` file.
+- `scripts/audit.py` (+ `tests/test_audit.py`): measures instruction words/lines/estimated tokens loaded per request profile (ui_build, visual, architecture, research, capability, trivial = SKILL.md + triage-listed refs), enforces word budgets (ui_build ≤ 4200), checks every referenced `reference|scripts|templates|commands` path in SKILL/reference/commands exists, checks command body length ≤ 8 lines + frontmatter, checks SKILL frontmatter name/description length, prints OK/FAIL, `--json`.
+- Regression guard: tests fail if instruction load bloats past budget, a ref goes missing, or a slash command grows long again.
+
 ## [0.13.0] — 2026-12-26
 
 ### Changed — the squeeze (less instruction weight, same behaviour)
