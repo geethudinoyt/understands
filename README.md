@@ -37,6 +37,7 @@ It is for every builder who knows what they mean but not yet the words.
 | `reference/playbook.md` | How to work on any request: react → decode → think/research → small step → verify |
 | `reference/ui-craft.md` | Proactive UI pass: product/feature research, design principles, reference board, invented directions, AI-slop + logo-swap audits, surface rule, vision loop |
 | `reference/visual-craft.md` | Craft how-to: colour theory/contrast, typography, layout, original SVG, keyframes/motion, finish — learn current guidance, apply |
+| `reference/orchestration.md` | Parallel role catalogue (research/build/review), team-size guide, shared-packet protocol, conflict + review-round rules |
 | `reference/capability-research.md` | Missing tool/skill/MCP: research → explain the difference → consent → install → verify → re-plan |
 | `reference/fuzzy-terms.md` | Vague word → concrete requirement table |
 | `reference/questioning.md` | When/how to ask, A/B demos, architecture forks |
@@ -53,7 +54,7 @@ It is for every builder who knows what they mean but not yet the words.
 | `scripts/toggle.py` | On/off (`/understands`), install policy (`ask`/`auto-low-risk`), budget mode (`standard`/`quick`) |
 | `commands/` | Slash-command templates for OpenCode + Claude Code: `/understands`, `/tellme`, `/tools` |
 | `ci/tests.yml` | GitHub Actions workflow template (copy to `.github/workflows/`; see CI note) |
-| `scripts/demo.py` + `templates/demo.html` | Blank demo scaffold: `demo-a.html` + `demo-b.html` (up to `--count 8`) with same copy and **no baked theme** — you design the directions from research |
+| `scripts/demo.py` + `templates/demo.html`, `templates/demo-app.html` | Blank demo scaffold: `demo-a.html` + `demo-b.html` (up to `--count 8`), same copy, **no baked theme**; `--kind app` = app-shell wireframe for tools, `--kind page` = content page |
 | `scripts/eval_triage.py` + `evals/cases.json` | Deterministic eval cases (15) and runner |
 | `tests/` | Unittest suite (memory, triage, demo, evals, toggle, notebook, doctor, mcp_config) |
 | `scripts/memory.py` | Tiny meaning-memory CLI — Python 3 stdlib only |

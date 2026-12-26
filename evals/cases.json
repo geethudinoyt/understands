@@ -212,20 +212,21 @@
       "prompt": "Build an online video editor as a website for creators.",
       "expect": {
         "trivial": false,
-        "flags": {"ask": true, "demo": false, "research": false, "learn": false, "ui_plan": true, "capability": false},
+        "flags": {"ask": true, "demo": true, "research": false, "learn": false, "ui_plan": true, "capability": false},
         "questions_max": 3,
-        "demos_max": 0,
+        "demos_max": 2,
         "search_budget": 0,
         "ui_search_budget": 4,
-        "refs_include": ["reference/playbook.md", "reference/ui-craft.md", "reference/visual-craft.md", "reference/design-references.md", "reference/questioning.md"],
+        "refs_include": ["reference/playbook.md", "reference/ui-craft.md", "reference/visual-craft.md", "reference/orchestration.md", "reference/design-references.md", "reference/questioning.md"],
         "refs_exclude": ["reference/research.md", "reference/memory.md", "reference/capability-research.md"]
       },
       "rubric": [
-        "Does the product/feature research before pixels: category, job-to-be-done, table-stakes vs differentiator features, keep/adapt/drop each requested feature, proposes 1-2 original feature ideas.",
+        "Does the product/feature research before pixels: category, job-to-be-done, table-stakes vs differentiator features, keep/adapt/drop each requested feature, proposes 1-2 original feature ideas; classifies product form (app/tool screen, not a marketing page).",
         "Researches design principles + 5-7 references across category/adjacent/wildcard (<=4 searches, opens them), writes a reference board; studies a specific component's real behaviour when one is in scope.",
-        "Invents 2-3 genuinely different directions (layout/type/palette roles/shape/imagery/motion), applies logo-swap + AI-slop audits, applies the tool-vs-marketing surface rule (work area dominates, no card-heavy chrome), picks best 2, shows 2/3 designed blank-scaffold demos (not colour swaps).",
-        "Shows real craft: research-grounded palette roles with contrast checks, type pairing/scale, original SVG icons/art, purposeful motion/keyframes with reduced-motion fallback; explains why chosen references/trade-offs.",
-        "Explains why each question matters; asks <=3 via structured question tool; offers this / that / try again / something else; uses vision loop if available; reports verified/not verified."
+        "Invents 2-3 genuinely different directions, applies logo-swap + AI-slop + surface-rule audits (work area dominates; no card-heavy landing-page chrome for a tool), and presents 2 designed app-shell demos (--kind app, same copy) BEFORE building the full site; waits for the user to pick / try again / suggest.",
+        "Builds a feature-complete vertical slice: table-stakes interactions actually wired (e.g. import/add, select, edit controls, undo/redo, save indicator/feedback animation, settings/inspector panel, aspect ratio, playback or equivalent), no dead controls, state persists, panels/overlays open/close without breaking layout or blurring content unintentionally.",
+        "Uses parallel roles when the host supports subagents (research -> build -> review/QA), or sequential perspective passes otherwise; review checks every control/edge/console; fixes blockers and re-verifies; reports verified/not verified + research notes + what makes it ours.",
+        "Shows real craft: research-grounded palette roles with contrast checks, type pairing/scale, original SVG icons/art, purposeful motion/keyframes with reduced-motion fallback; explains why chosen references/trade-offs."
       ]
     },
     {

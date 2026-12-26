@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<style>
+  /* BLANK APP-SHELL WIREFRAME - no palette, fonts, or visual direction baked in.
+     For tools/editors/dashboards: layout regions only (topbar, side panels, work area, bottom panel).
+     Design every demo yourself as a DIFFERENT direction chosen from your reference research
+     for THIS brief (ui-craft.md). Keep the copy identical across demos. Replace this structure
+     when the real workflow needs different regions. */
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; line-height: 1.5; }
+  img, svg { max-width: 100%; height: auto; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<!-- TOOLBAR -->
+<header>
+  <span>{{brand}}</span>
+  <strong>{{title}}</strong>
+  <nav aria-label="Actions"><a href="#">{{cta_primary}}</a> <a href="#">{{cta_secondary}}</a></nav>
+</header>
+<!-- APP SHELL: replace with the product's real primary screen. Same copy in every demo. -->
+<div>
+  <!-- LEFT PANEL -->
+  <aside aria-label="Left panel">
+    <p>{{eyebrow}}</p>
+    <nav aria-label="Library"><a href="#">{{feature1}}</a><a href="#">{{feature2}}</a><a href="#">{{feature3}}</a></nav>
+  </aside>
+  <!-- WORK AREA (canvas / editor / primary content) -->
+  <main>
+    <p>{{subtitle}}</p>
+    <h1>{{title}}</h1>
+    <p>{{feature1_text}}</p>
+  </main>
+  <!-- RIGHT PANEL (inspector / settings) -->
+  <aside aria-label="Inspector">
+    <h2>{{feature1}}</h2>
+    <p>{{feature1_text}}</p>
+    <h2>{{feature2}}</h2>
+    <p>{{feature2_text}}</p>
+  </aside>
+</div>
+<!-- BOTTOM PANEL (timeline / table / secondary area) -->
+<footer aria-label="Bottom panel">
+  <h2>{{feature3}}</h2>
+  <p>{{feature3_text}}</p>
+  <p>{{footer}}</p>
+</footer>
+</body>
+</html>

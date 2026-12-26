@@ -19,6 +19,7 @@ Commands:
   python scripts/mcp_config.py add <name> --command "npx -y pkg" [--env K=V ...] [--config PATH] [--replace]
   python scripts/mcp_config.py add <name> --url "https://..." [--header "K: V" ...] [--config PATH] [--replace]
   python scripts/mcp_config.py remove <name> [--config PATH]
+  python scripts/mcp_config.py restore <backup-file> [--config PATH]
 
 Only prints server names/commands/urls, never header values or env values.
 Python 3.8+, standard library only.
@@ -139,6 +140,23 @@ def remove(path: Path, name: str) -> Tuple[Dict[str, Any], Optional[Path]]:
     return data, save_config(path, data)
 
 
+def restore_config(path: Path, backup_path: Path) -> Optional[Path]:
+    if not backup_path.exists() or not backup_path.is_file():
+        raise ValueError(f"backup not found: {backup_path}")
+    try:
+        restored = json.loads(backup_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise ValueError(f"backup is not valid JSON: {backup_path} ({exc})")
+    if not isinstance(restored, dict):
+        raise ValueError("backup must contain a JSON object")
+    current_backup = backup(path) if path.exists() else None
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(restored, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    os.replace(str(tmp), str(path))
+    return current_backup
+
+
 def public_view(data: Dict[str, Any]) -> List[Dict[str, Any]]:
     out: List[Dict[str, Any]] = []
     block = data.get("mcp") if isinstance(data.get("mcp"), dict) else {}
@@ -173,6 +191,9 @@ def main() -> int:
 
     p_remove = sub.add_parser("remove")
     p_remove.add_argument("name")
+
+    p_restore = sub.add_parser("restore")
+    p_restore.add_argument("backup")
 
     args = parser.parse_args()
     path = resolve_config(args.config)
@@ -211,6 +232,13 @@ def main() -> int:
             print(f"Removed MCP server {args.name!r} from {path}")
             if backup_path:
                 print(f"Backup: {backup_path}")
+            return 0
+
+        if args.cmd == "restore":
+            current_backup = restore_config(path, Path(args.backup).expanduser())
+            print(f"Restored {path} from {args.backup}")
+            if current_backup:
+                print(f"Previous state saved at: {current_backup}")
             return 0
     except ValueError as exc:
         print(str(exc), file=sys.stderr)

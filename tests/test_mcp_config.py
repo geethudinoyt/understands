@@ -73,6 +73,18 @@ class McpConfigTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.mod.load_config(bad)
 
+    def test_restore_backup_round_trip(self):
+        self.mod.add_local(self.cfg, "a", "echo hi", [], replace=False)
+        _, backup_path = self.mod.add_remote(self.cfg, "b", "https://example.invalid", [], replace=False)
+        self.assertIsNotNone(backup_path)
+        self.assertIn("b", json.loads(self.cfg.read_text(encoding="utf-8"))["mcp"])
+        current_backup = self.mod.restore_config(self.cfg, backup_path)
+        self.assertIsNotNone(current_backup)
+        restored = json.loads(self.cfg.read_text(encoding="utf-8"))["mcp"]
+        self.assertEqual(list(restored.keys()), ["a"])
+        with self.assertRaises(ValueError):
+            self.mod.restore_config(self.cfg, Path(self.tmp.name) / "nope.json")
+
 
 if __name__ == "__main__":
     unittest.main()

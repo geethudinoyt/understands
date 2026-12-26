@@ -48,6 +48,18 @@ class DemoTest(unittest.TestCase):
             self.assertNotIn(forbidden, a_text)
         self.assertEqual(a_text, b_text)  # same blank canvas + same copy; agent designs each direction
 
+    def test_app_kind_uses_app_shell_markers_without_baked_theme(self):
+        out = Path(self.tmp.name) / "app"
+        paths = self.mod.build(title="My Editor", out_dir=str(out), kind="app")
+        text = paths[0].read_text(encoding="utf-8")
+        for marker in ("TOOLBAR", "APP SHELL", "LEFT PANEL", "WORK AREA", "RIGHT PANEL", "BOTTOM PANEL"):
+            self.assertIn(marker, text)
+        for forbidden in ("#FAF6EE", "#0B0B0B", "--bg", "font-family: Georgia"):
+            self.assertNotIn(forbidden, text)
+        self.assertIn("My Editor", text)
+        with self.assertRaises(ValueError):
+            self.mod.build(out_dir=str(out), kind="unknown", force=True)
+
     def test_count_can_be_more_than_two(self):
         out = Path(self.tmp.name) / "three"
         paths = self.mod.build(out_dir=str(out), count=3)

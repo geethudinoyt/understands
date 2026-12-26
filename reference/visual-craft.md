@@ -2,6 +2,8 @@
 
 No fixed palettes, recipes or style names here. Everything below is **how to research and apply** current craft for the brief. Look up the present guidance when you need it (official docs, standards, practitioner sources), then decide for this product.
 
+**TL;DR:** palettes are role-based and contrast-checked; type is a display voice + text face on a small scale; layout uses tokens and lets the work area lead; SVG is original, minimal, token-themed and accessible; motion is purposeful with easing/keyframes and a reduced-motion fallback; every craft choice is verified at real sizes with the state/QA checklist. Read the section you need for the how-to; don't recite it.
+
 ## Colour — theory → palette roles → contrast
 
 **Learn/refresh:** colour harmony (complementary, analogous, triadic, split-complementary, monochromatic), temperature and value, 60-30-10 proportion, simultaneous contrast, colour meaning/cultural associations, light vs dark surfaces, semantic colours (success/warning/error/info), gradient discipline.

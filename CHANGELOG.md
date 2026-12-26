@@ -2,6 +2,19 @@
 
 All notable changes to this skill are recorded here. Format loosely follows Keep a Changelog; version loosely follows SemVer.
 
+## [0.12.0] — 2026-12-26
+
+### Added — product form, interaction completeness, parallel roles
+- `reference/orchestration.md`: role catalogue — Research (R1–R8: category/features, visual refs, principles/patterns, type/colour, UX/flow, motion, tech/capability, a11y/content), Build (B1–B6: IA/layout, visual tokens, interaction/UX, SVG art, motion, copy), Review (V1–V7: design critic, UX/functionality tester, red-team/bug hunter, a11y auditor, performance, coherence verifier, fixer/integrator); team-size table (up to 4 research + 4 build + 4 review for large builds; smaller for medium/small); shared-packet protocol; parallel read-only research → build (one writer per file) → parallel review → lead fixes; max 2 review rounds; sequential fallback ~ if no subagent support; no installs by subagents.
+- `templates/demo-app.html` + `scripts/demo.py --kind app|page`: app-shell wireframe (toolbar / left panel / work area / right panel / bottom panel) for tools/editors/dashboards; page wireframe for content sites — both blank/unstyled. Default page. New demo test for app kind.
+- `reference/ui-craft.md`: TL;DR first; **product form** choice (marketing page vs app/tool screen — never a hero landing page for a tool); **interaction map** + feature-complete vertical slice (every mapped control wired, real state/persistence/feedback, no dead buttons); interaction QA (click every control; panels/overlays must not blur/break layout; Escape/focus return); alternative demo-kinds; orchestration pointer; parallel roles summary.
+- `reference/visual-craft.md`: TL;DR added.
+- **Triage**: `ui_plan` now sets `demo=yes` too — UI builds get 2–3 direction demos and the agent waits for the pick (no more direct full build). Demo next-step mentions `--kind app` and "do not build before the user picks". `ui_plan` refs add `orchestration.md`; next-step lists product form → interaction map → refs → directions → audits → parallel roles → app-shell demos → craft.
+- `SKILL.md`: UI bullet, anti-patterns, references table updated (landing-page-for-tool, build-before-choice, dead controls, overlay-blur bugs forbidden).
+- `playbook.md`: red-team step includes physical click-through of every control + role passes.
+- Eval `ui-build-online-editor`: now expects `demo=true`, `demos_max=2`, `orchestration.md` ref; rubric expanded to 6 checks (product form, interaction map, app-shell demos before building, feature-complete interactions, parallel roles, craft).
+- README files table updated.
+
 ## [0.11.0] — 2026-12-26
 
 ### Added
