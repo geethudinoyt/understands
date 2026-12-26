@@ -2,6 +2,12 @@
 
 All notable changes to this skill are recorded here. Format loosely follows Keep a Changelog; version loosely follows SemVer.
 
+## [0.12.1] — 2026-12-26
+
+### Changed
+- Slash commands are now short: `/tools`, `/tellme`, `/understands` templates are 3–7 lines and delegate the detailed workflow to `reference/tools.md` and `reference/tellme.md` — no more wall of prompt text on screen when invoked.
+- `/tools` workflow adds a brevity rule: pre-question message ≤ 6 short lines (candidate + source, one line output impact, one line caveat) and no repeating the same details in prose and question; respects `auto-low-risk` policy.
+
 ## [0.12.0] — 2026-12-26
 
 ### Added — product form, interaction completeness, parallel roles

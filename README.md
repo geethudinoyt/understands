@@ -52,7 +52,7 @@ It is for every builder who knows what they mean but not yet the words.
 | `scripts/doctor.py` | Read-only local report: executables, Python modules, MCP configs (counts only), notebook |
 | `scripts/mcp_config.py` | Reversible MCP config helper: list / add local or remote / remove, with backup; never prints secrets |
 | `scripts/toggle.py` | On/off (`/understands`), install policy (`ask`/`auto-low-risk`), budget mode (`standard`/`quick`) |
-| `commands/` | Slash-command templates for OpenCode + Claude Code: `/understands`, `/tellme`, `/tools` |
+| `commands/` | Short slash-command templates for OpenCode + Claude Code: `/understands`, `/tellme`, `/tools` (details in `reference/tellme.md`, `reference/tools.md`) |
 | `ci/tests.yml` | GitHub Actions workflow template (copy to `.github/workflows/`; see CI note) |
 | `scripts/demo.py` + `templates/demo.html`, `templates/demo-app.html` | Blank demo scaffold: `demo-a.html` + `demo-b.html` (up to `--count 8`), same copy, **no baked theme**; `--kind app` = app-shell wireframe for tools, `--kind page` = content page |
 | `scripts/eval_triage.py` + `evals/cases.json` | Deterministic eval cases (15) and runner |
