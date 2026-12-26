@@ -34,6 +34,6 @@ npx wrangler pages deploy site --project-name=understands
 - **Product form:** marketing / content site (nav + sections + FAQ), not an app shell.
 - **Research:** 2026 landing patterns — bento feature grid, giant-type hero, editorial serif typography, light canvas + warm neutral borders + sparse accent colour.
 - **Direction:** "Field Notes / Translation Desk" — warm paper, ink, signal orange, teal, highlighter yellow; Fraunces display + Instrument Sans body + JetBrains Mono labels; hard offset shadows on interactive cards.
-- **Signature elements:** original inline SVG brand mark, live triage "notebook card", app-shell / research-rings / A-B demo diagrams, ticker strip, easing-curve specimen.
+- **Signature elements:** the happy speech-bubble agent mascot (brand mark, favicon, OG card — cream bubble face, spark antenna, rosy cheeks, yellow listening wave), live triage "notebook card", app-shell / research-rings / A-B demo diagrams, ticker strip, easing-curve specimen.
 - **Motion:** ticker marquee, scroll reveal, triage result swap, copy confirmation — all disabled under `prefers-reduced-motion`.
 - **QA:** Playwright desktop 1440 + mobile 390, zero console/page errors, no horizontal scroll, all anchor targets exist, chips/tabs/copy verified, reduced-motion verified, live deployment verified.

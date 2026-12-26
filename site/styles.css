@@ -471,6 +471,7 @@ h2 {
 /* footer */
 .site-footer { background: var(--ink); color: var(--paper); padding: 56px 0 38px; }
 .footer-grid { display: flex; flex-direction: column; gap: 24px; }
+.footer-brand .brand-mark { width: 46px; height: 46px; }
 .footer-brand .brand-word { color: var(--paper); }
 .footer-brand p { margin: 12px 0 0; font-family: var(--font-display); font-style: italic; font-size: 1.15rem; color: rgba(243, 236, 223, 0.75); }
 .footer-links { display: flex; flex-wrap: wrap; gap: 12px 24px; }
