@@ -1,21 +1,25 @@
-# Memory — What Your Friend Remembers About Your Meaning
+# Memory — What Your Friend Remembers About You
 
-Memory is **local, explicit, evidence-based, and tiny**. It is **not** a log of what the user prompted. It is not a summary of the conversation, not a transcript, not notes about the user, not code. It is only a small dictionary of **confirmed meanings**: *what this person means when they use a fuzzy word.*
+Memory is **local, explicit, evidence-based, and tiny**. It is **not** a log of what the user prompted. Not a transcript, not a conversation summary, not notes about the person, not code. It stores only two kinds of confirmed understanding:
+
+- **`meaning`** (default) — *what this person means* by a fuzzy word: "colorful" → multi-accent palette, not rainbow flashing.
+- **`preference`** — *how this person likes to work*: "two-demos-first" → show two demo options before building; "explain-why" → say why each question matters before asking. Only explicit confirmations/corrections.
 
 ## What goes in / what never goes in
 
-**In:** a term the user uses ("colorful", "comic book", "clean", "lowercase me"), what they actually mean by it, what they explicitly do NOT mean, confidence, date, optional domain and a short evidence quote.
+**In:** a term the user uses, what they actually mean by it (or how they want you to work), what they explicitly do NOT mean, confidence, date, optional domain, and a short evidence quote.
 
 **Never in:** prompts, chat messages, conversation summaries, code, files, names, contact details, secrets, tokens, passwords, other people's data, or anything the user did not explicitly confirm/correct.
 
 ## Size budget (optimized on purpose)
 
 - **Compact JSON, one line** — no pretty-printing.
-- Hard caps per file: **200 entries**, **3 meanings**, **3 avoid-notes**, **140 chars** each, **120 chars** evidence. `set` clips and de-duplicates; older/low-confidence entries are auto-pruned when at the cap.
-- Empty fields are omitted. `scope` is not stored in the entry — the file's location *is* the scope.
-- A typical user memory is **1–3 KB**. Even a full 200-entry file stays tiny.
-- `resolve` prints at most 5 matches; keep lookups narrow (`--domain`) to save context too.
-- `python scripts/memory.py stats` shows entry count, bytes, and limits.
+- Hard caps per file: **200 entries**, **3 means**, **3 avoid-notes**, **140 chars** each, **120 chars** evidence. `set` clips and de-duplicates; lower-confidence/older entries are auto-pruned at the cap.
+- Empty fields are omitted; `kind` is omitted for normal meanings; `scope` is not stored (file location is the scope).
+- A typical user memory is **1–3 KB**; even a full 200-entry file stays tiny — **it cannot grow to gigabytes**. `stats` shows entries/bytes/limits; `compact` prunes and re-writes compactly, printing byte savings.
+- Structural compression only: compact JSON, dedupe, caps. **Never compress by translating meanings into cryptic shorthand or another language** — nuance is the value; losing it costs more than bytes.
+- If the user ever wants cross-device or shared memory, ask where to store it (e.g. a synced/private folder) and let them point `UNDERSTANDS_HOME` there. Never upload or exfiltrate memory on your own.
+- `resolve` prints at most 5 matches; keep lookups narrow (`--domain`/`--kind`) to save context too.
 
 ## Where it lives
 
@@ -30,8 +34,10 @@ Precedence: **project entry > global entry** for the same term + domain.
 
 ```json
 {"term":"colorful","domain":"web","means":["multi-accent palette: primary + secondary + 1-2 accents"],"avoid":["rainbow flashing"],"evidence":"user: not that purple slop, use more colors","confidence":0.9,"updated":"2026-12-26"}
+{"term":"two-demos-first","kind":"preference","means":["show two demo variants with the same copy before building"],"confidence":0.9,"updated":"2026-12-26"}
 ```
 
+- `kind` is `meaning` (default, omitted) or `preference` (stored explicitly).
 - `domain` is optional (`web`, `mobile`, `architecture`, `writing`, …). Missing means "any domain".
 - `avoid` and `evidence` are optional.
 - `confidence`: 0.9+ explicit correction/confirmation; ~0.8 repeated independent choice; **never record a guess**.
@@ -58,7 +64,17 @@ python scripts/memory.py set "colorful" \
   --means "multi-accent palette: primary + secondary + 1-2 accents" \
   --avoid "rainbow flashing" \
   --domain web --evidence "user: not that purple slop, use more colors" --confidence 0.9
-python scripts/memory.py list
+
+# working-style preference (confirmed, not guessed)
+python scripts/memory.py set "two-demos-first" \
+  --kind preference \
+  --means "show two demo variants with the same copy before building" \
+  --avoid "single take with no options" \
+  --evidence "user: show me two options before you build" --confidence 0.9
+
+python scripts/memory.py profile          # list saved working-style preferences
+python scripts/memory.py list             # everything (meanings + preferences)
+python scripts/memory.py compact          # prune + rewrite, show byte savings
 python scripts/memory.py forget "colorful" --domain web
 python scripts/memory.py stats
 python scripts/memory.py path
@@ -77,7 +93,8 @@ Read/write the JSON files directly with the file tool, keeping the compact shape
 
 ## How the skill uses memory
 
-- On every non-trivial task, `resolve` the fuzzy terms the user used before acting.
+- On every non-trivial task, `resolve` the fuzzy terms the user used before acting; consult the triage plan's `memory` hits.
+- Run `profile` when you are unsure how this user likes to be asked / shown options — apply saved preferences like a colleague's habits. Never invent a preference you did not save.
 - If a meaning applies, **say so briefly** ("Using your 'colorful' = multi-accent palette") — the user sees the system learning.
 - If the user contradicts memory ("today colorful should be neon"), use today's meaning and update the entry with evidence.
 - An explicit instruction always beats memory. Memory is a default, not a leash.

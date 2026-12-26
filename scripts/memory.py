@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
-"""Local meaning-memory for the understands skill.
+"""Local memory for the understands skill.
 
-Memory stores ONLY what the agent has learned about what the user *means* —
-a tiny dictionary of confirmed meanings, not prompts, not chats, not summaries.
+Memory stores ONLY what the agent has learned about this user — never prompts,
+never chats, never transcripts:
+  - kind=meaning    (default) what a fuzzy word means to them ("colorful" → ...)
+  - kind=preference confirmed working-style preferences ("show two demos first")
+Both are tiny, structured, evidence-only, and auto-capped.
 
 Commands:
-  resolve <term> [--domain D] [--scope project|global|all] [--json]
+  resolve <term> [--domain D] [--kind meaning|preference] [--scope ...] [--json]
   set <term> --means M [--means M ...] [--avoid A ...] [--domain D]
-             [--evidence E] [--confidence 0.9] [--scope project|global]
-  list [--json]
+             [--evidence E] [--confidence 0.9] [--kind meaning|preference] [--scope ...]
+  list [--kind ...] [--json]
+  profile [--json]                 alias for: list --kind preference
+  compact                          prune + rewrite compacted memory, print byte savings
   forget <term> [--domain D] [--scope project|global|all]
   stats
   path
@@ -16,6 +21,11 @@ Commands:
 Storage (project overrides global, both compact JSON):
   global  : ~/.understands/preferences.json   (or $UNDERSTANDS_HOME)
   project : .understands/preferences.json     (in current working directory)
+
+Hard caps keep memory tiny (200 entries/file, 3 means, 3 avoid, 140/120 chars),
+so it can never grow to gigabytes. For shared/cross-device storage, point
+UNDERSTANDS_HOME at a user-chosen synced folder/repo — ask the user; never
+exfiltrate memory on your own.
 
 Python 3.8+, standard library only. Set UNDERSTANDS_MEMORY=off to disable writes.
 """
@@ -117,6 +127,14 @@ def domain_matches(entry: Dict[str, Any], domain: Optional[str]) -> bool:
     return entry_domain == "" or entry_domain == norm(domain)
 
 
+def entry_kind(entry: Dict[str, Any]) -> str:
+    return str(entry.get("kind", "meaning") or "meaning")
+
+
+def kind_matches(entry: Dict[str, Any], kind: Optional[str]) -> bool:
+    return not kind or entry_kind(entry) == kind
+
+
 def prune(store: Dict[str, Any]) -> int:
     """Keep the store under MAX_ENTRIES: higher confidence + newer first."""
     entries = [e for e in store["entries"] if isinstance(e, dict) and e.get("term")]
@@ -159,6 +177,8 @@ def cmd_resolve(args: argparse.Namespace) -> int:
             continue
         if not domain_matches(entry, args.domain):
             continue
+        if not kind_matches(entry, getattr(args, "kind", None)):
+            continue
         results.append({"scope": scope, **entry})
 
     if args.json:
@@ -172,7 +192,8 @@ def cmd_resolve(args: argparse.Namespace) -> int:
     for entry in results[:5]:
         scope = entry.get("scope", "global")
         domain = f" ({entry['domain']})" if entry.get("domain") else ""
-        print(f"[{scope}] {entry.get('term')}{domain}")
+        tag = " [preference]" if entry_kind(entry) == "preference" else ""
+        print(f"[{scope}] {entry.get('term')}{domain}{tag}")
         for means in entry.get("means", []):
             print(f"  means: {means}")
         for avoid in entry.get("avoid", []):
@@ -202,6 +223,10 @@ def cmd_set(args: argparse.Namespace) -> int:
         return 2
 
     domain = norm(args.domain or "")
+    kind = getattr(args, "kind", "meaning") or "meaning"
+    if kind not in ("meaning", "preference"):
+        print("--kind must be 'meaning' or 'preference'.", file=sys.stderr)
+        return 2
     now = today()
     existing: Optional[Dict[str, Any]] = None
     for entry in store["entries"]:
@@ -209,6 +234,7 @@ def cmd_set(args: argparse.Namespace) -> int:
             isinstance(entry, dict)
             and norm(entry.get("term", "")) == norm(term)
             and norm(entry.get("domain", "")) == norm(domain)
+            and entry_kind(entry) == kind
         ):
             existing = entry
             break
@@ -216,6 +242,11 @@ def cmd_set(args: argparse.Namespace) -> int:
     if existing is None:
         existing = {"term": term, "means": [], "confidence": 0.9, "updated": now}
         store["entries"].append(existing)
+
+    if kind == "preference":
+        existing["kind"] = "preference"
+    else:
+        existing.pop("kind", None)
 
     if domain:
         existing["domain"] = domain
@@ -253,20 +284,42 @@ def cmd_set(args: argparse.Namespace) -> int:
 
 
 def cmd_list(args: argparse.Namespace) -> int:
-    pairs = merged_results(args.scope)
+    kind = getattr(args, "kind", None)
+    pairs = [(scope, entry) for scope, entry in merged_results(args.scope) if kind_matches(entry, kind)]
     if args.json:
         print(json.dumps([{"scope": scope, **entry} for scope, entry in pairs], ensure_ascii=False, separators=(",", ":")))
         return 0
     if not pairs:
-        print("No meanings saved yet.")
+        print("No working-style preferences saved yet." if kind == "preference" else "No meanings saved yet.")
         return 0
     for scope, entry in pairs:
         domain = f" ({entry['domain']})" if entry.get("domain") else ""
-        print(f"[{scope}] {entry.get('term')}{domain}")
+        tag = " [preference]" if entry_kind(entry) == "preference" else ""
+        print(f"[{scope}] {entry.get('term')}{domain}{tag}")
         for means in entry.get("means", []):
             print(f"  means: {means}")
         for avoid in entry.get("avoid", []):
             print(f"  avoid: {avoid}")
+    return 0
+
+
+def cmd_profile(args: argparse.Namespace) -> int:
+    return cmd_list(argparse.Namespace(scope=getattr(args, "scope", "all"), json=args.json, kind="preference"))
+
+
+def cmd_compact(_args: argparse.Namespace) -> int:
+    for label, path in (("project", project_path()), ("global", global_path())):
+        if not path.exists():
+            continue
+        before = path.stat().st_size
+        store = load(path)
+        removed = prune(store)
+        save(path, store)
+        after = path.stat().st_size
+        saved = max(0, before - after)
+        extra = f", pruned {removed}" if removed else ""
+        print(f"{label}: {before} -> {after} bytes (saved {saved}{extra}) -> {path}")
+    print("Memory is already compact by design; caps prevent large growth.")
     return 0
 
 
@@ -330,24 +383,35 @@ def build_parser() -> argparse.ArgumentParser:
     p_resolve = sub.add_parser("resolve", help="Look up what the user means by a term.")
     p_resolve.add_argument("term")
     p_resolve.add_argument("--domain", default="")
+    p_resolve.add_argument("--kind", choices=["meaning", "preference"], default=None)
     p_resolve.add_argument("--scope", choices=["all", "project", "global"], default="all")
     p_resolve.add_argument("--json", action="store_true")
     p_resolve.set_defaults(func=cmd_resolve)
 
-    p_set = sub.add_parser("set", help="Record a confirmed/corrected meaning.")
+    p_set = sub.add_parser("set", help="Record a confirmed/corrected meaning or working-style preference.")
     p_set.add_argument("term")
     p_set.add_argument("--means", action="append", required=True)
     p_set.add_argument("--avoid", action="append", default=[])
     p_set.add_argument("--domain", default="")
     p_set.add_argument("--evidence", default="")
     p_set.add_argument("--confidence", type=float, default=0.9)
+    p_set.add_argument("--kind", choices=["meaning", "preference"], default="meaning")
     p_set.add_argument("--scope", choices=["project", "global"], default="global")
     p_set.set_defaults(func=cmd_set)
 
-    p_list = sub.add_parser("list", help="List saved meanings.")
+    p_list = sub.add_parser("list", help="List saved meanings/preferences.")
     p_list.add_argument("--scope", choices=["all", "project", "global"], default="all")
+    p_list.add_argument("--kind", choices=["meaning", "preference"], default=None)
     p_list.add_argument("--json", action="store_true")
     p_list.set_defaults(func=cmd_list)
+
+    p_profile = sub.add_parser("profile", help="Show confirmed working-style preferences.")
+    p_profile.add_argument("--scope", choices=["all", "project", "global"], default="all")
+    p_profile.add_argument("--json", action="store_true")
+    p_profile.set_defaults(func=cmd_profile)
+
+    p_compact = sub.add_parser("compact", help="Prune and rewrite memory, showing byte savings.")
+    p_compact.set_defaults(func=cmd_compact)
 
     p_forget = sub.add_parser("forget", help="Delete saved meanings for a term.")
     p_forget.add_argument("term")

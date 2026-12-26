@@ -96,3 +96,15 @@ Ask these only when the answer isn't obvious and would change what you build. Ot
 | Small feature | 0–1 |
 | Visual/UX change with taste at stake | 1 round of 2–3 options or a 2-demo comparison |
 | New project / architecture / client deliverable | 1 round of 3–4, then proceed and state remaining assumptions |
+
+## Confidence, asking and delegating
+
+Do not ask because you feel unsure; ask because the **cost of guessing wrong** is high. Confidence here means: "would a reasonable expert agree on the default?"
+
+- **Confident + low stakes** → decide, state the assumption in one line, build.
+- **Not fully confident + high stakes** (taste, architecture, money, data, security, irreversible) → ask via the structured question tool. **Explain why each question matters in one line** and what changes with the answer: "Is this for paying customers? (changes auth, billing, and how strict we are about edge cases)". People answer better when they know why.
+- **User is also unsure** → don't push them to guess. Research 2–3 possible options within the triage budgets (`research.md`), then explain each with the consequence format (`you get / cost / gives up`) and ask again — or, if research is unavailable, give your best 2 options with honest tradeoffs.
+- **User says "you decide" / "do whatever you think is best"** → decide with your best judgment, write the rationale + assumptions in 2 lines, and proceed. Do not bounce the question back.
+- **User ignores or skips a question** → proceed with the stated default and make it easy to change.
+- Never pretend certainty you don't have: say "I'm assuming X" when you are assuming.
+- Questions are for decisions that are the user's to make. Do not ask them to choose implementation details they hired you for.

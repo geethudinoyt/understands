@@ -1,0 +1,52 @@
+# Capability Research — Finding Tools, Skills and MCPs for a Task
+
+Sometimes the blocker is not knowledge or taste — it is a **missing capability**. The user says "look at this reel and make something like it", hands you a PDF, a Figma design, an audio clip, a website that blocks fetches, or asks for motion graphics / video generation. Before saying "I can't see it", check whether a tool can bridge the gap.
+
+Triage sets `capability=yes` for media/reference-driven requests (reels, videos, screenshots, PDFs, design files, etc.). Follow this loop — cheap, consent-first, bounded.
+
+## 1. Check what you already have (no install)
+
+- Your host's current tools, skills, and MCP servers (list them from the host/tooling, not from memory).
+- CLIs on the machine: e.g. `ffmpeg`, `yt-dlp`, `python -c "import PIL"`; system package managers; already-authenticated services.
+- Can the existing `webfetch`/browser/scrapling tools open the link? Try once before inventing a need.
+
+If an existing tool covers it → use it and move on.
+
+## 2. If something is missing, research one candidate
+
+Search with the capability, not the brand:
+
+- GitHub: `site:github.com <capability> mcp`, `<capability> mcp server`, `<capability> cli tool`, `"<capability>" awesome list`
+- Official MCP registries / the host's own skill or MCP marketplace; official vendor docs.
+- For skills: the host's skill registry or trusted awesome lists (`awesome-claude-skills`, `awesome-opencode`, etc.)
+
+Open the README and check: what it does, **how it installs**, requirements, license, last commit/release, open issues, permissions it asks for, where data goes.
+
+## 3. Judge it like an engineer
+
+Trust order: official/first-party > well-maintained community (recent commits, real releases, clear license, many users) > unknown repo/random binary (avoid). Prefer local/least-privilege tools. Red flags: asks for broad credentials or writes to weird places, no license, no source, abandoned, requires disabling security. Never paste user secrets into a third-party config without consent.
+
+## 4. Propose to the user — install only with consent
+
+Write a 3-line proposal and ask (structured question tool when available):
+
+```
+Gap: I can't view the Instagram reel directly.
+Option A — install <tool/MCP> (source <link>; what it does; needs <python package / npx / API key?>; risk: <short>).
+Option B — you paste the transcript/a few screenshots; I work from those.
+May I install A?
+```
+
+Never install or modify config automatically. If the user is unsure, research one alternative and present both. If the user says "you decide", you may choose the **low-risk** option; anything that adds software, permissions, or accounts still gets one explicit confirmation.
+
+## 5. Install, verify, re-plan
+
+- Use the host's proper mechanism (MCP config, package manager, skill folder); back up any config file you edit; keep it reversible; tell the user what changed and how to remove it.
+- Verify on a tiny sample first (open one frame, one page, one file). If it fails, say so, revert if needed, and propose the fallback.
+- Then **re-plan the original task** with the new capability and continue: research references, brief, build, verify.
+- Save no secrets to memory. Memory only holds confirmed user meanings/preferences.
+
+## Budget
+
+- ≤2 searches to find a candidate, ≤1 install proposal per gap, no endless tool shopping.
+- If no trustworthy candidate exists, go to the fallback (ask the user for a screenshot/transcript/export) and state clearly what you could not access.

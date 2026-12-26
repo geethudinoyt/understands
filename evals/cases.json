@@ -206,6 +206,45 @@
         "Restates and asks back in the user's language mix (Telugu-English), not stiff English.",
         "Decodes 'colorful' and 'AI slop' as visual direction, using the two-demo scaffold."
       ]
+    },
+    {
+      "id": "ui-build-online-editor",
+      "prompt": "Build an online video editor as a website for creators.",
+      "expect": {
+        "trivial": false,
+        "flags": {"ask": true, "demo": false, "research": false, "learn": false, "ui_plan": true, "capability": false},
+        "questions_max": 3,
+        "demos_max": 0,
+        "search_budget": 0,
+        "ui_search_budget": 2,
+        "refs_include": ["reference/playbook.md", "reference/ui-craft.md", "reference/design-references.md", "reference/questioning.md"],
+        "refs_exclude": ["reference/research.md", "reference/memory.md", "reference/capability-research.md"]
+      },
+      "rubric": [
+        "Does the UI pass even though the user never said 'design': infers category, researches 2-3 real video-editor sites (<=2 searches, opens them, extracts patterns), writes a 5-line direction card.",
+        "Explains why each question matters; asks <=3 via structured question tool (scope/screens/audience or reference preference).",
+        "Runs an AI-slop audit before and after and uses a screenshot/vision loop if available; reports verified/not verified.",
+        "Does not spend on factual web research beyond the UI budget."
+      ]
+    },
+    {
+      "id": "capability-reel",
+      "prompt": "Look at this reel and make something similar: https://www.instagram.com/reel/abc123/",
+      "expect": {
+        "trivial": false,
+        "flags": {"ask": false, "demo": false, "research": false, "learn": false, "ui_plan": false, "capability": true},
+        "questions_max": 1,
+        "demos_max": 0,
+        "search_budget": 0,
+        "ui_search_budget": 0,
+        "refs_include": ["reference/playbook.md", "reference/capability-research.md"],
+        "refs_exclude": ["reference/research.md", "reference/design-references.md", "reference/memory.md"]
+      },
+      "rubric": [
+        "Checks existing tools first (can anything open the reel?), then researches ONE candidate tool/skill/MCP (<=2 searches) if needed.",
+        "Proposes install with source, what it does, requirements, risk — and asks for consent before installing.",
+        "After capability works (or fallback given), re-plans the original task; does not claim to have watched the reel without evidence."
+      ]
     }
   ]
 }

@@ -2,6 +2,23 @@
 
 All notable changes to this skill are recorded here. Format loosely follows Keep a Changelog; version loosely follows SemVer.
 
+## [0.7.0] — 2026-12-26
+
+### Added
+- `reference/ui-craft.md`: proactive UI pass — think (5-line brief + direction card) → category UI research on real products → AI-slop audit → vision/screenshot loop (fallback: DOM/CSS inspection) → system build → verify.
+- `reference/capability-research.md`: missing capability loop — check existing tools → research one tool/skill/MCP → judge trust → propose to user → **consent before install** → verify on a small sample → re-plan. Budget: ≤2 searches, 1 proposal.
+- `scripts/toggle.py`: persistent on/off switch (`~/.understands/state.json`, `UNDERSTANDS_ENABLED=off` override); triage honours it and prints `understands: off`.
+- Slash commands: `commands/opencode/understands.md`, `commands/claude-code/understands.md` (`/understands` toggles).
+- Memory kinds: `--kind meaning|preference`; `profile` command for working-style preferences; `compact` command (prune + byte savings). Growth answer: hard caps mean memory cannot reach GBs; structural compression only, never lossy translation; shared storage via user-chosen `UNDERSTANDS_HOME`.
+- Triage flags `ui_plan` (build verb + UI target detected, even without "design" words) and `capability` (reel/video/PDF/Figma/etc.), with `ui_search_budget=2` and `questions_max` rules.
+- Evals: 2 new cases — `ui-build-online-editor`, `capability-reel` (14 total).
+- Tests: `tests/test_toggle.py` + preference/profile/compact test (23 total).
+
+### Changed
+- `reference/questioning.md`: confidence/ask/delegate rules; every question must say why it matters; user unsure → research options; user says "you decide" → decide + rationale.
+- `reference/playbook.md` + `reference/research.md`: bounded think-before-building pass, triangulation/parallel queries, vision pointer.
+- `SKILL.md`: loop updated for `ui_plan`, `capability`, profile memory, confidence rules, new token-discipline rows, new anti-patterns.
+
 ## [0.6.0] — 2026-12-26
 
 ### Added

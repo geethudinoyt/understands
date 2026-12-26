@@ -29,6 +29,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 import memory as mem  # noqa: E402
+import toggle as toggle_mod  # noqa: E402
 
 # --- signals -----------------------------------------------------------------
 
@@ -79,6 +80,27 @@ CORRECTION = [
 
 CONFIRM = ["exactly", "yes that's it", "yes thats it", "that's what i meant", "thats what i meant", "perfect,", "correct,", "yes, do that"]
 
+# Building something user-facing (UI pass even if the user never said "design").
+BUILD_VERBS = [
+    "build", "create", "make", "design", "redesign", "clone", "develop",
+    "scaffold", "launch", "code", "need", "want", "i'd like", "i would like",
+]
+UI_TARGETS = [
+    "website", "web page", "webpage", "landing page", "web app", "webapp",
+    "dashboard", "saas", "portfolio", "editor", "storefront", "checkout",
+    "admin panel", "frontend", "homepage", "single page", "ui", "interface",
+    "site", "mobile app", "app store", "game", "store",
+]
+
+# References the agent cannot open directly (media / files / design sources).
+CAPABILITY = [
+    "reel", "tiktok", "instagram", "youtube", "video link", "watch this",
+    "look at this", "screenshot", "figma", "pdf", "docx", "xlsx", "spreadsheet",
+    "audio file", "voice note", "motion graphics", "animation", "mp4", "mov",
+    "webm", "png file", "jpg", "jpeg", "design file", "sketch file", "use a tool",
+    "mcp", "plugin",
+]
+
 
 def _norm(text: str) -> str:
     return " ".join(text.lower().split())
@@ -113,7 +135,27 @@ def memory_hits(text: str, limit: int = 5) -> List[Dict[str, Any]]:
     return out
 
 
+def disabled_plan() -> Dict[str, Any]:
+    flags = {"ask": False, "demo": False, "research": False, "learn": False, "ui_plan": False, "capability": False}
+    return {
+        "disabled": True,
+        "trivial": True,
+        "flags": flags,
+        "signals": {},
+        "questions_max": 0,
+        "search_budget": 0,
+        "ui_search_budget": 0,
+        "demos_max": 0,
+        "refs": [],
+        "memory": [],
+        "next": ["Skill disabled by the user; skip the skill and do the task normally."],
+    }
+
+
 def triage(request: str) -> Dict[str, Any]:
+    if not toggle_mod.is_enabled():
+        return disabled_plan()
+
     text = _norm(request)
 
     visual = hits(text, VISUAL)
@@ -124,12 +166,17 @@ def triage(request: str) -> Dict[str, Any]:
     confirm = hits(text, CONFIRM)
     mem_hits = memory_hits(text)
 
-    trivial = not (visual or vague or arch or research or correction or confirm or mem_hits)
+    build_verbs = hits(text, BUILD_VERBS)
+    ui_targets = hits(text, UI_TARGETS)
+    ui_plan = bool(build_verbs and ui_targets)
+    capability = hits(text, CAPABILITY)
+
+    trivial = not (visual or vague or arch or research or correction or confirm or mem_hits or ui_plan or capability)
 
     # demo only when visual taste is actually at stake
     demo = bool(visual)
     # ask only when the wrong guess is expensive; vague-only => default + assumption
-    ask = bool(arch or visual)
+    ask = bool(arch or visual or ui_plan)
     # learning happens on correction/confirmation only
     learn = bool(correction or confirm)
     # research is selective and timeboxed
@@ -142,8 +189,12 @@ def triage(request: str) -> Dict[str, Any]:
         refs += ["reference/fuzzy-terms.md"]
     if arch:
         refs += ["reference/questioning.md"]
-    elif visual:
+    elif visual or ui_plan:
         refs += ["reference/questioning.md"]
+    if ui_plan:
+        refs += ["reference/ui-craft.md", "reference/design-references.md"]
+    if capability:
+        refs += ["reference/capability-research.md"]
     if do_research:
         refs += ["reference/research.md"]
     if learn:
@@ -162,6 +213,10 @@ def triage(request: str) -> Dict[str, Any]:
         questions_max = 4
     elif visual:
         questions_max = 3
+    elif ui_plan:
+        questions_max = 3
+    elif capability:
+        questions_max = 1
     else:
         questions_max = 0
 
@@ -172,17 +227,22 @@ def triage(request: str) -> Dict[str, Any]:
         if demo and ask:
             next_steps.append("Show 2 tiny self-contained HTML variants (same copy) - scaffold: `python scripts/demo.py \"<headline>\"` - then ask via the structured question tool.")
         elif ask:
-            next_steps.append("Write consequences for each option, then ask via the structured question tool.")
-        else:
+            next_steps.append("Write consequences for each option (questioning.md); explain why each question matters; then ask via the structured question tool.")
+        elif not capability:
             next_steps.append("Pick a sensible default, state the assumption in one line, and proceed.")
+        if ui_plan:
+            next_steps.append("UI pass before coding: infer category -> category UI research (<= ui_search_budget searches, open 2-3 real references) -> 5-line direction card -> AI-slop audit; use vision/screenshots if available (reference/ui-craft.md).")
+        if capability:
+            next_steps.append("Check existing tools first; if the reference media/file cannot be opened, research a tool/skill/MCP and ASK before installing (reference/capability-research.md).")
         if do_research:
-            next_steps.append("Research current practice first (timebox <=2 searches, official sources); state the date you checked.")
+            next_steps.append("Research current practice first (timebox <= search_budget, official sources, triangulate); state the date you checked.")
         if mem_hits:
             next_steps.append("Apply the saved meaning(s) above and say so in a few words.")
         if learn:
-            next_steps.append("After the user confirms/corrects, save ONLY the meaning with evidence (never the prompt).")
+            next_steps.append("After the user confirms/corrects, save ONLY the meaning/preference with evidence (never the prompt).")
 
     search_budget = 2 if do_research else 0
+    ui_search_budget = 2 if ui_plan else 0
     return {
         "trivial": trivial,
         "flags": {
@@ -190,6 +250,8 @@ def triage(request: str) -> Dict[str, Any]:
             "demo": demo,
             "research": do_research,
             "learn": learn,
+            "ui_plan": ui_plan,
+            "capability": bool(capability),
         },
         "signals": {
             "visual": visual,
@@ -198,9 +260,13 @@ def triage(request: str) -> Dict[str, Any]:
             "research": research,
             "correction": correction,
             "confirm": confirm,
+            "build": build_verbs,
+            "ui_targets": ui_targets,
+            "capability": capability,
         },
         "questions_max": questions_max,
         "search_budget": search_budget,
+        "ui_search_budget": ui_search_budget,
         "demos_max": 2 if demo else 0,
         "refs": refs,
         "memory": mem_hits,
@@ -209,6 +275,8 @@ def triage(request: str) -> Dict[str, Any]:
 
 
 def render_text(plan: Dict[str, Any]) -> str:
+    if plan.get("disabled"):
+        return "understands: off - skill disabled by user (run /understands or toggle.py on to enable)."
     if plan["trivial"]:
         return "trivial: yes - skip the skill ceremony; just do the task."
     f = plan["flags"]
@@ -217,7 +285,7 @@ def render_text(plan: Dict[str, Any]) -> str:
         "trivial: no",
         "flags: " + " ".join(f"{k}={'yes' if v else 'no'}" for k, v in f.items()),
         "signals: " + ", ".join(f"{k}={v}" for k, v in s.items() if v) if any(s.values()) else "signals: none",
-        f"budget: questions<={plan['questions_max']} demos<={plan['demos_max']} searches<={plan['search_budget']}",
+        f"budget: questions<={plan['questions_max']} demos<={plan['demos_max']} searches<={plan['search_budget']} ui_searches<={plan.get('ui_search_budget', 0)}",
         "refs: " + (", ".join(plan["refs"]) if plan["refs"] else "none"),
     ]
     if plan["memory"]:

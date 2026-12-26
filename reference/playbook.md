@@ -25,6 +25,18 @@ Approach it like a detective, not a dictionary:
 5. **Decide by cost.** Low stakes → pick the best hypothesis, state it in one line, continue. High stakes (taste, architecture, money, data, security) → show two cheap options or give consequences, then ask.
 6. **Complete the thought.** The user gives the feeling of the gap; you supply the concrete vocabulary and details (see `fuzzy-terms.md` and `design-references.md`). Say which parts were yours.
 
+## 2.5 Before building: think, plan, research — then act
+
+Research is cheaper than building the wrong thing and deleting it. Before you write code, spend a short, bounded pass (not endless reasoning; the triage budgets cap the searches):
+
+1. **Restate** intent + constraints in the brief (≤ 8 lines). If the task is big, name the smallest useful slice.
+2. **Think through the plan** privately: what does success look like (definition of done)? What are the 2–3 ways to do it? What could go wrong? Which approach fits the user's constraints and memory? Pick one; don't dump your chain of thought to the user.
+3. **If it builds or changes a user-facing surface** — even when the user said nothing about design — run the UI pass in `ui-craft.md`: infer the product category, research 2–3 real products in that category (≤ `ui_search_budget`), write a 5-line direction card, audit for AI-slop tells before and after, and use a screenshot/vision loop when the model and tools can see images. Combine the user's saved preferences + category conventions + reference qualities. For taste ambiguity, scaffold two demos with `scripts/demo.py` and ask.
+4. **If a capability is missing** (can't open a reel/video/PDF/Figma/site, need motion graphics or scraping) — check existing tools, then research a tool/skill/MCP, and **ask before installing** any. See `capability-research.md`. After it works, re-plan the original task.
+5. **If current facts matter**, research using the method in `research.md` (≤ `search_budget`, official sources, date checked).
+6. **If the user is unsure or says "you decide"**, follow the confidence rules in `questioning.md`: explain why you're asking, offer researched options when they're unsure, and decide + state rationale when delegated.
+7. **Then build the smallest correct thing** and verify against the definition of done.
+
 ## 3. Getting the best output out of the same model
 
 You do not need a bigger model; you need a tighter loop. The methods that actually move quality:
@@ -41,6 +53,16 @@ You do not need a bigger model; you need a tighter loop. The methods that actual
 - **Test-driven when fixing a bug:** reproduce it first (a failing command/test/repro), then fix, then show the old symptom is gone.
 - **If stuck after 2 attempts, change the approach,** don't repeat the same edit. Options: reproduce minimally, read the full error, bisect the change, search the exact error (research), ask the user only for the decision that is genuinely theirs.
 - **One question worth asking beats five guesses.** But one default beats five questions when the choice is cheap to reverse.
+- **Use the senses you have.** If the model can see images and the host has browser/screenshot tools, look at screenshots of references and of your own result — vision catches spacing, hierarchy and slop that code reading misses. If not, inspect the DOM/CSS/computed styles and run automated checks. State which mode you used.
+- **Use cross-session memory like a colleague would.** `memory.py profile` lists confirmed working-style preferences (how this user likes to be asked, shown options, explained). Apply them like you'd remember a teammate's habits — never invent a preference you didn't save.
+
+## 3.5 What good looks like when you finish
+
+- The user's outcome is achieved (not just "code written"), verified against the definition of done.
+- The result matches the decoded intent and the user's confirmed preferences.
+- Design/logic is not generic boilerplate: you can say what you took from references and what is distinctive.
+- A short report: what changed vs what was asked, assumptions, verified/not verified, what's next.
+- Memory changed only if the user corrected or confirmed a meaning/preference — never prompts or transcripts.
 
 ## 4. Working in a codebase (generic)
 

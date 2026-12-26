@@ -176,6 +176,37 @@ class MemoryTest(unittest.TestCase):
             )
         self.assertEqual(code, 2)
 
+    def test_preference_kind_profile_and_compact(self):
+        self.call(
+            self.mod.cmd_set,
+            term="two-demos-first", means=["show two demo variants before building"],
+            avoid=["single take with no options"], domain="", evidence="user: show me two options first",
+            confidence=0.9, kind="preference", scope="global",
+        )
+        self.call(
+            self.mod.cmd_set,
+            term="colorful", means=["multi-accent palette"], avoid=[], domain="",
+            evidence="", confidence=0.9, kind="meaning", scope="global",
+        )
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            code = self.mod.cmd_profile(argparse.Namespace(scope="all", json=True))
+        self.assertEqual(code, 0)
+        data = json.loads(buf.getvalue())
+        self.assertEqual(len(data), 1)
+        self.assertEqual(data[0]["term"], "two-demos-first")
+        self.assertEqual(data[0]["kind"], "preference")
+
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            self.mod.cmd_resolve(argparse.Namespace(term="two-demos-first", domain="", scope="all", json=True, kind="preference"))
+        self.assertEqual(len(json.loads(buf.getvalue())), 1)
+
+        code, out = self.call(self.mod.cmd_compact)
+        self.assertEqual(code, 0)
+        self.assertIn("saved", out)
+        self.assertIn("compact", out)
+
     def test_stats_reports_size(self):
         self.call(
             self.mod.cmd_set,

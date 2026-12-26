@@ -22,13 +22,18 @@ It is for every builder who knows what they mean but not yet the words.
 6. **States its assumptions** — the translated brief + what it decoded.
 7. **Verifies** against the brief, not just "it compiles".
 8. **Learns** from your corrections — stored locally, only with evidence, never from guesses.
+9. **Designs UI on purpose** — even when you never mention design: category research on real products, AI-slop audit, vision/screenshot loop when available, 5-line direction card (`ui-craft.md`).
+10. **Finds missing tools with consent** — can't open a reel/PDF/site or need motion graphics? researches one tool/skill/MCP, asks before installing, re-plans (`capability-research.md`).
+11. **Has an on/off switch** — `/understands` toggles the skill; when off, triage prints `understands: off` and the skill is skipped.
 
 ## Files
 
 | File | Purpose |
 |---|---|
 | `SKILL.md` | The skill itself — the loop, question rules, anti-patterns |
-| `reference/playbook.md` | How to work on any request: react → decode → small step → verify |
+| `reference/playbook.md` | How to work on any request: react → decode → think/research → small step → verify |
+| `reference/ui-craft.md` | Proactive UI pass: category research, direction card, AI-slop audit, vision loop |
+| `reference/capability-research.md` | Missing tool/skill/MCP: research → propose → consent → install → verify → re-plan |
 | `reference/fuzzy-terms.md` | Vague word → concrete requirement table |
 | `reference/questioning.md` | When/how to ask, A/B demos, architecture forks |
 | `reference/research.md` | How to research & search the web: question-first, query craft, source hierarchy, freshness |
@@ -37,7 +42,9 @@ It is for every builder who knows what they mean but not yet the words.
 | `reference/design-references.md` | Visual direction heuristics + how to find and use UI references |
 | `templates/brief.md` | Translated brief template |
 | `examples/` | Worked examples (purple slop, comic book) |
-| `scripts/triage.py` | Deterministic router: flags, refs to load, memory hits, budgets |
+| `scripts/triage.py` | Deterministic router: flags (`ask/demo/research/learn/ui_plan/capability`), refs, memory hits, budgets |
+| `scripts/toggle.py` | On/off switch (`/understands` command calls it) |
+| `commands/` | Slash-command templates for OpenCode and Claude Code |
 | `scripts/demo.py` + `templates/demo.html` | Two-demo scaffold: `demo-a.html` + `demo-b.html`, same copy, two directions |
 | `scripts/eval_triage.py` + `evals/cases.json` | Deterministic eval cases (12) and runner |
 | `scripts/memory.py` | Tiny meaning-memory CLI — Python 3 stdlib only |
@@ -76,7 +83,25 @@ git clone https://github.com/geethudinoyt/understands.git ~/.config/opencode/ski
 
 # or project-scoped
 git clone https://github.com/geethudinoyt/understands.git .opencode/skills/understands
+
+# optional slash command (/understands toggles the skill on/off) — Windows PowerShell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.config\opencode\command" | Out-Null
+Copy-Item "$env:USERPROFILE\.config\opencode\skills\understands\commands\opencode\understands.md" "$env:USERPROFILE\.config\opencode\command\understands.md"
 ```
+
+Claude Code slash command:
+
+```bash
+mkdir -p ~/.claude/commands
+cp ~/.claude/skills/understands/commands/claude-code/understands.md ~/.claude/commands/understands.md
+```
+
+### Toggle on/off
+
+- **OpenCode:** type `/understands` — it flips the skill on/off and prints `understands: on` or `understands: off`.
+- **Anywhere:** `python scripts/toggle.py toggle` (or `on` / `off` / `status`).
+- State: `~/.understands/state.json` — `{"enabled":false}`. When off, triage prints `understands: off - skill disabled by user` and the agent skips it.
+- One-session override: set env `UNDERSTANDS_ENABLED=off`.
 
 ### Other agents
 
@@ -106,7 +131,13 @@ python scripts/memory.py set "colorful" \
   --avoid "rainbow flashing" \
   --domain web --evidence "user: not that purple slop, use more colors"
 
-python scripts/memory.py list
+# confirmed working-style preference (not a guess)
+python scripts/memory.py set "two-demos-first" --kind preference \
+  --means "show two demo variants before building" --evidence "user: show me two options first"
+
+python scripts/memory.py profile     # working-style preferences only
+python scripts/memory.py list        # meanings + preferences
+python scripts/memory.py compact     # prune + rewrite, show byte savings
 python scripts/memory.py forget "colorful" --domain web
 python scripts/memory.py stats
 ```

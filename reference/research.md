@@ -33,6 +33,8 @@ Think of a query as a **filter**, not a sentence. Each extra word narrows.
 - **Reformulate instead of repeating.** If the first query returns noise, change words: switch to the official name, drop generic words, quote a term, add a site restriction, or search the changelog/issue tracker directly. Two well-aimed queries beat six vague ones.
 - **One query can answer several things** when the constraint is in it (`low-end android animation performance budget 2026`).
 
+**Triangulate when it matters.** If the host supports parallel tool calls, fire your 2 queries at once (e.g. one official-docs query + one "problems/deprecated/alternatives" query) instead of waiting in sequence. Use different angles for the two queries rather than synonyms. When you need to *see* something (UI references, a product's layout, a chart), don't rely on text snippets: open the page with the browser/screenshot tool and look at it if vision is available — see `ui-craft.md`.
+
 **Search budget and stopping rule:** default ≤ 2 searches (honour the plan). Stop as soon as the decision question is answered with a source you trust. Widen only if sources conflict, the answer is missing, or the stakes are high (money, security, data loss).
 
 ## 3. Open, don't trust snippets
