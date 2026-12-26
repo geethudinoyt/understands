@@ -2,6 +2,17 @@
 
 All notable changes to this skill are recorded here. Format loosely follows Keep a Changelog; version loosely follows SemVer.
 
+## [0.13.0] — 2026-12-26
+
+### Changed — the squeeze (less instruction weight, same behaviour)
+- **UI instruction load cut ~70%:** from 689 lines / 11,643 words (~15.7k tokens across 7 files) to **203 lines / 3,592 words (~4.8k tokens: `SKILL.md` + `playbook.md` + `ui-craft.md`)**. `visual-craft.md` is now on-demand depth only; `questioning.md` loads for architecture; `fuzzy-terms.md` only for vague/visual words.
+- `SKILL.md` squeezed to 72 lines: triage → loop → questions → rules/anti-patterns → token discipline → references.
+- `ui-craft.md` squeezed to 88 lines while keeping: product form; product/feature research; interaction map & feature-complete vertical slice; source categories; direction cards + AI-slop/logo-swap/surface audits; blank app/page demos + wait for pick; **parallel subagents** (role catalogue R1–R8 research · B1–B6 build · V1–V7 review; medium builds 4–6 passes; large up to 4+4+4 = 8–12 role passes; protocol + 2-round cap + sequential fallback); vision/QA; report.
+- `playbook.md`, `questioning.md`, `research.md`, `memory.md`, `capability-research.md`, `fuzzy-terms.md`, `visual-craft.md` rewritten compact (~30–60 lines each).
+- Removed `reference/orchestration.md`, `reference/design-references.md`, `reference/verification.md` (merged into `ui-craft.md` / `playbook.md`).
+- `scripts/triage.py`: slimmer ref sets (`ui_plan` → playbook + ui-craft; visual → + fuzzy-terms; arch → + questioning; research → + research; capability → + capability-research; learn → + memory) and short next-step lines.
+- Evals/cases updated for the slim ref sets (15/15 pass); 39/39 unit tests pass.
+
 ## [0.12.1] — 2026-12-26
 
 ### Changed

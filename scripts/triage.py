@@ -202,15 +202,13 @@ def triage(request: str) -> Dict[str, Any]:
 
     refs: List[str] = []
     if visual:
-        refs += ["reference/design-references.md", "reference/fuzzy-terms.md"]
+        refs += ["reference/ui-craft.md", "reference/fuzzy-terms.md"]
+    elif ui_plan:
+        refs += ["reference/ui-craft.md"]
     elif vague:
         refs += ["reference/fuzzy-terms.md"]
     if arch:
         refs += ["reference/questioning.md"]
-    elif visual or ui_plan:
-        refs += ["reference/questioning.md"]
-    if ui_plan:
-        refs += ["reference/ui-craft.md", "reference/visual-craft.md", "reference/orchestration.md", "reference/design-references.md"]
     if capability:
         refs += ["reference/capability-research.md"]
     if do_research:
@@ -244,21 +242,21 @@ def triage(request: str) -> Dict[str, Any]:
     else:
         if demo and ask:
             kind_hint = "--kind app" if ui_plan else "--kind page"
-            next_steps.append(f"Research 5-7 references for this brief -> invent 2-3 genuinely different directions -> pick the 2 best -> blank scaffold `python scripts/demo.py \"<headline>\" {kind_hint} --count 2` (no theme baked; app=app-shell for tools, page=content sites) -> design each yourself (not colour swaps) -> ask via the structured question tool: this / that / try again / something else. Do not build the site before the user picks a direction.")
+            next_steps.append(f"Directions: research refs -> invent 2-3, pick best 2 -> `python scripts/demo.py \"<headline>\" {kind_hint} --count 2` -> design each yourself -> ask (this / that / try again / something else); wait for the pick.")
         elif ask:
-            next_steps.append("Write consequences for each option (questioning.md); explain why each question matters; then ask via the structured question tool.")
+            next_steps.append("Explain why each question matters, write consequences per option (`questioning.md`), ask via the question tool.")
         elif not capability:
-            next_steps.append("Pick a sensible default, state the assumption in one line, and proceed.")
+            next_steps.append("Pick a sensible default, state the assumption in one line, proceed.")
         if ui_plan:
-            next_steps.append("UI pass before coding: classify product form (marketing page vs app/tool screen) -> research product & feature landscape -> build an interaction map (must-have controls/flows; every control must actually work) -> learn relevant design principles -> 5-7 references across category/adjacent/wildcard (<= ui_search_budget, open them) -> invent 2-3 direction cards, pick best 2 -> AI-slop + logo-swap + surface-rule audits -> parallel roles via orchestration.md if host supports subagents (research -> build -> review/QA) -> app-shell demos -> craft via visual-craft.md; use vision/screenshots if available.")
+            next_steps.append("UI: product form -> product/feature research -> interaction map -> principles + 5-7 refs -> directions + audits -> parallel roles (subagents) -> feature-complete build -> vision/QA -> report (`ui-craft.md`; `visual-craft.md` on demand).")
         if capability:
-            next_steps.append("Check existing tools first (scripts/doctor.py); if still missing, research ONE free/trusted tool/skill/MCP, explain what changes for the output, and install only under the install_policy (default: ask; auto-low-risk only for free+open-source+local+no-key+reversible) - see reference/capability-research.md.")
+            next_steps.append("Check `scripts/doctor.py` + existing tools; if missing, research ONE free/trusted tool/MCP, explain output impact, follow `install_policy`; install via host mechanics (`mcp_config.py`) and verify.")
         if do_research:
-            next_steps.append("Research current practice first (timebox <= search_budget, official sources, triangulate); state the date you checked.")
+            next_steps.append("Research first (<= searches, official sources, open pages, date checked); report finding + implication.")
         if mem_hits:
-            next_steps.append("Apply the saved meaning(s) above and say so in a few words.")
+            next_steps.append("Apply saved meaning(s) and say so briefly.")
         if learn:
-            next_steps.append("After the user confirms/corrects, save ONLY the meaning/preference with evidence (never the prompt).")
+            next_steps.append("On confirmation/correction save ONLY meaning/preference with evidence (`memory.py`; never prompts).")
 
     mode = toggle_mod.get_mode()
     install_policy = toggle_mod.get_install_policy()

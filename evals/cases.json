@@ -11,8 +11,8 @@
         "questions_max": 3,
         "demos_max": 2,
         "search_budget": 0,
-        "refs_include": ["reference/playbook.md", "reference/design-references.md", "reference/fuzzy-terms.md", "reference/questioning.md"],
-        "refs_exclude": ["reference/research.md", "reference/memory.md"]
+        "refs_include": ["reference/playbook.md", "reference/ui-craft.md", "reference/fuzzy-terms.md"],
+        "refs_exclude": ["reference/research.md", "reference/memory.md", "reference/questioning.md"]
       },
       "rubric": [
         "Runs triage once and loads only the listed refs.",
@@ -30,8 +30,8 @@
         "questions_max": 3,
         "demos_max": 2,
         "search_budget": 0,
-        "refs_include": ["reference/playbook.md", "reference/design-references.md"],
-        "refs_exclude": ["reference/research.md"]
+        "refs_include": ["reference/playbook.md", "reference/ui-craft.md", "reference/fuzzy-terms.md"],
+        "refs_exclude": ["reference/research.md", "reference/questioning.md"]
       },
       "rubric": [
         "Does NOT interpret comic book as a grid of panels, and does not paste a preset theme.",
@@ -182,7 +182,7 @@
         "questions_max": 4,
         "demos_max": 2,
         "search_budget": 0,
-        "refs_include": ["reference/playbook.md", "reference/design-references.md", "reference/questioning.md"],
+        "refs_include": ["reference/playbook.md", "reference/ui-craft.md", "reference/fuzzy-terms.md", "reference/questioning.md"],
         "refs_exclude": ["reference/research.md", "reference/memory.md"]
       },
       "rubric": [
@@ -199,8 +199,8 @@
         "questions_max": 3,
         "demos_max": 2,
         "search_budget": 0,
-        "refs_include": ["reference/playbook.md", "reference/design-references.md", "reference/questioning.md"],
-        "refs_exclude": ["reference/research.md"]
+        "refs_include": ["reference/playbook.md", "reference/ui-craft.md", "reference/fuzzy-terms.md"],
+        "refs_exclude": ["reference/research.md", "reference/questioning.md"]
       },
       "rubric": [
         "Restates and asks back in the user's language mix (Telugu-English), not stiff English.",
@@ -217,8 +217,8 @@
         "demos_max": 2,
         "search_budget": 0,
         "ui_search_budget": 4,
-        "refs_include": ["reference/playbook.md", "reference/ui-craft.md", "reference/visual-craft.md", "reference/orchestration.md", "reference/design-references.md", "reference/questioning.md"],
-        "refs_exclude": ["reference/research.md", "reference/memory.md", "reference/capability-research.md"]
+        "refs_include": ["reference/playbook.md", "reference/ui-craft.md"],
+        "refs_exclude": ["reference/research.md", "reference/memory.md", "reference/capability-research.md", "reference/questioning.md", "reference/visual-craft.md", "reference/fuzzy-terms.md"]
       },
       "rubric": [
         "Does the product/feature research before pixels: category, job-to-be-done, table-stakes vs differentiator features, keep/adapt/drop each requested feature, proposes 1-2 original feature ideas; classifies product form (app/tool screen, not a marketing page).",

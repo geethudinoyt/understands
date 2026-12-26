@@ -68,9 +68,10 @@ class TriageTest(unittest.TestCase):
         self.assertFalse(p["flags"]["research"])
         self.assertEqual(p["demos_max"], 2)
         self.assertEqual(p["questions_max"], 3)
-        self.assertIn("reference/design-references.md", p["refs"])
-        self.assertIn("reference/questioning.md", p["refs"])
+        self.assertIn("reference/ui-craft.md", p["refs"])
+        self.assertIn("reference/fuzzy-terms.md", p["refs"])
         self.assertIn("reference/playbook.md", p["refs"])
+        self.assertNotIn("reference/questioning.md", p["refs"])
         self.assertEqual(p["search_budget"], 0)
 
     def test_architecture_prompt_asks_without_demos_or_research(self):

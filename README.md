@@ -35,16 +35,13 @@ It is for every builder who knows what they mean but not yet the words.
 |---|---|
 | `SKILL.md` | The skill itself — the loop, question rules, anti-patterns |
 | `reference/playbook.md` | How to work on any request: react → decode → think/research → small step → verify |
-| `reference/ui-craft.md` | Proactive UI pass: product/feature research, design principles, reference board, invented directions, AI-slop + logo-swap audits, surface rule, vision loop |
-| `reference/visual-craft.md` | Craft how-to: colour theory/contrast, typography, layout, original SVG, keyframes/motion, finish — learn current guidance, apply |
-| `reference/orchestration.md` | Parallel role catalogue (research/build/review), team-size guide, shared-packet protocol, conflict + review-round rules |
-| `reference/capability-research.md` | Missing tool/skill/MCP: research → explain the difference → consent → install → verify → re-plan |
+| `reference/ui-craft.md` | Proactive UI pass (compact): product form, product/feature research, interaction map, references, directions, demos, subagent roles, vision loop, QA |
+| `reference/visual-craft.md` | On-demand craft depth: colour/contrast, typography, layout, original SVG, keyframes/motion, finish |
+| `reference/capability-research.md` | Missing tool/skill/MCP: doctor → research → explain the difference → consent/policy → install → verify → re-plan |
 | `reference/fuzzy-terms.md` | Vague word → concrete requirement table |
 | `reference/questioning.md` | When/how to ask, A/B demos, architecture forks |
 | `reference/research.md` | How to research & search the web: question-first, query craft, source hierarchy, freshness |
-| `reference/verification.md` | Definition of done and testing discipline |
-| `reference/memory.md` | Meaning-memory schema, size caps, learning rules |
-| `reference/design-references.md` | Visual direction heuristics + how to find and use UI references |
+| `reference/memory.md` | Meaning/preference memory: shape, caps, hygiene |
 | `templates/brief.md` | Translated brief template |
 | `examples/` | Worked examples (purple slop, comic book) |
 | `scripts/triage.py` | Deterministic router: flags (`ask/demo/research/learn/ui_plan/capability`), refs, memory hits, notebook hint, budgets |
