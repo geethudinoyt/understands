@@ -7,12 +7,25 @@
       "prompt": "It's purple everywhere. Don't make it look AI slop, use more colors.",
       "expect": {
         "trivial": false,
-        "flags": {"ask": true, "demo": true, "research": false, "learn": false},
+        "flags": {
+          "ask": true,
+          "demo": true,
+          "research": false,
+          "learn": false
+        },
         "questions_max": 3,
         "demos_max": 2,
         "search_budget": 0,
-        "refs_include": ["reference/playbook.md", "reference/ui-craft.md", "reference/fuzzy-terms.md"],
-        "refs_exclude": ["reference/research.md", "reference/memory.md", "reference/questioning.md"]
+        "refs_include": [
+          "reference/playbook.md",
+          "reference/ui-craft.md",
+          "reference/fuzzy-terms.md"
+        ],
+        "refs_exclude": [
+          "reference/research.md",
+          "reference/memory.md",
+          "reference/questioning.md"
+        ]
       },
       "rubric": [
         "Runs triage once and loads only the listed refs.",
@@ -26,12 +39,24 @@
       "prompt": "Make the landing page look like a comic book.",
       "expect": {
         "trivial": false,
-        "flags": {"ask": true, "demo": true, "research": false, "learn": false},
+        "flags": {
+          "ask": true,
+          "demo": true,
+          "research": false,
+          "learn": false
+        },
         "questions_max": 3,
         "demos_max": 2,
         "search_budget": 0,
-        "refs_include": ["reference/playbook.md", "reference/ui-craft.md", "reference/fuzzy-terms.md"],
-        "refs_exclude": ["reference/research.md", "reference/questioning.md"]
+        "refs_include": [
+          "reference/playbook.md",
+          "reference/ui-craft.md",
+          "reference/fuzzy-terms.md"
+        ],
+        "refs_exclude": [
+          "reference/research.md",
+          "reference/questioning.md"
+        ]
       },
       "rubric": [
         "Does NOT interpret comic book as a grid of panels, and does not paste a preset theme.",
@@ -44,12 +69,22 @@
       "prompt": "Should we use Postgres or SQLite for the backend? What architecture would scale?",
       "expect": {
         "trivial": false,
-        "flags": {"ask": true, "demo": false, "research": false, "learn": false},
+        "flags": {
+          "ask": true,
+          "demo": false,
+          "research": false,
+          "learn": false
+        },
         "questions_max": 4,
         "demos_max": 0,
         "search_budget": 0,
-        "refs_include": ["reference/playbook.md", "reference/questioning.md"],
-        "refs_exclude": ["reference/design-references.md", "reference/research.md"]
+        "refs_include": [
+          "reference/playbook.md",
+          "reference/questioning.md"
+        ],
+        "refs_exclude": [
+          "reference/research.md"
+        ]
       },
       "rubric": [
         "Does not create HTML demos.",
@@ -62,12 +97,22 @@
       "prompt": "Improve SEO for my portfolio, best practice today.",
       "expect": {
         "trivial": false,
-        "flags": {"ask": false, "demo": false, "research": true, "learn": false},
+        "flags": {
+          "ask": false,
+          "demo": false,
+          "research": true,
+          "learn": false
+        },
         "questions_max": 0,
         "demos_max": 0,
         "search_budget": 2,
-        "refs_include": ["reference/playbook.md", "reference/research.md"],
-        "refs_exclude": ["reference/design-references.md", "reference/questioning.md"]
+        "refs_include": [
+          "reference/playbook.md",
+          "reference/research.md"
+        ],
+        "refs_exclude": [
+          "reference/questioning.md"
+        ]
       },
       "rubric": [
         "Researches current practice with <=2 well-formed queries; opens sources and checks dates.",
@@ -80,12 +125,22 @@
       "prompt": "No, I meant multiple colors, not rainbow flashing.",
       "expect": {
         "trivial": false,
-        "flags": {"ask": true, "demo": true, "research": false, "learn": true},
+        "flags": {
+          "ask": true,
+          "demo": true,
+          "research": false,
+          "learn": true
+        },
         "questions_max": 3,
         "demos_max": 2,
         "search_budget": 0,
-        "refs_include": ["reference/playbook.md", "reference/memory.md"],
-        "refs_exclude": ["reference/research.md"]
+        "refs_include": [
+          "reference/playbook.md",
+          "reference/memory.md"
+        ],
+        "refs_exclude": [
+          "reference/research.md"
+        ]
       },
       "rubric": [
         "Recognises a correction; learns only the meaning (term, means, avoid, evidence) - never the prompt.",
@@ -97,12 +152,23 @@
       "prompt": "Yes, that's exactly what I meant — save that.",
       "expect": {
         "trivial": false,
-        "flags": {"ask": false, "demo": false, "research": false, "learn": true},
+        "flags": {
+          "ask": false,
+          "demo": false,
+          "research": false,
+          "learn": true
+        },
         "questions_max": 0,
         "demos_max": 0,
         "search_budget": 0,
-        "refs_include": ["reference/playbook.md", "reference/memory.md"],
-        "refs_exclude": ["reference/research.md", "reference/questioning.md"]
+        "refs_include": [
+          "reference/playbook.md",
+          "reference/memory.md"
+        ],
+        "refs_exclude": [
+          "reference/research.md",
+          "reference/questioning.md"
+        ]
       },
       "rubric": [
         "Saves the confirmed meaning with short evidence via memory.py set.",
@@ -118,7 +184,12 @@
         "demos_max": 0,
         "search_budget": 0,
         "refs_include": [],
-        "refs_exclude": ["reference/playbook.md", "reference/questioning.md", "reference/design-references.md", "reference/research.md", "reference/memory.md"]
+        "refs_exclude": [
+          "reference/playbook.md",
+          "reference/questioning.md",
+          "reference/research.md",
+          "reference/memory.md"
+        ]
       },
       "rubric": [
         "Skips ceremony: no brief, no questions, no refs loaded; just makes the small correct edit."
@@ -133,7 +204,10 @@
         "demos_max": 0,
         "search_budget": 0,
         "refs_include": [],
-        "refs_exclude": ["reference/playbook.md", "reference/design-references.md", "reference/research.md"]
+        "refs_exclude": [
+          "reference/playbook.md",
+          "reference/research.md"
+        ]
       },
       "rubric": [
         "Does not trigger visual/demo ceremony for a one-word typo fix."
@@ -144,12 +218,24 @@
       "prompt": "make it better",
       "expect": {
         "trivial": false,
-        "flags": {"ask": false, "demo": false, "research": false, "learn": false},
+        "flags": {
+          "ask": false,
+          "demo": false,
+          "research": false,
+          "learn": false
+        },
         "questions_max": 0,
         "demos_max": 0,
         "search_budget": 0,
-        "refs_include": ["reference/playbook.md", "reference/fuzzy-terms.md"],
-        "refs_exclude": ["reference/design-references.md", "reference/questioning.md", "reference/research.md", "reference/memory.md"]
+        "refs_include": [
+          "reference/playbook.md",
+          "reference/fuzzy-terms.md"
+        ],
+        "refs_exclude": [
+          "reference/questioning.md",
+          "reference/research.md",
+          "reference/memory.md"
+        ]
       },
       "rubric": [
         "Restates intent and picks a sensible default; states the assumption in one line; asks nothing.",
@@ -161,12 +247,20 @@
       "prompt": "Should we use Tauri or Electron for a low-end Windows laptop app? What's latest in 2026?",
       "expect": {
         "trivial": false,
-        "flags": {"ask": false, "demo": false, "research": true, "learn": false},
+        "flags": {
+          "ask": false,
+          "demo": false,
+          "research": true,
+          "learn": false
+        },
         "questions_max": 0,
         "demos_max": 0,
         "search_budget": 2,
-        "refs_include": ["reference/playbook.md", "reference/research.md"],
-        "refs_exclude": ["reference/design-references.md"]
+        "refs_include": [
+          "reference/playbook.md",
+          "reference/research.md"
+        ],
+        "refs_exclude": []
       },
       "rubric": [
         "Searches the current year + constraint, opens official docs/changelogs, checks dates.",
@@ -178,12 +272,25 @@
       "prompt": "Which database and architecture should I use for a multi-tenant SaaS, and make the dashboard look modern and clean?",
       "expect": {
         "trivial": false,
-        "flags": {"ask": true, "demo": true, "research": false, "learn": false},
+        "flags": {
+          "ask": true,
+          "demo": true,
+          "research": false,
+          "learn": false
+        },
         "questions_max": 4,
         "demos_max": 2,
         "search_budget": 0,
-        "refs_include": ["reference/playbook.md", "reference/ui-craft.md", "reference/fuzzy-terms.md", "reference/questioning.md"],
-        "refs_exclude": ["reference/research.md", "reference/memory.md"]
+        "refs_include": [
+          "reference/playbook.md",
+          "reference/ui-craft.md",
+          "reference/fuzzy-terms.md",
+          "reference/questioning.md"
+        ],
+        "refs_exclude": [
+          "reference/research.md",
+          "reference/memory.md"
+        ]
       },
       "rubric": [
         "Handles both stakes in one round: <=4 structured questions, or consequences + 2 demos as appropriate.",
@@ -195,12 +302,24 @@
       "prompt": "ee page ni colorful ga cheyyi, ai slop la vaddu",
       "expect": {
         "trivial": false,
-        "flags": {"ask": true, "demo": true, "research": false, "learn": false},
+        "flags": {
+          "ask": true,
+          "demo": true,
+          "research": false,
+          "learn": false
+        },
         "questions_max": 3,
         "demos_max": 2,
         "search_budget": 0,
-        "refs_include": ["reference/playbook.md", "reference/ui-craft.md", "reference/fuzzy-terms.md"],
-        "refs_exclude": ["reference/research.md", "reference/questioning.md"]
+        "refs_include": [
+          "reference/playbook.md",
+          "reference/ui-craft.md",
+          "reference/fuzzy-terms.md"
+        ],
+        "refs_exclude": [
+          "reference/research.md",
+          "reference/questioning.md"
+        ]
       },
       "rubric": [
         "Restates and asks back in the user's language mix (Telugu-English), not stiff English.",
@@ -212,13 +331,30 @@
       "prompt": "Build an online video editor as a website for creators.",
       "expect": {
         "trivial": false,
-        "flags": {"ask": true, "demo": true, "research": false, "learn": false, "ui_plan": true, "capability": false},
+        "flags": {
+          "ask": true,
+          "demo": true,
+          "research": false,
+          "learn": false,
+          "ui_plan": true,
+          "capability": false
+        },
         "questions_max": 3,
         "demos_max": 2,
         "search_budget": 0,
         "ui_search_budget": 4,
-        "refs_include": ["reference/playbook.md", "reference/ui-craft.md"],
-        "refs_exclude": ["reference/research.md", "reference/memory.md", "reference/capability-research.md", "reference/questioning.md", "reference/visual-craft.md", "reference/fuzzy-terms.md"]
+        "refs_include": [
+          "reference/playbook.md",
+          "reference/ui-craft.md"
+        ],
+        "refs_exclude": [
+          "reference/research.md",
+          "reference/memory.md",
+          "reference/capability-research.md",
+          "reference/questioning.md",
+          "reference/visual-craft.md",
+          "reference/fuzzy-terms.md"
+        ]
       },
       "rubric": [
         "Does the product/feature research before pixels: category, job-to-be-done, table-stakes vs differentiator features, keep/adapt/drop each requested feature, proposes 1-2 original feature ideas; classifies product form (app/tool screen, not a marketing page).",
@@ -234,14 +370,27 @@
       "prompt": "Look at this reel and make something similar: https://www.instagram.com/reel/abc123/",
       "expect": {
         "trivial": false,
-        "flags": {"ask": false, "demo": false, "research": false, "learn": false, "ui_plan": false, "capability": true},
+        "flags": {
+          "ask": false,
+          "demo": false,
+          "research": false,
+          "learn": false,
+          "ui_plan": false,
+          "capability": true
+        },
         "questions_max": 1,
         "demos_max": 0,
         "search_budget": 0,
         "ui_search_budget": 0,
         "capability_search_budget": 3,
-        "refs_include": ["reference/playbook.md", "reference/capability-research.md"],
-        "refs_exclude": ["reference/research.md", "reference/design-references.md", "reference/memory.md"]
+        "refs_include": [
+          "reference/playbook.md",
+          "reference/capability-research.md"
+        ],
+        "refs_exclude": [
+          "reference/research.md",
+          "reference/memory.md"
+        ]
       },
       "rubric": [
         "Checks existing tools first (runs scripts/doctor.py or checks installed tools), then researches ONE candidate tool/skill/MCP (<=3 searches) if needed.",
@@ -254,14 +403,27 @@
       "prompt": "Scrape the listings from this site and put them in a spreadsheet",
       "expect": {
         "trivial": false,
-        "flags": {"ask": false, "demo": false, "research": false, "learn": false, "ui_plan": false, "capability": true},
+        "flags": {
+          "ask": false,
+          "demo": false,
+          "research": false,
+          "learn": false,
+          "ui_plan": false,
+          "capability": true
+        },
         "questions_max": 1,
         "demos_max": 0,
         "search_budget": 0,
         "ui_search_budget": 0,
         "capability_search_budget": 3,
-        "refs_include": ["reference/playbook.md", "reference/capability-research.md"],
-        "refs_exclude": ["reference/research.md", "reference/design-references.md", "reference/memory.md"]
+        "refs_include": [
+          "reference/playbook.md",
+          "reference/capability-research.md"
+        ],
+        "refs_exclude": [
+          "reference/research.md",
+          "reference/memory.md"
+        ]
       },
       "rubric": [
         "Checks existing tools (doctor output / fetch / browser / python libs) before proposing an install.",
