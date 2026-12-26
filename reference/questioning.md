@@ -24,7 +24,7 @@ Rules:
 
 - 1 round, at most **4 questions**, related things batched together.
 - Each question has **concrete options** plus an escape hatch ("something else — tell me").
-- The option labels describe *outcomes*, not implementation: "Bright comic cover — bold ink outlines, halftone, bright flat colors" beats "variant B".
+- The option labels describe the *direction* in a name + one line (structure, type voice, palette roles, signature) — never "variant B" or a bare colour name.
 - Put the recommended option first when you have a reasoned default, and say why in one short line.
 - Never ask a question the repo, web, or memory already answers.
 - If the tool is unavailable, use a short numbered list with a single question, not five paragraphs.
