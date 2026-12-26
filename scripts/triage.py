@@ -89,7 +89,13 @@ UI_TARGETS = [
     "website", "web page", "webpage", "landing page", "web app", "webapp",
     "dashboard", "saas", "portfolio", "editor", "storefront", "checkout",
     "admin panel", "frontend", "homepage", "single page", "ui", "interface",
-    "site", "mobile app", "app store", "game", "store",
+    "site", "mobile app", "app store", "game", "store", "app", "application",
+]
+
+# Build targets that are not UI (don't trigger the UI pass for CLI/library work).
+NON_UI_TARGETS = [
+    "cli", "command line", "command-line", "terminal tool", "library",
+    "npm package", "python package", "package",
 ]
 
 # References the agent cannot open directly (media / files / design sources).
@@ -98,11 +104,10 @@ CAPABILITY = [
     "look at this", "screenshot", "figma", "pdf", "docx", "xlsx", "spreadsheet",
     "audio file", "voice note", "motion graphics", "animation", "mp4", "mov",
     "webm", "png file", "jpg", "jpeg", "design file", "sketch file", "use a tool",
-    "mcp", "plugin", "scrape", "scraping", "crawler", "crawl", "browser automation",
+    "mcp", "scrape", "scraping", "crawler", "crawl", "browser automation",
     "playwright", "puppeteer", "transcribe", "transcription", "ocr", "screen record",
     "screen recording", "generate images", "image generation", "text to speech", "tts",
     "video editing", "crop video", "compress video", "convert video", "extract audio",
-    "excel file", "csv", "send email", "calendar", "telegram", "whatsapp",
 ]
 
 
@@ -186,7 +191,8 @@ def triage(request: str) -> Dict[str, Any]:
 
     build_verbs = hits(text, BUILD_VERBS)
     ui_targets = hits(text, UI_TARGETS)
-    ui_plan = bool(build_verbs and ui_targets)
+    non_ui = hits(text, NON_UI_TARGETS)
+    ui_plan = bool(build_verbs and ui_targets) and not bool(non_ui)
     capability = hits(text, CAPABILITY)
 
     trivial = not (visual or vague or arch or research or correction or confirm or mem_hits or ui_plan or capability)

@@ -2,6 +2,13 @@
 
 All notable changes to this skill are recorded here. Format loosely follows Keep a Changelog; version loosely follows SemVer.
 
+## [0.15.0] — 2026-12-26
+
+### Changed — sharper triage heuristics
+- UI builds now detected without the word "website": added `app` and `application` to UI targets; added a `NON_UI_TARGETS` guard (cli, command line, terminal tool, library, package…) so CLI/library builds don't trigger the UI pass.
+- Capability signals pruned of low-signal feature words that caused false positives (`calendar`, `csv`, `excel file`, `send email`, `telegram`, `whatsapp`, `plugin`); kept media/file/capability tokens.
+- Evals: 3 new cases — `ui-build-social-app` (UI detected, app-shell demos), `cli-build-not-ui` (no UI pass for CLI), `calendar-feature-not-capability` (no false capability) → 18 total; all pass.
+
 ## [0.14.0] — 2026-12-26
 
 ### Added — verification harness
