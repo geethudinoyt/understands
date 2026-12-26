@@ -9,7 +9,7 @@ Source of **https://understands.pages.dev**, hosted on **Cloudflare Pages** (dir
 | `index.html` | The landing page (hero + live triage preview, gap, 8-step loop, UI craft bento, small-by-design stats, commands, install, FAQ) |
 | `styles.css` | Design tokens + all styles ("Field Notes" direction: paper + ink, signal orange + teal + highlighter yellow, Fraunces / Instrument Sans / JetBrains Mono) |
 | `main.js` | Triage playground (mirrors `scripts/triage.py` outputs for 5 sample prompts), install tabs (OpenCode, Claude Code, Any agent install prompt) + copy button, scroll reveal, reduced-motion handling |
-| `favicon.svg`, `og.svg` | Original SVG mark + social card |
+| `favicon.svg`, `og.png`, `og.svg` | Original SVG mascot mark + social preview card (`og.png`, 1200×630, used by WhatsApp/Twitter/iMessage meta tags; `og.svg` is the vector source card) |
 | `robots.txt`, `sitemap.xml`, `llms.txt` | Discoverability for search engines and AI answer engines |
 | `404.html` | Branded not-found page |
 | `_headers` | Security headers + cache hints for Cloudflare Pages |
