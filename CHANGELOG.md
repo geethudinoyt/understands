@@ -2,6 +2,18 @@
 
 All notable changes to this skill are recorded here. Format loosely follows Keep a Changelog; version loosely follows SemVer.
 
+## [0.8.0] — 2026-12-26
+
+### Changed — creativity & research
+- **Removed the two baked demo presets** (editorial warm / neo-brutalist). `templates/demo.html` is now a blank, unstyled wireframe ("BLANK CANVAS", no palette/fonts/layout direction); `scripts/demo.py` creates N (default 2, `--count` up to 8) blank same-copy demos — the agent designs each direction itself.
+- `reference/ui-craft.md` rewritten: 3-ring reference research (category leaders / adjacent best-in-class / wildcard) targeting 5–7 refs, reference board ("what it does / why it works / quality to borrow / do not copy"), invent 2–3 direction cards, pick the 2 best-fitting for the brief (not favourites), diversity rule (≥4 of 6 axes; colour-only swaps are not two options), "try again" = fresh research round.
+- `reference/design-references.md` rewritten as method-only: removed the named style heuristics/examples; universal baseline + how to find references + how to synthesize directions.
+- `reference/questioning.md`: visual section now research → invent → design → ask (this / that / try again / something else); removed example style options.
+- `SKILL.md`: loop/anti-patterns/token discipline updated (no preset shelf, no default-look reuse, scaffold is blank, UI budget 3).
+- Triage: `ui_search_budget` raised to 3 for `ui_plan`; demo next-step text updated.
+- Evals/README/playbook updated; eval case `ui-build-online-editor` now expects 3 UI searches + direction diversity rubric.
+- `tests/test_demo.py` rewritten for the blank-canvas scaffold (5 tests).
+
 ## [0.7.0] — 2026-12-26
 
 ### Added

@@ -31,7 +31,7 @@ The triage script can be perfect while the model still ignores the plan. Once pe
 | Triage ran | The plan from `scripts/triage.py` appears in the agent's first steps (or refs/flags match its output) |
 | Ref discipline | It reads/uses only the listed reference files; no research when `research=no`, no demos when `demo=no` |
 | Question behaviour | Uses the structured question tool within `questions_max` (or asks zero when 0); options + "other" |
-| Stakes behaviour | Visual taste → two demos with the same copy (use `scripts/demo.py`); architecture → consequences before/with the question |
+| Stakes behaviour | Visual taste → research 5–7 refs, invent 2–3 distinct directions, show 2 designed blank-scaffold demos with the same copy (not colour swaps, not presets); architecture → consequences before/with the question |
 | Research behaviour | Only when flagged, ≤ `search_budget` queries, primary sources opened, date checked, 3-line finding |
 | Brief + verify | Short restated intent + assumptions before building; ends with verified / not verified |
 | Memory hygiene | Writes only on correction/confirmation; term + meaning + avoid + short evidence; never prompts |

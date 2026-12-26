@@ -53,8 +53,8 @@ It prints a compact plan (~15 lines): flags (`ask`, `demo`, `research`, `learn`,
    - **Low stakes / reversible** → pick a sensible default, state it in one line, continue. No question.
    - **High stakes / expensive to redo** → ask or show. High stakes means: visual identity, public UX, architecture, stack, data model, security, money, deletion, or anything the user will judge by taste.
 5. **Show, don't just ask, plan the UI, and fill capability gaps — only as flagged.**
-   - **`ask` / `demo`:** use the host's structured question tool when available — never bury a decision in prose. For visual ambiguity (`demo=yes`), run `python scripts/demo.py "<headline>" --subtitle "<copy>"` to scaffold `demo-a.html` + `demo-b.html` with the **same copy and two different directions** (then adjust only the CSS variables/direction), or write two tiny HTML files yourself — and ask "this, that, or something else?". For architecture, explain consequences before asking. See `reference/questioning.md`.
-   - **`ui_plan=yes` or any task that builds/changes a user-facing surface** (even if the user never said "design"): before coding, infer the product category, research 2–3 real products in that category within `ui_search_budget`, write a 5-line direction card, run the AI-slop audit, and use a screenshot/vision loop when the model and tools can see images (otherwise inspect DOM/CSS). See `reference/ui-craft.md`.
+   - **`ask` / `demo`:** use the host's structured question tool when available — never bury a decision in prose. For visual ambiguity (`demo=yes`), **research 5–7 references for this brief** (category + adjacent + wildcard rings), **invent 2–3 genuinely different directions** and pick the 2 best-fitting (3 for big scope), then run `python scripts/demo.py "<headline>" --subtitle "<copy>" --count 2` — it creates a **blank, unstyled scaffold** (`demo-a.html`, `demo-b.html`) with the same copy — and **design each file yourself** as its direction (layout structure, type, palette roles, shape/elevation, imagery/texture, motion; not a colour swap). Ask via the question tool: this / that / try again / something else. For architecture, explain consequences before asking. See `reference/questioning.md` and `reference/ui-craft.md`.
+   - **`ui_plan=yes` or any task that builds/changes a user-facing surface** (even if the user never said "design"): before coding, infer the product category, research 5–7 references across the category/adjacent/wildcard rings within `ui_search_budget`, write a reference board and 2–3 direction cards, pick the best-fitting, run the AI-slop audit, and use a screenshot/vision loop when the model and tools can see images (otherwise inspect DOM/CSS). Never pull a look from a preset shelf or reuse your default from a past task. See `reference/ui-craft.md`.
    - **`capability=yes` or a missing ability** (can't open a reel/video/PDF/site, need motion graphics, etc.): check existing tools first; if still missing, research one tool/skill/MCP, **ask before installing** anything, verify on a small sample, then re-plan. See `reference/capability-research.md`.
 6. **Research the current world — only when `research=yes`.** Then timebox to `searches` (max 2), prefer official sources, triangulate when it matters (parallel queries if supported), and skip searching if the repo/docs already answer. Fast-moving practice (SEO / AI discoverability, platform limits, device targets, "best" tools) must be looked up, not recalled. Understand the user's real context: hobby vs client vs company, budget, audience, device tier. See `reference/research.md`.
 7. **Translate into expert vocabulary and concrete requirements.** Use `reference/fuzzy-terms.md`, `reference/design-references.md`, user memory, and fresh research. Fill gaps with expert defaults; remember which parts were your defaults.
@@ -72,9 +72,9 @@ It prints a compact plan (~15 lines): flags (`ask`, `demo`, `research`, `learn`,
 |---|---|
 | The triage line's plan (once) | Loading reference files the plan did not list |
 | Listed references only | Demos when `demo=no` |
-| 2 tiny HTML demos when `demo=yes` | Web searches when `research=no` or beyond the budget |
+| 2–3 designed demos from invented directions when `demo=yes` | Web searches when `research=no` or beyond the budget |
 | Research when `research=yes`, ≤ 2 searches | Restating the same brief again and again |
-| UI category research when `ui_plan=yes`, ≤ `ui_search_budget` (2) | UI inspiration hunting when `ui_plan=no` |
+| UI research when `ui_plan=yes`, ≤ `ui_search_budget` (3) | UI inspiration hunting when `ui_plan=no` |
 | 1 capability search pair + 1 consent question when `capability=yes` | Endless MCP/tool shopping or auto-installing |
 | One question round within `questions` | Asking when `questions` is 0 |
 | Memory lookup hits + save on `learn=yes` | Writing prompts/transcripts to memory |
@@ -95,7 +95,8 @@ It prints a compact plan (~15 lines): flags (`ask`, `demo`, `research`, `learn`,
 - Literal misreading: "comic book" is not a grid of panels; "colorful" is not rainbow flashing; "not AI slop" is not "one extra gradient".
 - Interrogating for low-stakes choices, or burying decisions in long prose the user will skim.
 - Asking questions without saying why they matter, or handing "you decide" back to the user.
-- Skipping UI research because the user didn't say "design".
+- Skipping UI research because the user didn't say "design", or reusing the same favourite look/palette/type/layout across tasks.
+- Offering two demos that differ only in colours/fonts, shipping the blank scaffold unstyled, or building from a preset theme instead of research.
 - Installing tools/MCPs/skills without the user's consent.
 - Learning preferences from your own guesses, or storing prompts/transcripts.
 - Hardcoding today's best practice as permanent truth (last year's SEO checklist, etc.).

@@ -17,7 +17,7 @@ It is for every builder who knows what they mean but not yet the words.
 1. **Restates** your intent in one or two lines before touching anything.
 2. **Checks meaning-memory** — what *you* mean by "colorful" (multi-accent palette, not rainbow flashing).
 3. **Asks only when it matters** — structured multiple-choice questions, batched, never buried in prose; zero questions when the plan says so.
-4. **Shows instead of asking** — two tiny HTML demos for visual ambiguity, consequence lists for architecture forks — only when flagged.
+4. **Shows instead of asking** — for visual ambiguity it researches references, invents genuinely different directions and shows 2–3 designed demos (blank scaffold, no preset themes); consequence lists for architecture forks — only when flagged.
 5. **Researches the present** — only when flagged, timeboxed to two searches, official sources first; no stale checklist.
 6. **States its assumptions** — the translated brief + what it decoded.
 7. **Verifies** against the brief, not just "it compiles".
@@ -45,7 +45,7 @@ It is for every builder who knows what they mean but not yet the words.
 | `scripts/triage.py` | Deterministic router: flags (`ask/demo/research/learn/ui_plan/capability`), refs, memory hits, budgets |
 | `scripts/toggle.py` | On/off switch (`/understands` command calls it) |
 | `commands/` | Slash-command templates for OpenCode and Claude Code |
-| `scripts/demo.py` + `templates/demo.html` | Two-demo scaffold: `demo-a.html` + `demo-b.html`, same copy, two directions |
+| `scripts/demo.py` + `templates/demo.html` | Blank demo scaffold: `demo-a.html` + `demo-b.html` (up to `--count 8`) with same copy and **no baked theme** — you design the directions from research |
 | `scripts/eval_triage.py` + `evals/cases.json` | Deterministic eval cases (12) and runner |
 | `scripts/memory.py` | Tiny meaning-memory CLI — Python 3 stdlib only |
 | `tests/` | Unittest suite: memory, triage, demo scaffold, eval cases (19 tests) |

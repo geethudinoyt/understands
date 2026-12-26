@@ -32,25 +32,26 @@ Rules:
 
 ## Show, don't ask
 
-### Visual ambiguity → two tiny demos
+### Visual ambiguity → research, invent directions, show 2–3 demos
 
-For "comic book", "not AI slop", "make it pop", "modern" — do not ask what they mean. **Make two small self-contained HTML files** (one per direction), each showing the same content in a clearly different treatment, plus one reference link if useful, then ask via the question tool.
+For taste words ("colorful", "not AI slop", "make it pop", "modern", a style reference) do not ask the user to explain the adjective, and do not pull from a stored preset. **Research first** (`ui-craft.md`): collect 5–7 references for this brief from the category, an adjacent field, and a wildcard; extract qualities; then invent **2–3 genuinely different direction cards** and choose the 2 best-fitting (3 for big scope). See the direction-card shape and diversity rule in `ui-craft.md`.
 
-**Scaffold first** (cheap, consistent, same copy in both):
+**Blank scaffold** (no theme baked in — you design the directions):
 
 ```bash
-python scripts/demo.py "<headline>" --subtitle "<same copy for both>"
+python scripts/demo.py "<headline>" --subtitle "<same copy for every demo>" --count 2
 ```
 
-That writes `demo-a.html` (editorial warm) and `demo-b.html` (neo-brutalist) from one shared template; the direction lives in CSS custom properties at the top of each file (`--bg`, `--ink`, `--primary`, `--accent`, `--border`, `--shadow`, `--font-*`). Edit only the direction/visuals to fit the decoded term — keep the copy identical. Or write two small HTML files yourself if the scaffold does not fit.
+This creates `demo-a.html`, `demo-b.html` (or `demo-c.html`) containing identical copy and an unstyled wireframe only. Replace each with your own HTML + CSS for its direction: different layout structure, type, palette roles, shape/elevation, imagery/texture and motion — not a colour swap. Keep the copy identical across demos. Or write the demo files yourself if you prefer.
 
-Then ask:
+Then ask via the structured question tool — use **the names you invented** and describe the direction in one line each:
 
-- Option A: "Comic cover — thick ink outlines, halftone dots, flat saturated palette, offset shadows"
-- Option B: "Zine — black and white, hand-drawn feel, one red accent"
-- Other: "describe it, or paste a reference"
+- **Option A — <your invented name>:** <one line: structure + type voice + palette roles + signature>
+- **Option B — <your invented name>:** <one line>
+- **Try again:** "none of these — show me another round" (do a fresh research pass and invent a new round; don't tweak the rejected direction)
+- **Something else:** "describe it or paste a reference"
 
-Keep each demo small (same copy in both), and open them so the user can compare side by side. This costs less than building the full wrong thing.
+Open the demos so the user can compare side by side. Never present two demos that differ only in colours or fonts; never ship the scaffold wireframe unstyled; never reuse the same look just because you liked it last time.
 
 ### Architecture ambiguity → consequences, then fork
 

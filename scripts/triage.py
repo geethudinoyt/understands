@@ -225,7 +225,7 @@ def triage(request: str) -> Dict[str, Any]:
         next_steps.append("Skip the skill ceremony. Do the task directly.")
     else:
         if demo and ask:
-            next_steps.append("Show 2 tiny self-contained HTML variants (same copy) - scaffold: `python scripts/demo.py \"<headline>\"` - then ask via the structured question tool.")
+            next_steps.append("Research 5-7 references for this brief -> invent 2-3 genuinely different directions -> pick the 2 best -> blank scaffold `python scripts/demo.py \"<headline>\" --count 2` (no theme baked) -> design each yourself (not colour swaps) -> ask via the structured question tool: this / that / try again / something else.")
         elif ask:
             next_steps.append("Write consequences for each option (questioning.md); explain why each question matters; then ask via the structured question tool.")
         elif not capability:
@@ -242,7 +242,7 @@ def triage(request: str) -> Dict[str, Any]:
             next_steps.append("After the user confirms/corrects, save ONLY the meaning/preference with evidence (never the prompt).")
 
     search_budget = 2 if do_research else 0
-    ui_search_budget = 2 if ui_plan else 0
+    ui_search_budget = 3 if ui_plan else 0
     return {
         "trivial": trivial,
         "flags": {

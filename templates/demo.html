@@ -5,119 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{title}}</title>
 <style>
-  :root {
-    --bg: {{bg}};
-    --surface: {{surface}};
-    --ink: {{ink}};
-    --muted: {{muted}};
-    --primary: {{primary}};
-    --btn-ink: {{btn_ink}};
-    --accent: {{accent}};
-    --radius: {{radius}};
-    --border: {{border}};
-    --shadow: {{shadow}};
-    --font-display: {{font_display}};
-    --font-body: {{font_body}};
-    --maxw: 1080px;
-    --gap: 20px;
+  /* BLANK CANVAS - nothing is baked in: no palette, no fonts, no layout direction.
+     Design every demo yourself as a DIFFERENT direction chosen from the references
+     you researched for THIS brief (see ui-craft.md). Keep the copy identical across
+     demos; change structure, type, colour, shape, motion and tone - not just colours. */
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; line-height: 1.5; }
+  img, svg { max-width: 100%; height: auto; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
   }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--font-body);
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-  }
-  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
-  header { border-bottom: var(--border); }
-  .nav {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 16px; padding: 16px 0;
-  }
-  .brand { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.01em; font-size: 1.1rem; }
-  .nav nav { display: flex; gap: 16px; flex-wrap: wrap; }
-  .nav a { color: var(--ink); text-decoration: none; font-size: 0.92rem; }
-  .nav a:hover, .nav a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
-  main { padding: 56px 0 40px; }
-  .hero { max-width: 720px; }
-  .eyebrow {
-    display: inline-block; margin: 0 0 14px; padding: 4px 10px;
-    border: var(--border); border-radius: 999px;
-    color: var(--muted); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
-  }
-  h1 {
-    font-family: var(--font-display);
-    font-size: clamp(2.2rem, 6vw, 4rem);
-    line-height: 1.02;
-    letter-spacing: -0.02em;
-    margin: 0 0 18px;
-  }
-  .lede { color: var(--muted); font-size: 1.1rem; margin: 0 0 26px; max-width: 60ch; }
-  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
-  .btn {
-    display: inline-block; padding: 12px 18px; text-decoration: none;
-    font-weight: 700; font-size: 0.95rem; border: var(--border); border-radius: var(--radius);
-    transition: transform 0.12s ease, box-shadow 0.12s ease;
-  }
-  .btn.primary { background: var(--primary); color: var(--btn-ink); box-shadow: var(--shadow); }
-  .btn.ghost { background: transparent; color: var(--ink); }
-  .btn:hover { transform: translate(-1px, -1px); }
-  .btn:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-  .features {
-    display: grid; gap: var(--gap);
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    margin-top: 52px;
-  }
-  .card {
-    background: var(--surface); border: var(--border); border-radius: var(--radius);
-    padding: 20px; box-shadow: var(--shadow);
-  }
-  .card h2 { font-family: var(--font-display); font-size: 1.15rem; margin: 0 0 8px; }
-  .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-  footer { border-top: var(--border); margin-top: 48px; padding: 20px 0 40px; color: var(--muted); font-size: 0.85rem; }
-  @media (max-width: 560px) { .nav nav { display: none; } main { padding-top: 36px; } }
 </style>
 </head>
 <body>
-  <header>
-    <div class="wrap nav">
-      <span class="brand">{{brand}}</span>
-      <nav aria-label="Primary">
-        <a href="#features">Features</a>
-        <a href="#faq">FAQ</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
-  <main class="wrap">
-    <section class="hero">
-      <p class="eyebrow">{{eyebrow}}</p>
-      <h1>{{title}}</h1>
-      <p class="lede">{{subtitle}}</p>
-      <div class="actions">
-        <a class="btn primary" href="#contact">{{cta_primary}}</a>
-        <a class="btn ghost" href="#features">{{cta_secondary}}</a>
-      </div>
-    </section>
-    <section class="features" id="features" aria-label="Features">
-      <article class="card">
-        <h2>{{feature1}}</h2>
-        <p>{{feature1_text}}</p>
-      </article>
-      <article class="card">
-        <h2>{{feature2}}</h2>
-        <p>{{feature2_text}}</p>
-      </article>
-      <article class="card">
-        <h2>{{feature3}}</h2>
-        <p>{{feature3_text}}</p>
-      </article>
-    </section>
-  </main>
-  <footer class="wrap" id="contact">
-    <p>{{footer}}</p>
-  </footer>
+<!-- WIREFRAME ONLY. Replace this whole block with your own HTML + CSS design.
+     The visual direction must come from your research for this brief - not from a default. -->
+<header>
+  <span>{{brand}}</span>
+  <nav aria-label="Primary"><a href="#features">Features</a> <a href="#contact">Contact</a></nav>
+</header>
+<main>
+  <section>
+    <p>{{eyebrow}}</p>
+    <h1>{{title}}</h1>
+    <p>{{subtitle}}</p>
+    <p><a href="#contact">{{cta_primary}}</a> <a href="#features">{{cta_secondary}}</a></p>
+  </section>
+  <section id="features" aria-label="Features">
+    <article><h2>{{feature1}}</h2><p>{{feature1_text}}</p></article>
+    <article><h2>{{feature2}}</h2><p>{{feature2_text}}</p></article>
+    <article><h2>{{feature3}}</h2><p>{{feature3_text}}</p></article>
+  </section>
+</main>
+<footer id="contact"><p>{{footer}}</p></footer>
 </body>
 </html>

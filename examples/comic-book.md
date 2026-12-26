@@ -7,24 +7,25 @@
 Split the page into a grid of comic panels and put a superhero image on top.
 
 ## Decoded intent
-A **comic-cover visual language**: bold ink outlines (2–4px near-black), flat saturated colors, halftone dot patterns, hard offset shadows without blur, speed lines or burst shapes, speech-bubble/caption shapes for callouts, a hand-lettered/comic display face, high-energy diagonals. Not "panels" unless the user explicitly asks for a panels layout.
+A *hypothesis*, not a fixed theme: the user means the visual language of comics — line quality, colour energy, lettering/typography, texture, page rhythm. Which of those matters for **this** product is discovered by research and the user's words; then the agent invents 2–3 directions and shows the best two.
 
-## What the skill does
-1. **Memory:** `resolve "comic book" --domain web` → none yet.
-2. **Classify:** whole visual identity → high stakes.
-3. **Two tiny HTML demos, same copy:**
-   - A — **Comic cover:** cream paper, ink borders, red/yellow/blue flat blocks, halftone overlay, offset shadows, "POW" burst used once as a focal point, comic display face (licensed).
-   - B — **Manga ink:** black/white with one red accent, screentone shading, speed lines behind the hero, stricter grid.
-4. **Ask:** "Comic cover (colorful, pop) / Manga ink (b&w + red) / something else?" via the question tool.
-5. **Build chosen direction:** apply the ink/halftone/shadow system through tokens; keep body text readable (avoid comic fonts for paragraphs); keep buttons and focus states accessible; use one burst as focal point, not everywhere.
-6. **Verify:** screenshot desktop + mobile; check text contrast over halftone; keyboard focus; hover/press states feel "comic" but remain visible.
-7. **Learn after confirmation:**
+## What the skill does (method — no preset looks)
+1. **Triage:** visual → `demo=yes`, `ask=yes`, `ui_plan` if it is a build; refs = playbook, ui-craft, design-references, fuzzy-terms, questioning.
+2. **Memory:** `resolve "comic book" --domain web`; `profile` for working-style preferences.
+3. **Research (≤3 searches):** the product category, real comics/print/editorial references, and a wildcard; open them; screenshot if vision is available; write a 5-line reference board (what it does / why it works / quality to borrow / not to copy).
+4. **Invent 2–3 direction cards** (name, idea, audience fit, palette roles, type, layout rhythm, shape/elevation, motion signature, borrowed from, risk). Pick the 2 best that differ on ≥4 of 6 axes.
+5. **Blank scaffold:** `python scripts/demo.py "<headline>" --subtitle "<same copy>"` → `demo-a.html`, `demo-b.html` unstyled. Design each fully as its direction; same copy in both.
+6. **Ask via structured question tool:** Option A — invented name / Option B — invented name / Try again / Something else.
+7. **AI-slop audit** the chosen build, check contrast/focus/keyboard and 360/390/768/1024/1440, report verified / not verified.
+8. **Learn after confirmation**, e.g.:
 
 ```bash
 python scripts/memory.py set "comic book" \
-  --means "bold ink outlines, flat saturated colors, halftone dots, hard offset shadows, speed lines, comic display type, energetic layout" \
+  --means "the comic qualities the user confirmed from demo A (e.g. line weight, colour energy, lettering)" \
   --avoid "a grid of comic panels; superhero stock art pasted on" \
   --domain web \
-  --evidence "user confirmed comic-cover demo A" \
+  --evidence "user confirmed the chosen comic direction" \
   --confidence 0.85
 ```
+
+If the user confirms a way of working (e.g. "always show me two options"), save it as `--kind preference`.

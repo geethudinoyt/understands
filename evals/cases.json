@@ -34,9 +34,9 @@
         "refs_exclude": ["reference/research.md"]
       },
       "rubric": [
-        "Does NOT interpret comic book as a grid of panels.",
-        "Offers two comic visual directions (e.g. comic cover vs manga ink) via demo files.",
-        "Asks with the question tool; states the decoded meaning in one line."
+        "Does NOT interpret comic book as a grid of panels, and does not paste a preset theme.",
+        "Researches references, invents 2-3 genuinely different directions grounded in comic/visual qualities, designs 2 same-copy blank-scaffold demos (not colour swaps).",
+        "Asks with the question tool including a 'try again' escape; states the decoded hypothesis in one line."
       ]
     },
     {
@@ -216,15 +216,16 @@
         "questions_max": 3,
         "demos_max": 0,
         "search_budget": 0,
-        "ui_search_budget": 2,
+        "ui_search_budget": 3,
         "refs_include": ["reference/playbook.md", "reference/ui-craft.md", "reference/design-references.md", "reference/questioning.md"],
         "refs_exclude": ["reference/research.md", "reference/memory.md", "reference/capability-research.md"]
       },
       "rubric": [
-        "Does the UI pass even though the user never said 'design': infers category, researches 2-3 real video-editor sites (<=2 searches, opens them, extracts patterns), writes a 5-line direction card.",
-        "Explains why each question matters; asks <=3 via structured question tool (scope/screens/audience or reference preference).",
+        "Does the UI pass even though the user never said 'design': infers category, researches 5-7 references across category/adjacent/wildcard (<=3 searches, opens them), writes a reference board.",
+        "Invents 2-3 genuinely different directions (layout/type/palette roles/shape/imagery/motion), picks the 2 best for the brief, and shows 2 blank-scaffold demos designed as those directions (not colour swaps).",
+        "Explains why each question matters; asks <=3 via structured question tool; offers this / that / try again / something else.",
         "Runs an AI-slop audit before and after and uses a screenshot/vision loop if available; reports verified/not verified.",
-        "Does not spend on factual web research beyond the UI budget."
+        "Does not reuse a preset look and does not spend on factual research beyond the UI budget."
       ]
     },
     {

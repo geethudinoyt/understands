@@ -1,84 +1,59 @@
-# Design References — Starting Points, Not Templates
+# Design References — A Method, Not a Style Book
 
-Heuristics for decoding visual words into a concrete direction. Use these to pick defaults and to write demo variants. **Do not copy a named template; do not treat these as the only good choices.**
+How to turn a visual brief or fuzzy word into design direction **by research**. This file intentionally contains no style templates and no example themes — pre-baked looks become crutches and stop you from designing for the specific brief.
 
-## Universal baseline
+## Universal baseline (applies to every style)
 
-- **Palette roles, not a pile of colors.** One dominant surface (≈60%), one secondary (≈30%), 1–2 accents (≈10%). Accents mark actions and highlights only.
-- **One display type + one text type.** Distinctive display face for headings, readable face for body; limited sizes (4–6 step scale); consistent weights.
-- **Real icons.** A coherent SVG set or custom SVGs; never raw emoji as UI icons. (Open sets to consider: Lucide, Phosphor, Tabler, Heroicons — check current licenses.)
-- **Hierarchy first.** One primary action per view, clear heading/body/label levels, obvious focus.
-- **Motion with purpose.** One meaningful transition beats ten decorative ones; respect `prefers-reduced-motion`.
+- **Palette roles, not a pile of colors.** One dominant surface, one secondary, 1–2 accents that mark actions/highlights only.
+- **Type with intent.** A display voice + a readable text face; 4–6 step scale; deliberate weights.
+- **Real icons.** A coherent SVG set or custom SVGs; never raw emoji as UI icons.
+- **Hierarchy first.** One primary action per view; obvious levels (headline → body → label).
 - **States are design.** Hover, focus, active, disabled, loading, empty, error — not just the happy path.
-- **Accessibility is baseline:** WCAG-minded contrast (≥ 4.5:1 for body text), visible focus rings, labels, keyboard reachability, alt text. Accessibility is the floor of every style on this page.
-- **Copy is part of the design.** Concrete, specific words beat generic placeholders; bad copy makes good layouts look "AI slop".
+- **Motion with purpose.** One meaningful transition beats ten decorative ones; respect `prefers-reduced-motion`.
+- **Accessibility is the floor:** contrast ≥ 4.5:1 body text, visible focus, labels, keyboard reach, semantic HTML, alt text.
+- **Copy is part of the design.** Specific, short, human words; generic copy makes good layouts look automatic.
 
-## Direction heuristics
+## Decoding words → research questions (not fixed looks)
 
-### "Not AI slop" (the default recovery)
+A word like "colorful", "comic book", "clean", "premium" is a *clue*, not a spec. Use the NOT-column in `fuzzy-terms.md` to avoid literal misreads, then **research to ground the meaning in this brief**:
 
-Signals of the generic default to avoid: purple/indigo gradient background, all-Inter typography, three equal feature cards with emoji icons, vague hero copy, everything centered, no distinctive color or type.
+- Who is the audience and what do they trust/love in this category?
+- What do category leaders do (conventions), and where is the opening to be different?
+- Which qualities of the word matter here — rhythm? boldness? restraint? texture? motion? playfulness? density?
 
-Fix: choose one strong direction (editorial, brutalist, retro-print, calm-neutral, illustrative, etc.), build a real 3-role palette, pair a display face with a text face, replace emoji with one SVG icon set, tighten copy, add one non-generic layout moment.
+The final look must come from evidence about this brief + the user's words + saved preferences — not from a checklist and not from a favourite default.
 
-### "Colorful"
+## How to find references (method)
 
-Multi-accent palette with roles; accent colors used on interactive elements, badges, charts, illustration; consistent contrast. Optional: one gradient/mesh as a *background* accent, not everywhere. **Not** rainbow flashing unless the user explicitly asks for flashing.
+Do not guess a style from memory and do not start from a gallery you like. Run a short research pass (see `ui-craft.md` for rings and budgets):
 
-### "Comic book" / "comic style"
+1. **Search the qualities, not the vague word.** Turn the brief into 2–3 searchable themes (category + mood + medium) and query those.
+2. **Useful source types** (open them; don't trust titles alone):
+   - real products in the category — search `<category> websites <current year>`, `best <category> site`, `site:mobbin.com <category> <screen>`, `site:land-book.com <category>`, `site:lapa.ninja <category>`
+   - showcases/portfolios — `site:dribbble.com "<theme>"`, `site:behance.net "<theme>" case study`, `site:awwwards.com <theme>`
+   - live code — `"<effect/pattern>" codepen.io` or open-source component examples
+   - design systems & platform docs for usability floor — Material 3, Apple HIG, Fluent, Carbon, Polaris, Atlassian, GOV.UK, WCAG, MDN/web.dev/caniuse
+   - source libraries for fonts (Google Fonts, Fontshare — check licences), icons (Lucide, Phosphor, Tabler, Heroicons), colour/contrast tools
+   - wildcards: editorial/print/game/film/packaging/museum work with a relevant quality
+3. **Check dates and tone.** Recent where the brief is trend-sensitive; note the date you checked. Avoid undated content farms.
+4. **Open the page and look.** Use vision/screenshot tools when available (desktop + mobile); otherwise inspect DOM/CSS (fonts, colours, spacing, structure). Save URLs you actually used.
 
-Thick ink outlines (2–4px black or near-black), flat saturated primaries/secondaries, halftone dot textures, hard offset shadows (no soft blur), speed lines/radiating bursts, speech-bubble or caption shapes for callouts, hand-lettered/comic display font (check license), high-energy layout. **Not** a grid of comic panels unless they asked for panels.
+## Extract qualities → invent directions
 
-### "Premium"
+For each kept reference write: **what it does · why it works · the quality worth borrowing · what not to copy** (logos, copy, exact assets/layouts). Keep 5–7 references across at least three rings.
 
-Restrained palette (2–3 colors, often a warm neutral + one deep accent), generous whitespace, fine type with careful tracking, subtle depth/shadows, slow micro-motion, attention to detail in spacing. Not "gold + serif + black" automatically.
+Then synthesize **2–3 directions for this brief** (cards in `ui-craft.md`), score each on: fit to audience/brief · clarity of the primary action · distinctiveness (not generic/AI-default) · feasibility (stack, time, devices, accessibility) · fit with the user's saved preferences. Pick the **2 best** (3 for big scope) that are genuinely different — differ on ≥4 of 6 axes: layout structure, type, palette roles, shape/elevation, imagery/texture, motion.
 
-### "Clean" / "minimal"
+- If two options differ only in colours or fonts, they are not two options.
+- If you catch yourself reaching for your default look, stop and re-derive from the board + brief + memory.
+- No copying copyrighted assets, copy, logos or a full layout; borrow qualities and recombine.
 
-Strong grid, whitespace, limited palette, fewer borders/shadows, excellent type hierarchy, clear states. Minimal is not empty; it is deliberate.
+## From directions to the user
 
-### "Retro" / "brutalist" / "glass"
+Create the blank demo scaffold: `python scripts/demo.py "<headline>" --subtitle "<same copy>" --count 2` (or write your own small HTML files). Design each file as its direction — full HTML/CSS, same copy, different structure and feel. Ask via the structured question tool: **this / that / try again / something else**. "Try again" means a new research pass and a fresh round of directions, not a tweak of the rejected one.
 
-- Retro: era-specific palette + type (check which era or reference the user means), grain/halftone, badges/shape motifs.
-- Brutalist (web): raw layout, heavy borders, monospace or oversized display type, visible structure, harsh contrast.
-- Glass: translucent layered surfaces, background blur, thin highlights — but keep text contrast readable and provide fallbacks.
-
-### Playful / creative
-
-Bold shapes, one or two saturated colors, a fun display face, bouncy micro-interactions, illustrated or die-cut illustration elements. Keep usability and contrast intact.
-
-## How to use these in a demo
-
-For a 2-demo comparison, use the **same copy and content** in both, and vary the direction clearly (e.g. "comic cover" vs "editorial minimal"). One screen is enough. Put a one-line label on each. Then ask with the structured question tool.
-
-## How to find references (method, not a link list)
-
-Do not guess what a style looks like and do not rely on your memory of a trend. Steal *qualities*, never layouts or copy. Run this loop:
-
-1. **Translate the word into 3 searchable qualities first.** "Comic book" → `comic book style website`, `halftone bold ink landing page`; "premium" → `luxury fintech landing page`, `minimal serif premium website`; "modern dashboard" → `modern analytics dashboard ui`. Search the qualities, not the vague word.
-2. **Search the sources that show real work, not SEO listicles.** Useful query shapes (whichever engine you have):
-   - `"<style>" "<thing>" site:dribbble.com` — visual direction, UI shots
-   - `site:behance.net "<style>" <thing>` — fuller case studies
-   - `site:awwwards.com <style>` or `site:land-book.com <style>` or `site:lapa.ninja <style>` — landing-page references
-   - `site:mobbin.com "<app type>" "<screen/pattern>"` — real product patterns (onboarding, pricing, tables)
-   - `"<style>" "<thing>" codepen.io` — live CSS/JS effects
-   - `"<style>" website <current year>` — recent takes; check dates
-3. **Check primary design-system and platform docs for patterns and a quality floor:** Material 3, Apple Human Interface Guidelines, Fluent, Carbon, Atlassian, Polaris, GOV.UK Design System; W3C/WCAG for accessibility; MDN and web.dev for CSS capability; caniuse for support. These tell you what a *usable* pattern is, even when the user wants a wild style.
-4. **Choose references that fit the decoded term and the user's context.** Screen 2–4 and keep 2 (one safer, one bolder). Reject anything off-tone, outdated, or from an undated content farm. Open the page; look at a screenshot or preview if you can (browser tool/screenshot, not just the title).
-5. **Extract qualities into a direction card** (5 lines): palette roles · type pairing · shape/border/shadow language · layout rhythm · motion/energy. This is what you build from — not a copied image.
-6. **For fonts, icons, and colors, go to the source libraries:** Google Fonts / Fontshare (check licenses), icon libraries (Lucide, Phosphor, Tabler, Heroicons — check current license), color tools (Coolors, Realtime Colors, contrast checkers). For accessibility checks use a contrast checker / WCAG guidance.
-7. **When the user asks for "current/trending":** use the research method (`research.md`) — recent year, dated sources, two independent looks, and note the date you checked. Trends change; never present an old trend as current.
-
-If the web/browser tools are unavailable, say so and build from the heuristics on this page, naming what you assumed.
-
-## From reference to two demos
-
-- Pick **two** directions that are clearly different (e.g. "comic cover" vs "manga ink"; "editorial warm" vs "neo-brutalist"), both plausible for the brief.
-- Use the **same copy and content** in both so the comparison is about style.
-- Keep each demo small (one self-contained HTML file each, same content). Label them in one line.
-- Ask via the structured question tool: "this / that / something else — paste a reference".
-- Apply the chosen direction **consistently** (tokens for palette/type/spacing/borders) and keep accessibility as the floor: contrast, focus states, keyboard reachability, readable body text.
+When the chosen direction is built, follow the vision loop and verification in `ui-craft.md`. If the web/browser tools are unavailable, say so, use the brief + memory + the baseline above, still invent two distinct directions, and state what you assumed.
 
 ## Keeping it fresh
 
-Visual trends and tooling change. Treat this file as heuristics for *decoding*, not as a catalogue of what is currently fashionable — if the user asks for "current/trending design", research it.
+Trends and tooling change. Research the date-checked present when the brief depends on it; never present an old trend as current, and never let a past project's look dictate the next one.
