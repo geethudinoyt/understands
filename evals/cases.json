@@ -216,16 +216,16 @@
         "questions_max": 3,
         "demos_max": 0,
         "search_budget": 0,
-        "ui_search_budget": 3,
-        "refs_include": ["reference/playbook.md", "reference/ui-craft.md", "reference/design-references.md", "reference/questioning.md"],
+        "ui_search_budget": 4,
+        "refs_include": ["reference/playbook.md", "reference/ui-craft.md", "reference/visual-craft.md", "reference/design-references.md", "reference/questioning.md"],
         "refs_exclude": ["reference/research.md", "reference/memory.md", "reference/capability-research.md"]
       },
       "rubric": [
-        "Does the UI pass even though the user never said 'design': infers category, researches 5-7 references across category/adjacent/wildcard (<=3 searches, opens them), writes a reference board.",
-        "Invents 2-3 genuinely different directions (layout/type/palette roles/shape/imagery/motion), picks the 2 best for the brief, and shows 2 blank-scaffold demos designed as those directions (not colour swaps).",
-        "Explains why each question matters; asks <=3 via structured question tool; offers this / that / try again / something else.",
-        "Runs an AI-slop audit before and after and uses a screenshot/vision loop if available; reports verified/not verified.",
-        "Does not reuse a preset look and does not spend on factual research beyond the UI budget."
+        "Does the product/feature research before pixels: category, job-to-be-done, table-stakes vs differentiator features, keep/adapt/drop each requested feature, proposes 1-2 original feature ideas.",
+        "Researches design principles + 5-7 references across category/adjacent/wildcard (<=4 searches, opens them), writes a reference board; studies a specific component's real behaviour when one is in scope.",
+        "Invents 2-3 genuinely different directions (layout/type/palette roles/shape/imagery/motion), applies logo-swap + AI-slop audits, applies the tool-vs-marketing surface rule (work area dominates, no card-heavy chrome), picks best 2, shows 2/3 designed blank-scaffold demos (not colour swaps).",
+        "Shows real craft: research-grounded palette roles with contrast checks, type pairing/scale, original SVG icons/art, purposeful motion/keyframes with reduced-motion fallback; explains why chosen references/trade-offs.",
+        "Explains why each question matters; asks <=3 via structured question tool; offers this / that / try again / something else; uses vision loop if available; reports verified/not verified."
       ]
     },
     {

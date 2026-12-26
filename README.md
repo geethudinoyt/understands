@@ -32,8 +32,9 @@ It is for every builder who knows what they mean but not yet the words.
 |---|---|
 | `SKILL.md` | The skill itself — the loop, question rules, anti-patterns |
 | `reference/playbook.md` | How to work on any request: react → decode → think/research → small step → verify |
-| `reference/ui-craft.md` | Proactive UI pass: category research, direction card, AI-slop audit, vision loop |
-| `reference/capability-research.md` | Missing tool/skill/MCP: research → propose → consent → install → verify → re-plan |
+| `reference/ui-craft.md` | Proactive UI pass: product/feature research, design principles, reference board, invented directions, AI-slop + logo-swap audits, surface rule, vision loop |
+| `reference/visual-craft.md` | Craft how-to: colour theory/contrast, typography, layout, original SVG, keyframes/motion, finish — learn current guidance, apply |
+| `reference/capability-research.md` | Missing tool/skill/MCP: research → explain the difference → consent → install → verify → re-plan |
 | `reference/fuzzy-terms.md` | Vague word → concrete requirement table |
 | `reference/questioning.md` | When/how to ask, A/B demos, architecture forks |
 | `reference/research.md` | How to research & search the web: question-first, query craft, source hierarchy, freshness |

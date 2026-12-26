@@ -38,6 +38,22 @@ Do not guess a style from memory and do not start from a gallery you like. Run a
 3. **Check dates and tone.** Recent where the brief is trend-sensitive; note the date you checked. Avoid undated content farms.
 4. **Open the page and look.** Use vision/screenshot tools when available (desktop + mobile); otherwise inspect DOM/CSS (fonts, colours, spacing, structure). Save URLs you actually used.
 
+## Where references, principles and tools live (categories, not a fixed link list)
+
+Sources move and change; **search fresh, check dates, open the newest**. Useful categories:
+
+- **Visual inspiration (continuously updated):** Dribbble, Behance, Awwwards, The FWA, Land-book, Lapa Ninja, Godly, Cosmos, Savee, Are.na, Pinterest, Muzli, Designspiration. Search by theme/category with the current year; look at shots **and** full pages.
+- **Real product UI & flows:** Mobbin, Page Flows, Refero, UI Sources, Scrnshts, App Store/Play listings, Product Hunt. For a specific product's current UI: `<product> <screen> UI <year>`, official release notes/design blog, app-store screenshots, screen recordings on review sites. Use to study **how real components look/behave/animate** (e.g. a like button), never to clone.
+- **Design systems & platform guidelines:** Material 3, Apple HIG, Fluent, Carbon, Polaris, Atlassian, GOV.UK, USWDS; W3C/WAI-ARIA and WCAG; MDN, web.dev, caniuse for capability/baseline.
+- **Design theory & method publications:** Nielsen Norman Group, Interaction Design Foundation, Smashing Magazine, A List Apart, CSS-Tricks, UX Collective, Design Better, Baymard (e-commerce), web.dev performance. Query `<topic> <year>`, `site:nngroup.com <topic>`, `site:ixdf.org <topic>`.
+- **Typography:** Google Fonts, Fontshare, fonts in use / pairings showcases, foundries; scale/pairing tools. Check licences.
+- **Colour:** palette builders and perceptual colour tools (Coolors, Realtime Colors, Adobe Color, Huemint, Khroma, Radix Colors, Open Color), contrast checkers (WebAIM, WhoCanUse, Stark), OKLCH/colour-space explainers.
+- **Icons, SVG & illustration:** Lucide, Phosphor, Tabler, Heroicons, Iconify; open illustration libraries (unDraw, Storyset, Blush, Open Peeps, DrawKit, Humaaans) — for construction patterns and licences, not to pass off as original art; SVG optimisers (SVGO), texture/pattern generators (e.g. Haikei).
+- **Motion & keyframes:** MDN animation/easing docs, web.dev animation/performance, browser release notes (View Transitions, scroll-driven animations — check support), library docs (Motion/Framer Motion, GSAP, Lottie/Rive), easing visualisers, CodePen demos.
+- **Code patterns & components:** CodePen, GitHub, Storybook showcases, component library docs (Radix, Ark, Headless UI, shadcn, etc.).
+- **New stacks & features:** official docs/changelogs/releases, GitHub, npm/PyPI/crates pages (version/date), State of JS/CSS annual surveys, Hacker News/Product Hunt for awareness (then verify in official docs).
+- **MCP servers, skills & free tools:** the host's own registry/marketplace, official MCP server collections, community directories/lists (e.g. awesome-mcp-servers-style lists, Smithery/Glama/mcp.so-type directories), GitHub search. Judge by recent releases, licence, permissions, data flow, free/paid. Always explain what the tool changes for the **output** and ask consent before installing (`capability-research.md`).
+
 ## Extract qualities → invent directions
 
 For each kept reference write: **what it does · why it works · the quality worth borrowing · what not to copy** (logos, copy, exact assets/layouts). Keep 5–7 references across at least three rings.

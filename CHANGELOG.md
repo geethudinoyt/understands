@@ -2,6 +2,16 @@
 
 All notable changes to this skill are recorded here. Format loosely follows Keep a Changelog; version loosely follows SemVer.
 
+## [0.9.0] — 2026-12-26
+
+### Added — deeper research + craft (method, no fixed recipes)
+- `reference/visual-craft.md`: how to research and apply colour theory/palette roles/contrast, typography pairing/scale, layout/spacing/hierarchy, **original SVG icons & illustration**, **keyframes/interaction motion** (easing, choreography, performance, reduced-motion), imagery/texture, and finish/verification.
+- `reference/ui-craft.md` rewritten: product & feature-landscape research (table stakes / differentiators / traps; keep-adapt-drop; original feature ideas; flows before screens), learning design principles from current sources, component-level research (e.g. how real products design/animate a like button), 3-ring reference board, direction cards, **logo-swap test**, **tool-vs-marketing surface rule** (utility leads for tools; work area dominates; identity via type/accent/SVG/copy/micro-interaction), AI-slop audit, blank-scaffold demos, vision loop, report.
+- `reference/design-references.md`: "Where references, principles and tools live" — categories of continuously-updated platforms (inspiration, real product flows, design systems, theory, type, colour, SVG/illustration, motion, code components, new stacks, MCP/skills/tool registries) with search approach.
+- `reference/capability-research.md`: proposals must explain **what the tool/MCP changes for the output** (concrete effect, without-it fallback, cost/privacy); prefer free/open-source/local tools; consent before install.
+- Triage: `ui_plan` refs now include `visual-craft.md`; `ui_search_budget` = 4; next-step text covers product/feature/principles/references/craft/audits.
+- Eval `ui-build-online-editor` updated (budget 4, visual-craft ref, 5 rubric lines incl. product research, logo-swap, surface rule, SVG/motion craft).
+
 ## [0.8.0] — 2026-12-26
 
 ### Changed — creativity & research

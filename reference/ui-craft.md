@@ -1,103 +1,105 @@
-# UI Craft — Research Widely, Invent the Directions, Then Build
+# UI Craft — Research the Product, Learn the Principles, Invent the Design
 
 Use this whenever the task builds or changes **any user-facing surface** — website, landing page, dashboard, web/mobile app, editor, game UI, portfolio, storefront, email, docs — **even if the user never mentions design**. Triage sets `ui_plan=yes` when the request builds something with a UI target.
 
-**This file has no style templates and no example themes on purpose.** Pre-baked looks become crutches. You are the designer: study real references for this brief, invent several genuinely different directions, keep the best ones, show them, and let the user pick.
+**No style templates and no example themes live in this skill, on purpose.** Fixed looks go stale and become crutches. You are the designer: research the product, its users, current craft and references for **this** brief, invent genuinely different directions, show the best ones, let the user choose, then build and verify. Budget: `ui_search_budget` searches (default 4); 2–3 demos.
 
-Budget: `ui_search_budget` searches (default 3), 2–3 demo files. Keep it tight but do the work.
-
-## 1. Think before building (short fixed pass)
+## 1. Think before building (short, fixed pass)
 
 Write five lines in the brief:
 
-1. **Product category** — what this is, for whom (e.g. "online video editor for solo creators").
+1. **Product category** — what this is, for whom, what their core job-to-be-done is.
 2. **Primary job of the screen** — the one action that must be obvious.
-3. **Scope** — the 1–3 screens/states in play, and what is out of scope.
-4. **Constraints** — existing site/brand/stack, device class, language, accessibility floor, user preferences from `memory.py profile`.
-5. **Definition of done** — e.g. "creator can find import → cut → export; works at 390px; focus states visible; no generic-AI tells".
+3. **Scope** — the 1–3 screens/states in play; what is out of scope.
+4. **Constraints** — existing brand/stack, platform, device class, language, accessibility floor, saved preferences (`memory.py profile`).
+5. **Definition of done** — e.g. "creator can find import → cut → export; 390px works; focus visible; no generic-AI tells; no cluttered chrome".
 
-## 2. Research the brief — build a reference board (use `ui_search_budget`)
+## 2. Research the product & features before pixels
 
-Don't start from what you already like. Start from evidence about **this** product. Aim for **5–7 references from at least three different rings**; open them (fetch/browser/screenshot — not just snippets) and write a small reference board.
+- **What is this category?** Search `<category> explained`, `<category> UX patterns <year>`, `<category> app teardown`, `<category> usability`, `best <category> site <year>`, app-store listings, G2/reviews/Reddit complaints, open-source alternatives. Learn users' vocabulary, must-have flows, common failures.
+- **Feature landscape:** list **table stakes** (users expect), **differentiators** (what earns love), **traps** (fashionable features that don't serve this job). For each feature the user asked for, decide: keep · adapt · drop (with one-line reason tied to the core job). Never copy a famous product's feature set wholesale — a campus-problems app does not need Stories just because Instagram has them. Propose 1–2 **original feature/interaction ideas** grounded in this brief; present them as suggestions, not surprises.
+- **Flows before screens:** define the primary flow and the states (empty, loading, error, success, permission) before drawing components.
+- **Current tech stack:** if the stack is open, research current options against the constraints (official docs, release notes, compatibility, bundle/perf, a11y, maintenance, licence). Pick the simplest stack that fits the brief; explain trade-offs; do not chase trends. See `research.md` for method.
 
-- **Ring 1 — category leaders / direct competitors.** Search: `<category> websites <current year>`, `best <category> site`, `<category> app UI`, `site:mobbin.com <category> <screen>`, `site:land-book.com <category>`, `site:lapa.ninja <category>`. These show what users of this category already expect (workflow patterns, navigation, what "good" looks like).
-- **Ring 2 — adjacent best-in-class.** Products in a neighboring category with the same job-to-be-done or the same audience (e.g. a focused editor, a creation tool, a marketplace). Search `<adjacent category> UI <aspect>`, `site:dribbble.com <aspect> <category>`, `site:behance.net <category> case study`.
-- **Ring 3 — wildcard / unexpected.** Editorial, print, game HUD, poster, museum, film, physical packaging, an award archive (`site:awwwards.com <mood>`, `site:thefwa.com <category>`), typography/colour/illustration sources. This is where a distinct point of view comes from — borrow a *quality*, not a layout.
-- **Usability floor sources:** Material 3, Apple HIG, Fluent, Carbon, Polaris, Atlassian, GOV.UK, WCAG, MDN/web.dev/caniuse — for conventions and accessibility, not for style.
-- **Look at images, not only text.** If vision/screenshot tools exist, screenshot and actually look at references at desktop and mobile. If not, inspect DOM/CSS (fonts, colours, spacing, structure) via the browser/HTML.
+## 3. Learn design principles, not recipes
 
-For each reference note: **what it does** · **why it works for that audience** · **the quality worth borrowing** (rhythm? type contrast? illustration? restraint? density? motion?) · **what NOT to copy** (logos, copy, exact layouts/assets). Write the board in 6–10 lines, not an essay.
+Before inventing, refresh the fundamentals from current authoritative sources (not from memory): visual hierarchy, contrast, proximity, alignment, repetition/consistency, balance, whitespace, affordance, feedback, Fitts/Hick laws, Gestalt grouping, progressive disclosure, accessibility (WCAG), and how they apply to **this** platform. Query like `<principle> web design <year>`, `site:nngroup.com <topic>`, `interaction design foundation <topic>`, official design-system guidelines (Material 3, Apple HIG, Fluent, Carbon, Polaris, GOV.UK), `web.dev <topic>`, `MDN <feature>`. Read one or two teardown/case studies of good products in this space and note **which principle** they use. Apply the principle; do not copy the surface.
 
-## 3. Invent 2–3 candidate directions — for this brief, not from a shelf
+## 4. Reference research — gather, look, extract (within budget)
 
-From the board, synthesize directions that are genuinely different. For each candidate write a **direction card**:
+Use the three rings from `design-references.md`; aim for **5–7 references from at least three rings** and open them (browser/screenshot → vision if available; otherwise DOM/CSS inspection):
+
+- **Category leaders** — what users already expect (workflow, navigation, density, trust signals).
+- **Adjacent best-in-class** — same job/audience in another category; borrow rhythms and solutions.
+- **Wildcards** — editorial/print/game/film/packaging/illustration/type/motion work that has a quality worth recombining.
+
+**Component-level research:** when a specific feature is in scope (a like button, a composer, a timeline clip, a filter bar, a checkout), research **that component** across real products: search `<component> UI pattern <year>`, `site:mobbin.com <component>`, `site:pageflows.com <flow>`, design-system docs, `site:dribbble.com <component>`, `codepen.io <component>`. Study how it looks, what feedback it gives, how it animates, and its states. Then extract behaviour qualities and **redesign** it for this product's context — never paste a copy.
+
+For each kept reference write a board row: **what it does · why it works · the quality to borrow · what not to copy**. Extract principles and qualities, never logos, copy, images or exact layouts. Where to find continuously updated references, theory, colour/type/SVG/motion resources: `design-references.md`.
+
+## 5. Invent 2–3 candidate directions — then pick the best two
+
+Synthesize direction cards from the board + product research + saved preferences:
 
 ```
-Name: <short evocative name you invent>
-Idea: <one sentence - the point of view>
-Audience fit: <why this suits the brief/audience/preference>
+Name: <invented short name>
+Idea: <one sentence point of view>
+Audience fit: <why this suits the brief, users, platform>
 Palette roles: <dominant / secondary / accent(s) with jobs>
 Type: <display voice + text face pairing>
-Layout & rhythm: <how the page/screen is structured - not the wireframe default>
+Layout & rhythm: <structure that fits the flow - not the wireframe default>
 Shape, border, elevation: <geometry, texture, shadow logic>
-Motion / signature: <one memorable moment>
-Borrowed from: <which references, which qualities>
-Risk: <what could go wrong / what it gives up>
+Imagery / illustration / iconography: <what original art or system>
+Motion / signature: <one memorable interaction moment>
+Borrowed from: <refs + which qualities>
+Risk: <what it gives up>
 ```
 
-Hard rules for creativity and real choice:
+Rules:
 
-- **At least 3 directions considered, then pick the 2 best-fitting** (3 if the scope is big) — chosen because they fit the brief, audience, platform and saved preferences, **not because they are your favorite or most familiar**.
-- The final options must differ on **at least 4 of 6 axes**: layout structure · type pairing · palette roles · shape/elevation · imagery/illustration/texture · motion.
-- **If two options differ only in colours or fonts, they are not two options — redo one.**
-- Do not reuse a palette/type/layout you used in another task by reflex. If you notice a default creeping in (same fonts, same dark-neon look, same purple, same three cards, same generic serif+cream), stop and derive again from the board + brief + user memory.
-- No preset shelf, no theme gallery in this skill. The names and looks are yours to invent.
+- Consider **3 directions, pick the 2 best-fitting** (3 for big scope) for the brief/audience/memory — not favourites, not the first idea.
+- Final options must differ on **≥4 of 6 axes**: layout structure · type pairing · palette roles · shape/elevation · imagery/texture · motion. **Colour/font swaps are not two options.**
+- **Logo-swap test:** if you replaced the logo and name, could someone mistake your design for a known product or a generic template? If yes, push the concept further (original layout idea, SVG art system, copy voice, interaction signature).
+- Do not reuse a look you used in another task by reflex. No preset shelf.
+- **Surface-type rule (utility vs expression):** for marketing/brand/editorial/portfolio pages, visual expression can lead. For **tools** — editors, dashboards, IDEs, data apps, game HUDs — utility leads: keep a neutral/dark work surface when media/colour accuracy matters, let the primary work area (canvas/timeline/editor) dominate the viewport, keep chrome compact, and put identity into typography, accent roles, original icons/SVG, copy and one signature micro-interaction. Never shrink the work area to make room for decorative cards. Research what the category expects; any deviation must earn its place.
 
-## 4. AI-slop audit (before and after building)
+## 6. AI-slop audit (before and after building)
 
-Generic AI-looking UI has tells — judge against the brief and whether the page has a point of view, not by a checklist of banned things:
+Generic AI-looking UI has tells — judge against the brief and point of view:
 
 - one purple/indigo hue or dark neon glow everywhere; gradients on everything;
 - one default font at one weight; emoji as icons; three equal rounded cards; everything centered;
-- vague marketing copy; stock abstract 3D blobs; random glassmorphism;
+- vague marketing copy; stock 3D blobs; random glassmorphism;
 - identical rhythm in every section; no focal point; no real states; weak contrast.
 
-If they show up without a reason, fix the *system*: palette with roles, type with personality and contrast, a real icon set or custom SVGs, hierarchy with one primary action per view, concrete human copy, varied rhythm, accessible contrast/focus/keyboard, designed states.
+If they show up without reason, fix the system: palette roles, type contrast, real icon set or custom SVGs, hierarchy with one primary action, concrete copy, rhythm, accessibility, designed states.
 
-## 5. Show the options — the choice is the user's
-
-Use the blank scaffold (no theme baked in):
+## 7. Show the options — the choice is the user's
 
 ```bash
 python scripts/demo.py "<headline>" --subtitle "<same copy>" --count 2
 ```
 
-It creates `demo-a.html`, `demo-b.html` with the **same copy** and only a minimal unstyled wireframe. Now *design* each file as its direction card: write the HTML/CSS, structure and all. Same copy in every demo; different direction on the axes above.
+Creates blank, unstyled `demo-a.html`, `demo-b.html` with the **same copy** (no theme baked in). Design each file fully as its direction card — HTML, CSS, layout, SVG, motion. Keep the copy identical across demos. Never ship the wireframe unstyled.
 
-Then ask via the structured question tool:
+Ask via the structured question tool:
 
-- **Option A — <invented name>:** one line of what it is (layout + type + palette role + signature).
+- **Option A — <invented name>:** one line (structure + type voice + palette roles + signature).
 - **Option B — <invented name>:** one line.
-- **Try again:** "none of these — show me another round." (If chosen: do a **fresh research pass** and invent a new round of directions; don't tweak the rejected one.)
-- **Something else:** "describe it or paste a reference."
+- **Try again:** fresh research pass + a new round of invented directions (not a tweak of the rejected one).
+- **Something else:** describe it or paste a reference.
 
-Never ship the wireframe unstyled. Never present two near-identical demos.
+## 8. Build the chosen direction with a system and real craft
 
-## 6. Build the chosen direction with a system
+- Tokens first (palette, type scale, spacing, radius, shadow, motion); components consume tokens; reuse.
+- **Craft how-to lives in `visual-craft.md`**: colour theory & palette construction, typography pairing, layout/spacing, original SVG art & icons, keyframes/motion, imagery/texture, performance and accessibility. Research current guidance for each; the file tells you how to learn and apply, not a fixed recipe.
+- Real states: hover, focus, active, disabled, loading, empty, error. Responsive 360/390/768/1024/1440, no horizontal scroll. Motion with purpose, `prefers-reduced-motion`. Accessibility floor: contrast, labels, keyboard, semantics, alt text. Copy is UI.
+- Use the tools you have (browser, screenshot, vision, code/DOM inspection, free MCPs/skills after user consent — `capability-research.md`) to observe the real rendered result and improve it.
 
-Tokens first (palette, type scale, spacing, radius, shadows, motion), components consume tokens. One primary action per view; clear hierarchy. Real states: hover, focus, active, disabled, loading, empty, error. Breakpoints 360/390/768/1024/1440; no horizontal scroll. Motion with purpose, respecting `prefers-reduced-motion`. Accessibility floor: contrast ≥ 4.5:1 body text, visible focus rings, labels, keyboard reach, semantic HTML, alt text. Copy is UI: short, specific, human.
+## 9. Vision loop (when the model/tools can see images)
 
-## 7. Vision loop (when the model/tools can see images)
+Screenshot references and your build at desktop (~1440) and mobile (~390); critique with vision against the direction card (hierarchy, spacing, alignment, contrast, slop tells, mobile breakage, trust); fix the top 3; screenshot again; **max 2 passes**; report the fixes. Without vision: inspect DOM/CSS (computed palette, fonts, contrast, widths) and run automated checks; say which mode you used.
 
-1. Screenshot references and your own build at desktop (~1440) and mobile (~390).
-2. Look with vision; critique against the chosen direction card: hierarchy, spacing, alignment, contrast, slop tells, mobile breakage, "would the audience trust this?".
-3. Fix the top 3 issues; screenshot again. **Max 2 passes.**
-4. Report the fixes in 2–3 lines.
+## 10. Verify and report
 
-Without vision: inspect the DOM/CSS (computed palette, fonts, contrast, widths), run automated checks (overflow, console errors, links), apply the rubric by reading the code. Say which mode you used.
-
-## 8. Verify like a user, report honestly
-
-Click every button/link you touched; hover/focus/disabled; empty/loading/error; 360/390/768/1024/1440; keyboard and contrast; console/network clean; compare against the direction card and AI-slop list. Report **verified / not verified** (e.g. "Chrome desktop/mobile emulation verified; real Safari, screen reader, High Contrast mode not verified").
-
-In the final report say: the references you used, the directions you considered, why the chosen one fits, and the assumptions you made. Apply confirmed user preferences from memory and note which; save a new meaning/preference only after correction/confirmation (`memory.py`).
+Click every button/link touched; hover/focus/disabled; empty/loading/error; 360/390/768/1024/1440; keyboard + contrast; console/network clean; compare against the direction card and AI-slop list. Report **verified / not verified** honestly, plus: references used, directions considered, why the chosen one fits, original elements added, assumptions, and the questions you asked (with why). Save a meaning/preference only after correction/confirmation (`memory.py`).

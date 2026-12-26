@@ -26,18 +26,22 @@ Open the README and check: what it does, **how it installs**, requirements, lice
 
 Trust order: official/first-party > well-maintained community (recent commits, real releases, clear license, many users) > unknown repo/random binary (avoid). Prefer local/least-privilege tools. Red flags: asks for broad credentials or writes to weird places, no license, no source, abandoned, requires disabling security. Never paste user secrets into a third-party config without consent.
 
-## 4. Propose to the user — install only with consent
+## 4. Propose to the user — explain the difference, then ask for consent
 
-Write a 3-line proposal and ask (structured question tool when available):
+Write a short proposal that makes the value obvious, and ask (structured question tool when available):
 
 ```
 Gap: I can't view the Instagram reel directly.
-Option A — install <tool/MCP> (source <link>; what it does; needs <python package / npx / API key?>; risk: <short>).
-Option B — you paste the transcript/a few screenshots; I work from those.
+Option A - install <tool/MCP/skill> (source <link>; free?; what it does; needs <package / npx / API key?>; risk/privacy: <short>).
+  What changes for your output: <concrete effect - e.g. "I can study the reel's actual cuts, pacing and motion and reference them, instead of guessing">
+  Without it: <what we do instead / what quality we lose>
+Option B - you paste the transcript / a few screenshots; I work from those.
 May I install A?
 ```
 
-Never install or modify config automatically. If the user is unsure, research one alternative and present both. If the user says "you decide", you may choose the **low-risk** option; anything that adds software, permissions, or accounts still gets one explicit confirmation.
+Every proposal must say in one or two lines **why this capability matters for this task** — what becomes possible, which decisions it improves (vision loop on screenshots, checking live DOM, generating motion, reading a PDF, etc.), what it costs (free/paid, permissions, data leaving the machine), and what the fallback loses. Prefer **free, open-source, local/least-privilege** tools; if a paid/account-based tool is the only real option, say so and let the user decide.
+
+Never install or modify config automatically. If the user is unsure, research one alternative and present both. If the user says "you decide", you may choose the **low-risk** option; anything that adds software, permissions, or accounts still gets one explicit confirmation. After install, verify it on a tiny sample, explain what you verified, and re-plan the task (`capability-research.md` step 5).
 
 ## 5. Install, verify, re-plan
 

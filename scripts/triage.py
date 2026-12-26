@@ -192,7 +192,7 @@ def triage(request: str) -> Dict[str, Any]:
     elif visual or ui_plan:
         refs += ["reference/questioning.md"]
     if ui_plan:
-        refs += ["reference/ui-craft.md", "reference/design-references.md"]
+        refs += ["reference/ui-craft.md", "reference/visual-craft.md", "reference/design-references.md"]
     if capability:
         refs += ["reference/capability-research.md"]
     if do_research:
@@ -231,7 +231,7 @@ def triage(request: str) -> Dict[str, Any]:
         elif not capability:
             next_steps.append("Pick a sensible default, state the assumption in one line, and proceed.")
         if ui_plan:
-            next_steps.append("UI pass before coding: infer category -> category UI research (<= ui_search_budget searches, open 2-3 real references) -> 5-line direction card -> AI-slop audit; use vision/screenshots if available (reference/ui-craft.md).")
+            next_steps.append("UI pass before coding: infer category -> research product & feature landscape -> learn relevant design principles -> 5-7 references across category/adjacent/wildcard (<= ui_search_budget searches, open them) -> invent 2-3 direction cards, pick best 2 -> AI-slop + logo-swap audit -> blank scaffold, design each; learn craft how-to (color/SVG/keyframes) in visual-craft.md; use vision/screenshots if available.")
         if capability:
             next_steps.append("Check existing tools first; if the reference media/file cannot be opened, research a tool/skill/MCP and ASK before installing (reference/capability-research.md).")
         if do_research:
@@ -242,7 +242,7 @@ def triage(request: str) -> Dict[str, Any]:
             next_steps.append("After the user confirms/corrects, save ONLY the meaning/preference with evidence (never the prompt).")
 
     search_budget = 2 if do_research else 0
-    ui_search_budget = 3 if ui_plan else 0
+    ui_search_budget = 4 if ui_plan else 0
     return {
         "trivial": trivial,
         "flags": {
