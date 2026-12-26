@@ -36,8 +36,9 @@
 - Deploy: Cloudflare Pages direct upload via `wrangler pages deploy <dir> --project-name=<name>` with `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` or interactive login — Cloudflare docs "Use Direct Upload with continuous integration" — checked 2026-12-26.
 
 ## Open questions
-- Cloudflare credentials on this machine (wrangler not installed, no API token env found) — resolve during deploy.
+- None for launch. Later: custom domain (optional), real-device Safari/iOS pass.
 
 ## Verified / not verified
-- Verified: local Playwright screenshots at 1440 / 390, links, console, contrast checks, interactive triage chips, reduced motion.
-- Not verified yet: real devices, screen reader, Cloudflare deployment (pending auth).
+- Verified: local Playwright screenshots at 1440 / 390, zero console/page errors, no horizontal scroll, all anchor targets, interactive triage chips, install tabs, copy-to-clipboard, reduced-motion (reveal visible, ticker animation off).
+- Verified live: https://understands.pages.dev (HTTP 200, title/h1, triage chip switch, mobile 390 no overflow, 404 status + home link, `_headers` security headers: x-content-type-options, x-frame-options, referrer-policy).
+- Not verified: real devices / screen reader / Windows High Contrast; Safari/iOS; og image rendering on social platforms.
