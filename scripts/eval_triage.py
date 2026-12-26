@@ -36,7 +36,7 @@ def compare(expected: Dict[str, Any], actual: Dict[str, Any]) -> List[str]:
         got = actual.get("flags", {}).get(key)
         if bool(want) != bool(got):
             problems.append(f"flag {key}: expected {want}, got {got}")
-    for key in ("questions_max", "demos_max", "search_budget", "ui_search_budget"):
+    for key in ("questions_max", "demos_max", "search_budget", "ui_search_budget", "capability_search_budget"):
         if key in expected and expected[key] != actual.get(key):
             problems.append(f"{key}: expected {expected[key]}, got {actual.get(key)}")
     refs = actual.get("refs", [])

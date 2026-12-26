@@ -81,7 +81,7 @@ It prints a compact plan (~15 lines): flags (`ask`, `demo`, `research`, `learn`,
 | 2–3 designed demos from invented directions when `demo=yes` | Web searches when `research=no` or beyond the budget |
 | Research when `research=yes`, ≤ 2 searches | Restating the same brief again and again |
 | UI research (product, principles, references, craft) when `ui_plan=yes`, ≤ `ui_search_budget` (4) | UI inspiration hunting when `ui_plan=no` |
-| 1 capability search pair + 1 consent question when `capability=yes` | Endless MCP/tool shopping or auto-installing |
+| Capability research ≤ `cap_searches` (3; quick=1) + one consent question when `capability=yes` | Endless MCP/tool shopping or installing counter to the install policy |
 | One question round within `questions` | Asking when `questions` is 0 |
 | Memory lookup hits + save on `learn=yes` | Writing prompts/transcripts to memory |
 
@@ -120,7 +120,9 @@ It prints a compact plan (~15 lines): flags (`ask`, `demo`, `research`, `learn`,
 |---|---|
 | `scripts/triage.py` | Run once per non-trivial request; returns flags, refs, memory hits, notebook hint, budgets |
 | `scripts/notebook.py` + `templates/project.md` | Project notebook (`.understands/project.md`): init/show/compact/path — cross-session project state, ≤ ~2 KB |
-| `scripts/toggle.py` | On/off switch (`/understands` toggles) honoured by triage |
+| `scripts/doctor.py` | Read-only local capability report: executables, Python modules, MCP configs (counts only), notebook |
+| `scripts/mcp_config.py` | Safe reversible MCP config helper (list/add/remove with backup; never prints secrets) |
+| `scripts/toggle.py` | On/off switch (`/understands`), install policy (`ask`/`auto-low-risk`), budget mode (`standard`/`quick`) |
 | `reference/playbook.md` | **How to work on any request**: reaction protocol, decoding intent, extracting best output from the same model, codebase habits, generalization rule |
 | `reference/ui-craft.md` | **UI pass**: think → product/feature research → principles → references → invent directions → AI-slop/logo-swap audit → surface rule → demos → vision loop → verify |
 | `reference/visual-craft.md` | **Craft how-to**: colour theory/contrast, typography, layout, original SVG icons/art, keyframes/motion, finish — research current guidance and apply |

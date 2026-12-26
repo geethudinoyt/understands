@@ -65,6 +65,38 @@ class ToggleTest(unittest.TestCase):
         self.assertFalse(plan2["trivial"])
         self.assertTrue(plan2["flags"]["ask"])
 
+    def test_install_policy_and_budget_mode(self):
+        self.assertEqual(self.toggle.get_install_policy(), "ask")
+        self.assertEqual(self.toggle.get_mode(), "standard")
+        self.toggle.set_install_policy("auto-low-risk")
+        self.toggle.set_mode("quick")
+        state = json.loads((self.home / "state.json").read_text(encoding="utf-8"))
+        self.assertEqual(state["install_policy"], "auto-low-risk")
+        self.assertEqual(state["mode"], "quick")
+        self.assertEqual(self.toggle.get_install_policy(), "auto-low-risk")
+        self.assertEqual(self.toggle.get_mode(), "quick")
+        with self.assertRaises(ValueError):
+            self.toggle.set_install_policy("yolo")
+        with self.assertRaises(ValueError):
+            self.toggle.set_mode("turbo")
+
+        # quick mode tightens triage budgets and exposes policy
+        ui = self.triage.triage("Build an online video editor as a website for creators.")
+        self.assertEqual(ui["ui_search_budget"], 2)
+        self.assertEqual(ui["mode"], "quick")
+        self.assertEqual(ui["install_policy"], "auto-low-risk")
+        cap = self.triage.triage("Look at this reel and make something similar: https://instagram.com/reel/x")
+        self.assertEqual(cap["capability_search_budget"], 1)
+        research = self.triage.triage("Improve SEO, best practice today")
+        self.assertEqual(research["search_budget"], 1)
+
+        # back to standard restores budgets
+        self.toggle.set_mode("standard")
+        ui2 = self.triage.triage("Build an online video editor as a website for creators.")
+        self.assertEqual(ui2["ui_search_budget"], 4)
+        cap2 = self.triage.triage("Look at this reel and make something similar: https://instagram.com/reel/x")
+        self.assertEqual(cap2["capability_search_budget"], 3)
+
     def test_env_override_disables(self):
         self.toggle.set_enabled(True)
         with mock.patch.dict(os.environ, {"UNDERSTANDS_ENABLED": "off"}):

@@ -48,10 +48,14 @@ It is for every builder who knows what they mean but not yet the words.
 | `examples/` | Worked examples (purple slop, comic book) |
 | `scripts/triage.py` | Deterministic router: flags (`ask/demo/research/learn/ui_plan/capability`), refs, memory hits, notebook hint, budgets |
 | `scripts/notebook.py` + `templates/project.md` | Tiny project notebook (`.understands/project.md`): init/show/compact/path |
-| `scripts/toggle.py` | On/off switch (`/understands` command calls it) |
-| `commands/` | Slash-command templates: `/understands` (toggle) and `/tellme` (explain project/topic) for OpenCode + Claude Code |
+| `scripts/doctor.py` | Read-only local report: executables, Python modules, MCP configs (counts only), notebook |
+| `scripts/mcp_config.py` | Reversible MCP config helper: list / add local or remote / remove, with backup; never prints secrets |
+| `scripts/toggle.py` | On/off (`/understands`), install policy (`ask`/`auto-low-risk`), budget mode (`standard`/`quick`) |
+| `commands/` | Slash-command templates for OpenCode + Claude Code: `/understands`, `/tellme`, `/tools` |
+| `ci/tests.yml` | GitHub Actions workflow template (copy to `.github/workflows/`; see CI note) |
 | `scripts/demo.py` + `templates/demo.html` | Blank demo scaffold: `demo-a.html` + `demo-b.html` (up to `--count 8`) with same copy and **no baked theme** — you design the directions from research |
 | `scripts/eval_triage.py` + `evals/cases.json` | Deterministic eval cases (15) and runner |
+| `tests/` | Unittest suite (memory, triage, demo, evals, toggle, notebook, doctor, mcp_config) |
 | `scripts/memory.py` | Tiny meaning-memory CLI — Python 3 stdlib only |
 | `tests/` | Unittest suite: memory, triage, demo scaffold, eval cases (19 tests) |
 | `evals/README.md` | Behavioural eval protocol + rubric per case |
@@ -93,6 +97,7 @@ git clone https://github.com/geethudinoyt/understands.git .opencode/skills/under
 New-Item -ItemType Directory -Force "$env:USERPROFILE\.config\opencode\command" | Out-Null
 Copy-Item "$env:USERPROFILE\.config\opencode\skills\understands\commands\opencode\understands.md" "$env:USERPROFILE\.config\opencode\command\understands.md"
 Copy-Item "$env:USERPROFILE\.config\opencode\skills\understands\commands\opencode\tellme.md" "$env:USERPROFILE\.config\opencode\command\tellme.md"
+Copy-Item "$env:USERPROFILE\.config\opencode\skills\understands\commands\opencode\tools.md" "$env:USERPROFILE\.config\opencode\command\tools.md"
 ```
 
 Claude Code slash commands:
@@ -101,6 +106,7 @@ Claude Code slash commands:
 mkdir -p ~/.claude/commands
 cp ~/.claude/skills/understands/commands/claude-code/understands.md ~/.claude/commands/understands.md
 cp ~/.claude/skills/understands/commands/claude-code/tellme.md ~/.claude/commands/tellme.md
+cp ~/.claude/skills/understands/commands/claude-code/tools.md ~/.claude/commands/tools.md
 ```
 
 ### Toggle on/off
@@ -109,6 +115,18 @@ cp ~/.claude/skills/understands/commands/claude-code/tellme.md ~/.claude/command
 - **Anywhere:** `python scripts/toggle.py toggle` (or `on` / `off` / `status`).
 - State: `~/.understands/state.json` — `{"enabled":false}`. When off, triage prints `understands: off - skill disabled by user` and the agent skips it.
 - One-session override: set env `UNDERSTANDS_ENABLED=off`.
+
+### Tools, install policy, budget mode
+
+- **`/tools`** — the agent runs `scripts/doctor.py`, reads the project notebook, spots the 1–2 missing capabilities that would most improve *this* project, researches a free/trusted candidate for each, explains what changes for your output, and asks before installing.
+- **Doctor (read-only):** `python scripts/doctor.py` (or `--json`, `--missing`) — what executables, Python modules and MCP configs already exist locally; never prints secrets.
+- **Install policy:** `python scripts/toggle.py policy` → `install-policy: ask` (default) or `auto-low-risk`. `auto-low-risk` lets the agent install **without asking only** when a tool is free + open-source + local + needs no account/API key + standard install + easily reversible; everything else still asks.
+- **Budget mode:** `python scripts/toggle.py mode` → `budget-mode: standard` (research 2 / UI 4 / capability 3 searches) or `quick` (1 / 2 / 1).
+- **MCP config helper (OpenCode):** `python scripts/mcp_config.py list`, `... add <name> --command "npx -y <pkg>"` or `--url <url>`, `... remove <name>` — backs up the config first, refuses duplicates without `--replace`, never prints secrets.
+
+### CI
+
+`ci/tests.yml` is the GitHub Actions workflow template (runs tests + evals). Copy it to `.github/workflows/tests.yml` to activate. (Pushing workflow files needs a token with `workflow` scope: `gh auth refresh -h github.com -s workflow`.)
 
 ### Other agents
 

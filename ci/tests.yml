@@ -1,0 +1,21 @@
+name: tests
+
+# Copy this file to .github/workflows/tests.yml to activate CI.
+# (If git push is rejected for workflow scope, run: gh auth refresh -h github.com -s workflow)
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Deterministic triage evals
+        run: python scripts/eval_triage.py

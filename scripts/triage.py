@@ -159,6 +159,9 @@ def disabled_plan() -> Dict[str, Any]:
         "questions_max": 0,
         "search_budget": 0,
         "ui_search_budget": 0,
+        "capability_search_budget": 0,
+        "mode": "standard",
+        "install_policy": "ask",
         "demos_max": 0,
         "refs": [],
         "memory": [],
@@ -248,7 +251,7 @@ def triage(request: str) -> Dict[str, Any]:
         if ui_plan:
             next_steps.append("UI pass before coding: infer category -> research product & feature landscape -> learn relevant design principles -> 5-7 references across category/adjacent/wildcard (<= ui_search_budget searches, open them) -> invent 2-3 direction cards, pick best 2 -> AI-slop + logo-swap audit -> blank scaffold, design each; learn craft how-to (color/SVG/keyframes) in visual-craft.md; use vision/screenshots if available.")
         if capability:
-            next_steps.append("Check existing tools first; if the reference media/file cannot be opened, research a tool/skill/MCP and ASK before installing (reference/capability-research.md).")
+            next_steps.append("Check existing tools first (scripts/doctor.py); if still missing, research ONE free/trusted tool/skill/MCP, explain what changes for the output, and install only under the install_policy (default: ask; auto-low-risk only for free+open-source+local+no-key+reversible) - see reference/capability-research.md.")
         if do_research:
             next_steps.append("Research current practice first (timebox <= search_budget, official sources, triangulate); state the date you checked.")
         if mem_hits:
@@ -256,8 +259,17 @@ def triage(request: str) -> Dict[str, Any]:
         if learn:
             next_steps.append("After the user confirms/corrects, save ONLY the meaning/preference with evidence (never the prompt).")
 
+    mode = toggle_mod.get_mode()
+    install_policy = toggle_mod.get_install_policy()
+
     search_budget = 2 if do_research else 0
     ui_search_budget = 4 if ui_plan else 0
+    capability_search_budget = 3 if capability else 0
+    if mode == "quick":
+        search_budget = min(search_budget, 1) if do_research else 0
+        ui_search_budget = min(ui_search_budget, 2) if ui_plan else 0
+        capability_search_budget = min(capability_search_budget, 1) if capability else 0
+
     return {
         "trivial": trivial,
         "flags": {
@@ -282,6 +294,9 @@ def triage(request: str) -> Dict[str, Any]:
         "questions_max": questions_max,
         "search_budget": search_budget,
         "ui_search_budget": ui_search_budget,
+        "capability_search_budget": capability_search_budget,
+        "mode": mode,
+        "install_policy": install_policy,
         "demos_max": 2 if demo else 0,
         "refs": refs,
         "memory": mem_hits,
@@ -301,7 +316,8 @@ def render_text(plan: Dict[str, Any]) -> str:
         "trivial: no",
         "flags: " + " ".join(f"{k}={'yes' if v else 'no'}" for k, v in f.items()),
         "signals: " + ", ".join(f"{k}={v}" for k, v in s.items() if v) if any(s.values()) else "signals: none",
-        f"budget: questions<={plan['questions_max']} demos<={plan['demos_max']} searches<={plan['search_budget']} ui_searches<={plan.get('ui_search_budget', 0)}",
+        f"budget: questions<={plan['questions_max']} demos<={plan['demos_max']} searches<={plan['search_budget']} ui_searches<={plan.get('ui_search_budget', 0)} cap_searches<={plan.get('capability_search_budget', 0)}",
+        f"policy: mode={plan.get('mode', 'standard')} install_policy={plan.get('install_policy', 'ask')}",
         "refs: " + (", ".join(plan["refs"]) if plan["refs"] else "none"),
     ]
     if plan["memory"]:

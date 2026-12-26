@@ -2,6 +2,22 @@
 
 All notable changes to this skill are recorded here. Format loosely follows Keep a Changelog; version loosely follows SemVer.
 
+## [0.11.0] — 2026-12-26
+
+### Added
+- `scripts/doctor.py` (+ `tests/test_doctor.py`): read-only local capability report — executables on PATH, importable Python modules, MCP config files (server counts only, no secret values), notebook presence; `--json`, `--missing`.
+- `scripts/mcp_config.py` (+ `tests/test_mcp_config.py`): safe reversible MCP config helper for OpenCode's `opencode.json` — `list`, `add <name> --command "..."` (local) / `--url ...` (remote), `remove`; auto-backup (`*.bak-understands-*`), refuses duplicates without `--replace`, atomic write, never prints env/header values, prints removal command.
+- Slash command **`/tools`** (`commands/opencode/tools.md`, `commands/claude-code/tools.md`): runs doctor, reads project notebook, finds the 1–2 most valuable missing capabilities, researches one free/trusted candidate each, explains the output difference, asks consent, installs via host mechanics, verifies, states how to undo.
+- **Install policy + budget mode** in `scripts/toggle.py`: `policy [ask|auto-low-risk]` (auto-install only for free+open-source+local+no-key+standard+reversible; everything else asks) and `mode [standard|quick]` (budgets 2/4/3 → 1/2/1). Triage now outputs `capability_search_budget` (3; quick 1), `mode`, `install_policy`, and `cap_searches`/`policy` lines.
+- `ci/tests.yml` workflow template + README CI note (copy to `.github/workflows/`).
+- Evals: capability cases expect `capability_search_budget: 3`; eval runner compares it.
+- `tests/test_toggle.py`: policy/mode state + quick-mode budget assertions.
+
+### Changed
+- `reference/capability-research.md`: doctor-first check, install policy section, OpenCode MCP helper usage, keep untrusted-data/consent rules.
+- `SKILL.md`: references table and capability token budget updated.
+- README: tools/policy/mode section, `/tools` install lines, file table.
+
 ## [0.10.1] — 2026-12-26
 
 ### Changed
