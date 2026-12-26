@@ -1,0 +1,39 @@
+# understands
+
+> A small, research-driven skill for coding agents. It turns vague prompts into precise intent — researching what's current, showing real options, asking only the questions that matter, and remembering what you meant. Works with OpenCode, Claude Code, Codex, Cursor and any agent that reads SKILL.md. MIT licensed.
+
+## What it is
+
+- A **skill** (instructions), not an MCP server. Ships with tiny stdlib-only Python helpers: triage router, meaning/preference memory, project notebook, blank demo scaffold, capability doctor, reversible MCP config helper, verification scripts.
+- Built for agents that build UIs and products: product form → product/feature research → interaction map → principles + 5–7 references → 2–3 invented directions → blank app-shell/page demos, waits for the user's pick → feature-complete build → parallel subagent roles → vision/QA → red-team → research notes → one retro question.
+
+## Three commands
+
+- `/understands` — toggle the skill on/off (state in `~/.understands/state.json`).
+- `/tellme` — tell the whole project (or a named topic) in simple words from the project notebook + research ledger; blank = whole project.
+- `/tools` — run the read-only doctor, find the 1–2 missing capabilities that matter most, research one free/trusted candidate each, explain the output difference, follow the install policy (`ask` by default), and ask before installing.
+
+## Facts
+
+- UI instruction load: 3,592 words (~4.8k tokens): `SKILL.md` + `playbook.md` + `ui-craft.md` (down from ~15.7k before the squeeze). `visual-craft.md` loads on demand.
+- Verification: 45 unit tests, 18 deterministic triage evals, audit of instruction budgets/references/commands (`python scripts/verify.py`).
+- Memory: confirmed meanings and working-style preferences only — never prompts, chats or transcripts. Compact JSON, capped (~1–3 KB typical).
+- Project notebook: `.understands/project.md` ≤ ~2 KB — goal, direction, tokens, decisions, research ledger, open questions, verified/not verified.
+- Parallel roles: Research R1–R8 · Build B1–B6 · Review V1–V7; medium builds 4–6 passes; large builds up to 4 + 4 + 4 role passes when the host supports subagents.
+- Install policy: `ask` (default) or `auto-low-risk` (free + open-source + local + no-key + standard install + easily reversible only). MCP config changes are backed up and can be restored.
+
+## Links
+
+- [GitHub repository](https://github.com/geethudinoyt/understands)
+- [Release v0.16.0](https://github.com/geethudinoyt/understands/releases/tag/v0.16.0)
+- [README](https://github.com/geethudinoyt/understands/blob/main/README.md)
+- [License (MIT)](https://github.com/geethudinoyt/understands/blob/main/LICENSE)
+
+## Quick install (OpenCode / Windows PowerShell)
+
+```powershell
+git clone https://github.com/geethudinoyt/understands.git "$env:USERPROFILE\.config\opencode\skills\understands"
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.config\opencode\command" | Out-Null
+Copy-Item "$env:USERPROFILE\.config\opencode\skills\understands\commands\opencode\*.md" "$env:USERPROFILE\.config\opencode\command\"
+python "$env:USERPROFILE\.config\opencode\skills\understands\scripts\verify.py"
+```

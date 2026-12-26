@@ -1,5 +1,7 @@
 # Understands
 
+**Website: [understands.pages.dev](https://understands.pages.dev/)**
+
 A portable **agent skill** that turns messy, human prompts into precise intent — then builds the right thing, shows its work, and learns the user's vocabulary.
 
 > "Make it colorful." "Don't make it AI slop." "Make it like a comic book." "Improve SEO."
@@ -56,6 +58,7 @@ It is for every builder who knows what they mean but not yet the words.
 | `scripts/audit.py` | Verification: instruction-load budgets per profile, reference integrity, command brevity, frontmatter |
 | `scripts/verify.py` | One-command release verify: unit tests + triage evals + audit |
 | `evals/smoke.md` | Manual behavioural smoke tests + 7-check scorecard for fresh sessions |
+| `site/` | Source of the website at [understands.pages.dev](https://understands.pages.dev/) (Cloudflare Pages, static, no build step) |
 | `tests/` | Unittest suite (memory, triage, demo, evals, toggle, notebook, doctor, mcp_config) |
 | `scripts/memory.py` | Tiny meaning-memory CLI — Python 3 stdlib only |
 | `tests/` | Unittest suite: memory, triage, demo scaffold, eval cases (19 tests) |
